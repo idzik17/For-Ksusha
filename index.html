@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Ксюши ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #fff5e9;
+  font-family: Georgia, serif;
+  background:
+    radial-gradient(ellipse at 50% 15%, #243b68 0%, transparent 55%),
+    linear-gradient(180deg, #07152e, #101c3b 65%, #172644);
+  overflow-x: hidden;
+  text-align: center;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.flake {
+  position: absolute;
+  top: -15px;
+  color: white;
+  opacity: .75;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  margin: auto;
+  padding: 65px 22px 80px;
+}
+
+.small {
+  color: #e4c995;
+  letter-spacing: 4px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(38px, 8vw, 65px);
+  font-weight: normal;
+  margin: 22px 0 12px;
+  text-shadow: 0 0 30px #e9c77a55;
+}
+
+.subtitle {
+  color: #d5d9e9;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.divider {
+  color: #e8c987;
+  margin: 35px 0;
+  letter-spacing: 12px;
+}
+
+button {
+  border: 1px solid #d9bb80;
+  background: #d9bb80;
+  color: #17213b;
+  border-radius: 30px;
+  padding: 14px 25px;
+  font-size: 15px;
+  font-family: Georgia, serif;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: #f4dfb5;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 25px #e9c77a55;
+}
+
+.secondary {
+  background: transparent;
+  color: #f2dcae;
+}
+
+.section {
+  margin-top: 65px;
+}
+
+.section h2 {
+  font-size: 29px;
+  font-weight: normal;
+  color: #f0d49e;
+}
+
+.letter {
+  display: none;
+  text-align: left;
+  background: #ffffff0b;
+  border: 1px solid #d9bb8044;
+  border-radius: 18px;
+  padding: 28px;
+  line-height: 1.9;
+  color: #f2e9dd;
+  font-size: 17px;
+  white-space: pre-line;
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stars {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin: 30px auto;
+  max-width: 480px;
+}
+
+.star {
+  border: none;
+  background: transparent;
+  color: #ffdfa0;
+  font-size: 36px;
+  padding: 8px;
+  animation: twinkle 2s infinite alternate;
+  text-shadow: 0 0 15px #ffdb85;
+}
+
+@keyframes twinkle {
+  from { opacity: .45; transform: scale(.9); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+
+.jar {
+  font-size: 75px;
+  margin: 20px;
+  filter: drop-shadow(0 0 20px #e9c77a55);
+}
+
+.footer {
+  margin-top: 90px;
+  color: #b9c3d9;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #030a18dd;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-content {
+  max-width: 420px;
+  width: 100%;
+  padding: 35px 25px;
+  border: 1px solid #d9bb80;
+  border-radius: 20px;
+  background: #172644;
+  line-height: 1.8;
+  animation: appear .4s ease;
+}
+
+.modal-content p {
+  font-size: 19px;
+}
+
+.heart {
+  color: #e8bb9d;
+  font-size: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="snow" id="snow"></div>
+
+<main>
+
+  <div class="small">Маленькая зимняя сказка</div>
+
+  <h1>С днём рождения,<br>Ксюша!</h1>
+
+  <div class="subtitle">
+    Сегодня даже самые далёкие звёзды<br>
+    светят немного ярче. ✨
+  </div>
+
+  <div class="divider">✦ ❄ ✦</div>
+
+  <p class="subtitle">
+    Я приготовил для тебя кое-что особенное.<br>
+    Это маленький мир, в котором всё посвящено тебе.
+  </p>
+
+  <button onclick="showLetter()">
+    Открыть моё послание ♡
+  </button>
+
+  <section class="section">
+    <div class="letter" id="letter">
+      <h2>Моей Ксюше ❤️</h2>
+
+      С днём рождения, моя дорогая!
+
+      Мне хотелось сделать для тебя что-то особенное, даже находясь далеко.
+
+      Возможно, сейчас между нами километры, но это не меняет того, насколько ты важна для меня.
+
+      Я хочу, чтобы в твоей жизни было больше поводов улыбаться, больше счастливых моментов и исполнения желаний.
+
+      Спасибо тебе за то, что ты есть в моей жизни. За наши разговоры, воспоминания и всё то, что мы создаём вместе.
+
+      Я очень жду момента, когда смогу поздравить тебя не через экран, а находясь рядом.
+
+      Пусть этот новый год твоей жизни будет добрым к тебе.
+
+      Я люблю тебя. ❤️
+
+      С днём рождения!
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Несколько звёзд — для тебя</h2>
+
+    <p class="subtitle">
+      Нажимай на звёзды. Каждая хранит маленькое послание.
+    </p>
+
+    <div class="stars">
+      <button class="star" onclick="openNote(0)">✦</button>
+      <button class="star" onclick="openNote(1)">✧</button>
+      <button class="star" onclick="openNote(2)">✦</button>
+      <button class="star" onclick="openNote(3)">✧</button>
+      <button class="star" onclick="openNote(4)">✦</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Маленькая баночка тепла</h2>
+
+    <div class="jar">🏺</div>
+
+    <p class="subtitle">
+      Здесь спрятано кое-что хорошее.<br>
+      Открой одну записку.
+    </p>
+
+    <button class="secondary" onclick="openNote(5)">
+      Достать записку ♡
+    </button>
+  </section>
+
+  <section class="section">
+    <div class="divider">✦ ❄ ✦</div>
+
+    <h2>И это ещё не всё...</h2>
+
+    <p class="subtitle">
+      Сейчас я могу подарить тебе только<br>
+      эти слова и немного тепла через экран.
+
+      <br><br>
+
+      Но я очень жду января.<br>
+      Ведь тогда смогу поздравить тебя лично,<br>
+      обнять и просто быть рядом.
+
+      <br><br>
+
+      И пусть это будет ещё одна наша<br>
+      маленькая счастливая история.
+    </p>
+
+    <div class="heart">С любовью ❤️</div>
+  </section>
+
+  <div class="footer">
+    Создано с любовью специально для Ксюши.<br>
+    23 декабря ✨
+  </div>
+
+</main>
+
+<div class="modal" id="modal" onclick="closeNote(event)">
+  <div class="modal-content">
+    <div style="font-size:35px;color:#f0d49e">✦</div>
+    <p id="noteText"></p>
+    <button onclick="closeNote()">Закрыть ♡</button>
+  </div>
+</div>
+
+<script>
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 65; i++) {
+  const flake = document.createElement("div");
+  flake.className = "flake";
+  flake.textContent = Math.random() > .5 ? "❄" : "·";
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.fontSize = (8 + Math.random() * 12) + "px";
+  flake.style.animationDuration = (7 + Math.random() * 13) + "s";
+  flake.style.animationDelay = (-Math.random() * 15) + "s";
+  snow.appendChild(flake);
+}
+
+function showLetter() {
+  const letter = document.getElementById("letter");
+  letter.style.display = "block";
+  letter.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+const notes = [
+  "Ты заслуживаешь гораздо больше счастливых дней, чем можешь себе представить. ❤️",
+  "Даже самое красивое зимнее небо не сравнится с тем, как много ты для меня значишь.",
+  "Я хочу собирать с тобой ещё множество воспоминаний — больших и совсем маленьких.",
+  "Пусть сегодня у тебя будет столько улыбок, сколько снежинок за окном.",
+  "Если бы я мог загадать одно желание сегодня, я бы загадал побольше счастливых моментов рядом с тобой.",
+  "Эта записка напоминает тебе: где бы мы ни находились, я очень жду нашей встречи. ❤️"
+];
+
+function openNote(index) {
+  document.getElementById("noteText").textContent = notes[index];
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeNote(event) {
+  if (!event || event.target.id === "modal" || event.target.tagName === "BUTTON") {
+    document.getElementById("modal").style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
