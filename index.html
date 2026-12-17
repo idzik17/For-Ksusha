@@ -5,9 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Для Ксюши — 23 года ❤️</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap');
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
 :root {
   --gold: #d9bd82;
   --light-gold: #f1dfb5;
@@ -15,7 +18,13 @@
   --muted: #b7b6c2;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
@@ -23,7 +32,7 @@ body {
   background:
     radial-gradient(ellipse at 50% 0%, #202b48 0%, transparent 55%),
     linear-gradient(180deg, #101a32, #080d1c 75%);
- font-family: 'Manrope', sans-serif;
+  font-family: 'Manrope', sans-serif;
   font-weight: 300;
   overflow-x: hidden;
   min-height: 100vh;
@@ -55,12 +64,31 @@ body::before {
   border-radius: 50%;
   background: var(--light-gold);
   box-shadow: 0 0 9px 2px #d9bd8255;
-  animation: twinkle 3s infinite alternate;
+  animation:
+    twinkle 3s infinite alternate,
+    drift 15s ease-in-out infinite alternate;
 }
 
 @keyframes twinkle {
-  from { opacity: .15; transform: scale(.7); }
-  to { opacity: .9; transform: scale(1.5); }
+  from {
+    opacity: .15;
+    transform: scale(.7);
+  }
+  to {
+    opacity: .9;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes drift {
+  from {
+    margin-top: 0;
+    margin-left: 0;
+  }
+  to {
+    margin-top: -35px;
+    margin-left: 18px;
+  }
 }
 
 main {
@@ -81,6 +109,7 @@ section {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  position: relative;
 }
 
 .eyebrow {
@@ -101,6 +130,11 @@ h1 {
   margin: 28px 0 15px;
   color: var(--light-gold);
   text-shadow: 0 0 35px #d9bd8225;
+  animation: titleAppear 1.5s ease both;
+}
+
+.hero .eyebrow {
+  animation: titleAppear 1s ease both;
 }
 
 .hero-subtitle {
@@ -108,6 +142,7 @@ h1 {
   font-size: 13px;
   letter-spacing: 2px;
   line-height: 2;
+  animation: titleAppear 2s ease both;
 }
 
 .gold-line {
@@ -118,7 +153,7 @@ h1 {
 }
 
 button {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Manrope', sans-serif;
   cursor: pointer;
 }
 
@@ -179,7 +214,7 @@ h2 {
 }
 
 .letter .letter-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', serif;
   color: var(--light-gold);
   font-size: 32px;
   margin-bottom: 25px;
@@ -199,19 +234,28 @@ h2 {
   background: #ffffff06;
   color: var(--light-gold);
   border-radius: 5px;
-  transition: .3s;
+  transition: background .3s, border-color .3s, box-shadow .3s;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 10px;
+  animation: starFloat 4s ease-in-out infinite;
+}
+
+.star-card:nth-child(even) {
+  animation-delay: 1s;
 }
 
 .star-card:hover {
-  transform: translateY(-5px);
   background: #d9bd8212;
   border-color: var(--gold);
   box-shadow: 0 0 25px #d9bd821c;
+}
+
+.star-card.opened .star-icon {
+  color: #fff0bd;
+  text-shadow: 0 0 20px #f2d58e;
 }
 
 .star-icon {
@@ -226,15 +270,37 @@ h2 {
   color: #c3bdaf;
 }
 
-.star-card.opened .star-icon {
-  color: #fff0bd;
-  text-shadow: 0 0 20px #f2d58e;
-}
-
 .special-star {
   grid-column: 2;
   border-color: #d9bd8290;
   background: #d9bd8210;
+}
+
+@keyframes starFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.star-card.burst {
+  animation: starBurst .65s ease;
+}
+
+@keyframes starBurst {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 transparent;
+  }
+  45% {
+    transform: scale(1.12);
+    box-shadow: 0 0 35px #e8c982aa;
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .progress {
@@ -251,7 +317,6 @@ h2 {
   padding: 35px;
   border: 1px solid #d9bd8270;
   background: #d9bd820b;
-  animation: appear .8s ease;
 }
 
 .final-message h3 {
@@ -263,6 +328,11 @@ h2 {
   color: #d7d2d0;
   line-height: 2;
   font-size: 14px;
+}
+
+.final-message.visible-final {
+  display: block;
+  animation: titleAppear 1.2s ease both;
 }
 
 footer {
@@ -280,28 +350,40 @@ footer {
   position: fixed;
   inset: 0;
   z-index: 10;
-  background: #050914eF;
+  background: #050914ef;
   align-items: center;
   justify-content: center;
   padding: 20px;
 }
 
-.modal.show { display: flex; }
+.modal.show {
+  display: flex;
+}
 
 .modal-box {
   width: min(500px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
   padding: 35px 28px;
   background: linear-gradient(145deg, #202b43, #111a2e);
   border: 1px solid #d9bd8270;
   border-radius: 5px;
   text-align: center;
   box-shadow: 0 20px 90px #0008;
-  animation: appear .35s ease;
+  animation: modalReveal .55s cubic-bezier(.2,.8,.2,1);
 }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: scale(.88) translateY(25px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
 }
 
 .modal-box h3 {
@@ -326,6 +408,10 @@ footer {
   font-size: 10px;
 }
 
+.modal-close:hover {
+  background: #d9bd8218;
+}
+
 .drawing-placeholder {
   border: 1px dashed #d9bd8270;
   padding: 30px 15px;
@@ -344,16 +430,6 @@ footer {
   border-radius: 4px;
 }
 
-@media(max-width: 520px) {
-  section { padding: 70px 0; }
-  .stars-area { gap: 10px; }
-  .star-card { min-height: 105px; }
-  .star-icon { font-size: 25px; }
-  .star-card small { font-size: 8px; }
-  .special-star { grid-column: 2; }
-}
-
-/* Плавное появление элементов при прокрутке */
 .reveal {
   opacity: 0;
   transform: translateY(30px);
@@ -363,19 +439,6 @@ footer {
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
-}
-
-/* Появление заголовков */
-.hero h1 {
-  animation: titleAppear 1.5s ease both;
-}
-
-.hero .eyebrow {
-  animation: titleAppear 1s ease both;
-}
-
-.hero-subtitle {
-  animation: titleAppear 2s ease both;
 }
 
 @keyframes titleAppear {
@@ -391,105 +454,78 @@ footer {
   }
 }
 
-/* Плавное свечение звёзд */
-.star-card {
-  animation: starFloat 4s ease-in-out infinite;
-}
-
-.star-card:nth-child(even) {
-  animation-delay: 1s;
-}
-
-@keyframes starFloat {
-  0%, 100% {
-    transform: translateY(0);
+@media(max-width: 520px) {
+  section {
+    padding: 70px 0;
   }
-  50% {
-    transform: translateY(-5px);
+
+  .stars-area {
+    gap: 10px;
   }
-}
 
-/* Вспышка при открытии звезды */
-.star-card.burst {
-  animation: starBurst .65s ease;
-}
-
-@keyframes starBurst {
-  0% { transform: scale(1); box-shadow: 0 0 0 transparent; }
-  45% {
-    transform: scale(1.15);
-    box-shadow: 0 0 35px #e8c982aa;
+  .star-card {
+    min-height: 105px;
   }
-  100% { transform: scale(1); }
-}
 
-/* Более выразительное появление окна */
-.modal-box {
-  animation: modalReveal .55s cubic-bezier(.2,.8,.2,1);
-}
-
-@keyframes modalReveal {
-  from {
-    opacity: 0;
-    transform: scale(.88) translateY(25px);
-    filter: blur(5px);
+  .star-icon {
+    font-size: 25px;
   }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-    filter: blur(0);
+
+  .star-card small {
+    font-size: 8px;
   }
-}
 
-/* Медленное движение золотых частиц */
-.particle {
-  animation:
-    twinkle 3s infinite alternate,
-    drift 15s ease-in-out infinite alternate;
-}
+  .special-star {
+    grid-column: 2;
+  }
 
-@keyframes drift {
-  from { margin-top: 0; margin-left: 0; }
-  to { margin-top: -35px; margin-left: 18px; }
-}
-
-/* Плавное появление финального послания */
-.final-message {
-  animation: titleAppear 1.2s ease both;
+  .final-message {
+    padding: 25px 18px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
   }
 }
-
 </style>
 </head>
+
 <body>
 
 <div id="particles"></div>
 
 <main>
+
   <section class="hero">
     <div class="eyebrow">A special day • 23 December</div>
+
     <h1>С днём рождения,<br>Ксюша</h1>
+
     <div class="gold-line"></div>
+
     <div class="hero-subtitle">
       23 года.<br>
       И целая вселенная впереди.
     </div>
-    <button class="main-button" onclick="document.getElementById('letter-section').scrollIntoView({behavior:'smooth'})">
+
+    <button class="main-button"
+      onclick="document.getElementById('letter-section').scrollIntoView({behavior:'smooth'})">
       ДЛЯ ТЕБЯ
     </button>
+
     <div class="scroll-hint">ЛИСТАЙ НИЖЕ ↓</div>
   </section>
 
   <section id="letter-section">
     <div class="eyebrow">A letter for you</div>
     <h2>Несколько важных слов</h2>
-    <div class="section-description">То, что я хочу сказать тебе в этот день.</div>
+    <div class="section-description">
+      То, что я хочу сказать тебе в этот день.
+    </div>
 
     <div class="letter">
       <div class="letter-title">Моей Ксюше ❤️</div>
@@ -522,31 +558,65 @@ footer {
   <section id="stars-section">
     <div class="eyebrow">Our little universe</div>
     <h2>Звёзды для тебя</h2>
+
     <div class="section-description">
       В каждой звезде спрятано что-то от меня.<br>
       Открывай их по одной.
     </div>
 
     <div class="stars-area" id="starsArea">
-      <button class="star-card" onclick="openNote(0,this)"><span class="star-icon">✦</span><small>01</small></button>
-      <button class="star-card" onclick="openNote(1,this)"><span class="star-icon">✧</span><small>02</small></button>
-      <button class="star-card" onclick="openNote(2,this)"><span class="star-icon">✦</span><small>03</small></button>
-      <button class="star-card" onclick="openNote(3,this)"><span class="star-icon">✧</span><small>04</small></button>
-      <button class="star-card" onclick="openNote(4,this)"><span class="star-icon">✦</span><small>05</small></button>
-      <button class="star-card" onclick="openNote(5,this)"><span class="star-icon">✧</span><small>06</small></button>
-      <button class="star-card" onclick="openNote(6,this)"><span class="star-icon">✦</span><small>07</small></button>
-      <button class="star-card" onclick="openNote(7,this)"><span class="star-icon">✧</span><small>08</small></button>
-      <button class="star-card" onclick="openNote(8,this)"><span class="star-icon">✦</span><small>09</small></button>
-      <button class="star-card special-star" onclick="specialStar()">
-        <span class="star-icon">★</span><small>ДЛЯ ТЕБЯ</small>
+
+      <button class="star-card" onclick="openNote(0,this)">
+        <span class="star-icon">✦</span><small>01</small>
       </button>
+
+      <button class="star-card" onclick="openNote(1,this)">
+        <span class="star-icon">✧</span><small>02</small>
+      </button>
+
+      <button class="star-card" onclick="openNote(2,this)">
+        <span class="star-icon">✦</span><small>03</small>
+      </button>
+
+      <button class="star-card" onclick="openNote(3,this)">
+        <span class="star-icon">✧</span><small>04</small>
+      </button>
+
+      <button class="star-card" onclick="openNote(4,this)">
+        <span class="star-icon">✦</span><small>05</small>
+      </button>
+
+      <button class="star-card" onclick="openNote(5,this)">
+        <span class="star-icon">✧</span><small>06</small>
+      </button>
+
+      <button class="star-card" onclick="openNote(6,this)">
+        <span class="star-icon">✦</span><small>07</small>
+      </button>
+
+      <button class="star-card" onclick="openNote(7,this)">
+        <span class="star-icon">✧</span><small>08</small>
+      </button>
+
+      <button class="star-card" onclick="openNote(8,this)">
+        <span class="star-icon">✦</span><small>09</small>
+      </button>
+
+      <button class="star-card special-star" onclick="specialStar()">
+        <span class="star-icon">★</span>
+        <small>ДЛЯ ТЕБЯ</small>
+      </button>
+
     </div>
 
-    <div class="progress" id="progress">ОТКРЫТО: 0 / 9</div>
+    <div class="progress" id="progress">
+      ОТКРЫТО: 0 / 9
+    </div>
 
     <div class="final-message" id="finalMessage">
       <div class="eyebrow">One last thing</div>
       <h3>И напоследок...</h3>
+
       <p>
         Знаешь, я мог бы написать ещё сотню записок,
         но ни одна из них не смогла бы вместить всё,
@@ -559,6 +629,7 @@ footer {
       </p>
     </div>
   </section>
+
 </main>
 
 <footer>
@@ -567,22 +638,41 @@ footer {
 
 <div class="modal" id="modal" onclick="closeModal(event)">
   <div class="modal-box" onclick="event.stopPropagation()">
-    <div class="eyebrow" id="modalEyebrow">A little secret</div>
+
+    <div class="eyebrow" id="modalEyebrow">
+      A little secret
+    </div>
+
     <h3 id="modalTitle">Для тебя</h3>
+
     <p id="modalText"></p>
+
     <div id="drawingArea" style="display:none">
-      <img class="drawing" id="drawingImage" src="surprise.png" alt="Сюрприз для Ксюши">
+
+      <img
+        class="drawing"
+        id="drawingImage"
+        src="surprise.png"
+        alt="Сюрприз для Ксюши"
+      >
+
       <div class="drawing-placeholder" id="drawingPlaceholder">
         Здесь скоро появится мой особенный рисунок ❤️
       </div>
+
       <p>Я приготовил это специально для тебя. ❤️</p>
     </div>
-    <button class="modal-close" onclick="hideModal()">ЗАКРЫТЬ</button>
+
+    <button class="modal-close" onclick="hideModal()">
+      ЗАКРЫТЬ
+    </button>
+
   </div>
 </div>
 
 <script>
 const notes = [
+
 "Я ценю то, что даже когда тебе совсем не хочется готовить или ты устала, ты всё равно находишь силы приготовить что-нибудь для меня. И у тебя ведь всегда получается вкусно. Я замечаю это и очень ценю твою заботу.",
 
 "Мне очень нравится, когда ты совершенно неожиданно начинаешь напевать какие-нибудь случайные отрывки из песен. Особенно когда делаешь это так забавно и непринуждённо. Такие мелочи всегда вызывают у меня улыбку.",
@@ -600,52 +690,84 @@ const notes = [
 "Я хочу просыпаться по утрам рядом с тобой, лежать в одной кровати и видеть тебя сонной. Даже от одной мысли об этом мне становится тепло. Мне хочется, чтобы однажды это стало нашей обычной жизнью.",
 
 "Я хочу проводить с тобой вечера и выходные. Иногда заниматься чем-нибудь творческим, а иногда просто валяться вместе и смотреть фильмы, сериалы или аниме. Играть в компьютерные или карточные игры. Хочу сходить с тобой в кино, караоке и много других мест. Хочу сделать парные татуировки, делать друг другу грим и пробовать всякие интересные штуки. В общем, я хочу не просто особенных событий, а целую жизнь, наполненную такими моментами вместе с тобой."
+
 ];
 
 let opened = new Set();
 let specialStep = 0;
 
 function openNote(index, element) {
+
   element.classList.remove('burst');
-void element.offsetWidth;
-element.classList.add('burst');
-  document.getElementById('modalEyebrow').textContent = 'Маленькое признание';
-  document.getElementById('modalTitle').textContent = 'Для тебя ❤️';
-  document.getElementById('modalText').textContent = notes[index];
-  document.getElementById('drawingArea').style.display = 'none';
+  void element.offsetWidth;
+  element.classList.add('burst');
+
+  document.getElementById('modalEyebrow').textContent =
+    'Маленькое признание';
+
+  document.getElementById('modalTitle').textContent =
+    'Для тебя ❤️';
+
+  document.getElementById('modalText').textContent =
+    notes[index];
+
+  document.getElementById('drawingArea').style.display =
+    'none';
+
   document.getElementById('modal').classList.add('show');
 
   opened.add(index);
   element.classList.add('opened');
+
   document.getElementById('progress').textContent =
     'ОТКРЫТО: ' + opened.size + ' / 9';
 
   if (opened.size === 9) {
-    document.getElementById('finalMessage').style.display = 'block';
+    const finalMessage = document.getElementById('finalMessage');
+    finalMessage.classList.add('visible-final');
   }
 }
 
 function specialStar() {
+
   const modal = document.getElementById('modal');
   const title = document.getElementById('modalTitle');
   const text = document.getElementById('modalText');
   const area = document.getElementById('drawingArea');
 
   area.style.display = 'none';
-  document.getElementById('modalEyebrow').textContent = 'Особенная звезда';
+
+  document.getElementById('modalEyebrow').textContent =
+    'Особенная звезда';
 
   if (specialStep === 0) {
+
     title.textContent = 'Ой, Ксюша, это ты?';
-    text.textContent = 'По адресу, похоже, попала! Так вот, я тебя люблю. Но надо нажать ещё раз.';
+
+    text.textContent =
+      'По адресу, похоже, попала! Так вот, я тебя люблю. Но надо нажать ещё раз.';
+
   } else if (specialStep === 1) {
+
     title.textContent = 'О, нажала!';
-    text.textContent = 'А я снова тебя люблю. И с днём рождения, кстати!';
+
+    text.textContent =
+      'А я снова тебя люблю. И с днём рождения, кстати!';
+
   } else if (specialStep === 2) {
+
     title.textContent = 'И снова здравствуй!';
-    text.textContent = 'Ещё раз нажмёшь — и, возможно, увидишь кое-что интересное)))';
+
+    text.textContent =
+      'Ещё раз нажмёшь — и, возможно, увидишь кое-что интересное)))';
+
   } else {
+
     title.textContent = 'А вот и сюрприз!';
-    text.textContent = 'Я приготовил кое-что специально для тебя.';
+
+    text.textContent =
+      'Я приготовил кое-что специально для тебя.';
+
     area.style.display = 'block';
 
     const img = document.getElementById('drawingImage');
@@ -655,6 +777,7 @@ function specialStar() {
       img.style.display = 'block';
       placeholder.style.display = 'none';
     };
+
     img.onerror = () => {
       img.style.display = 'none';
       placeholder.style.display = 'block';
@@ -663,10 +786,16 @@ function specialStar() {
     if (img.complete && img.naturalWidth > 0) {
       img.style.display = 'block';
       placeholder.style.display = 'none';
+    } else {
+      img.style.display = 'none';
+      placeholder.style.display = 'block';
     }
   }
 
-  if (specialStep < 3) specialStep++;
+  if (specialStep < 3) {
+    specialStep++;
+  }
+
   modal.classList.add('show');
 }
 
@@ -675,27 +804,41 @@ function hideModal() {
 }
 
 function closeModal(event) {
-  if (event.target.id === 'modal') hideModal();
+  if (event.target.id === 'modal') {
+    hideModal();
+  }
 }
 
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') hideModal();
+  if (event.key === 'Escape') {
+    hideModal();
+  }
 });
 
 // Золотые частицы на фоне
+
 const particles = document.getElementById('particles');
 
 for (let i = 0; i < 75; i++) {
+
   const particle = document.createElement('div');
+
   particle.className = 'particle';
+
   particle.style.left = Math.random() * 100 + '%';
   particle.style.top = Math.random() * 100 + '%';
-  particle.style.animationDelay = Math.random() * 4 + 's';
-  particle.style.animationDuration = (2 + Math.random() * 4) + 's';
+
+  particle.style.animationDelay =
+    Math.random() * 4 + 's';
+
+  particle.style.animationDuration =
+    (2 + Math.random() * 4) + 's';
+
   particles.appendChild(particle);
 }
 
 // Появление элементов при прокрутке
+
 const revealElements = document.querySelectorAll(
   'section:not(.hero), .letter, .star-card'
 );
@@ -705,12 +848,18 @@ revealElements.forEach(element => {
 });
 
 const revealObserver = new IntersectionObserver(entries => {
+
   entries.forEach(entry => {
+
     if (entry.isIntersecting) {
+
       entry.target.classList.add('visible');
+
       revealObserver.unobserve(entry.target);
     }
+
   });
+
 }, {
   threshold: 0.12
 });
