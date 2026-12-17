@@ -177,9 +177,7 @@ h1 {
   border-right: 1px solid #d9bd8230;
 }
 
-.countdown-item:last-child {
-  border-right: 0;
-}
+.countdown-item:last-child { border-right: 0; }
 
 .countdown-number {
   display: block;
@@ -244,6 +242,66 @@ h2 {
   font-size: 13px;
   line-height: 1.9;
 }
+
+/* Правила сайта */
+
+.rules-card {
+  width: min(620px, 94%);
+  margin: 30px auto 35px;
+  padding: 25px 25px 23px;
+  border: 1px solid #d9bd8250;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #17233cdd, #101a30dd);
+  box-shadow: 0 12px 40px #00000025;
+  text-align: left;
+}
+
+.rules-title {
+  margin-bottom: 18px;
+  color: var(--light);
+  font-family: Cinzel, serif;
+  font-size: 19px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.rules-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rules;
+}
+
+.rules-list li {
+  position: relative;
+  margin: 13px 0;
+  padding-left: 32px;
+  color: #d5d1d2;
+  font-size: 12px;
+  line-height: 1.8;
+  counter-increment: rules;
+}
+
+.rules-list li::before {
+  content: counter(rules, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--gold);
+  font-family: Cinzel, serif;
+  font-size: 11px;
+}
+
+.rules-footnote {
+  margin-top: 18px;
+  color: var(--gold);
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: center;
+  letter-spacing: .5px;
+}
+
+/* Звёздное сердце */
 
 .heart-section { padding-top: 55px; }
 
@@ -331,6 +389,36 @@ h2 {
   text-shadow: 0 0 15px #fff0bd, 0 0 35px var(--gold);
 }
 
+/* Заблокированная финальная звезда */
+
+.special-star.locked {
+  opacity: .35;
+  filter: grayscale(.8);
+  cursor: not-allowed;
+  animation: none;
+}
+
+.special-star.locked:hover {
+  filter: grayscale(.8);
+}
+
+.special-star.locked .star-icon {
+  color: #9295a3;
+  text-shadow: none;
+  animation: none;
+}
+
+.special-star.unlocked-final {
+  opacity: 1;
+  animation: starFloat 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 13px #f1dfb5);
+}
+
+.special-star.unlocked-final .star-icon {
+  color: #fff0bd;
+  animation: mainGlow 1.8s ease-in-out infinite alternate;
+}
+
 .s1 { left: 30%; top: 13%; }
 .s2 { left: 42%; top: 8%; }
 .s3 { left: 58%; top: 8%; }
@@ -339,7 +427,7 @@ h2 {
 .s6 { left: 35%; top: 40%; }
 .s7 { left: 65%; top: 40%; }
 .s8 { left: 81%; top: 35%; }
-.s9 { left: 50%; top: 61%; }
+
 .main-star { left: 50%; top: 34%; }
 .special-star { left: 50%; top: 86%; }
 
@@ -357,6 +445,7 @@ h2 {
 }
 
 .side-heart-button.left { left: -2%; top: 37%; }
+
 .side-heart-button.right {
   right: -2%;
   top: 37%;
@@ -437,6 +526,16 @@ h2 {
   letter-spacing: 2px;
 }
 
+.unlock-hint {
+  margin: 12px auto 0;
+  color: #a9a7b1;
+  font-size: 10px;
+  line-height: 1.8;
+  letter-spacing: .5px;
+}
+
+/* Письмо */
+
 .letter-wrap {
   width: min(760px, 92%);
   margin: 20px auto 0;
@@ -476,6 +575,8 @@ h2 {
   font-size: 14px;
   line-height: 2;
 }
+
+/* Окна с признаниями */
 
 .modal {
   position: fixed;
@@ -525,21 +626,38 @@ h2 {
   letter-spacing: 2px;
 }
 
-.drawing {
-  display: none;
-  width: 100%;
-  max-height: 420px;
-  margin-top: 20px;
-  object-fit: contain;
+/* Особенное финальное окно */
+
+.modal-box.final-stage {
+  border-color: #f1dfb5;
+  background:
+    radial-gradient(ellipse at 50% 0%, #465273, transparent 65%),
+    #17233c;
+  box-shadow: 0 0 35px #d9bd8250, 0 20px 90px #0009;
+  animation: finalAppear .9s ease both;
 }
 
-.drawing-placeholder {
-  margin-top: 20px;
-  padding: 30px 15px;
-  border: 1px dashed #d9bd8270;
-  color: #c9c0ad;
-  font-size: 12px;
-  line-height: 1.8;
+.modal-box.final-stage h3 {
+  font-size: clamp(27px, 7vw, 36px);
+  text-shadow: 0 0 20px #d9bd8270;
+}
+
+.final-symbol {
+  margin: 10px auto 18px;
+  color: #fff0bd;
+  font-size: 52px;
+  text-shadow: 0 0 15px #fff0bd, 0 0 35px var(--gold);
+  animation: finalSymbolGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes finalAppear {
+  from { opacity: 0; transform: scale(.88) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes finalSymbolGlow {
+  from { transform: scale(.92); filter: brightness(.8); }
+  to { transform: scale(1.08); filter: brightness(1.4); }
 }
 
 .final-message {
@@ -574,7 +692,7 @@ footer {
   letter-spacing: 2px;
 }
 
-/* Большое сердце с рисунком */
+/* Большое сердце с сюрпризами */
 
 .heart-reveal {
   position: fixed;
@@ -621,9 +739,6 @@ footer {
   overflow: visible;
 }
 
-/* Светлая заливка вместо тёмно-синей.
-   Благодаря этому чёрная подпись на рисунке будет заметнее. */
-
 .reveal-heart > svg path {
   fill: #f1e7cf;
   stroke: var(--gold);
@@ -631,8 +746,6 @@ footer {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-
-/* Рисунок увеличен, но остаётся внутри большого сердца */
 
 .reveal-content {
   position: absolute;
@@ -656,10 +769,6 @@ footer {
   max-height: 100%;
   object-fit: contain;
   object-position: center;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  filter: none;
 }
 
 .dedication {
@@ -690,7 +799,7 @@ footer {
   font-size: 19px;
 }
 
-/* Настройки для телефонов */
+/* Телефоны */
 
 @media (max-width: 650px) {
   section { padding: 65px 0; }
@@ -710,9 +819,7 @@ footer {
     line-height: 1.16;
   }
 
-  .hero-subtitle {
-    font-size: 12px;
-  }
+  .hero-subtitle { font-size: 12px; }
 
   .countdown {
     width: min(100%, 470px);
@@ -740,13 +847,16 @@ footer {
     font-size: 9px;
   }
 
-  .main-button {
-    margin-top: 28px;
+  .main-button { margin-top: 28px; }
+  .scroll-hint { margin-top: 28px; }
+
+  .rules-card {
+    padding: 21px 17px;
+    margin-top: 25px;
   }
 
-  .scroll-hint {
-    margin-top: 28px;
-  }
+  .rules-title { font-size: 17px; }
+  .rules-list li { font-size: 11px; }
 
   .heart-stage {
     height: 540px;
@@ -769,8 +879,6 @@ footer {
   .main-star .star-icon { font-size: 70px; }
   .special-star .star-icon { font-size: 48px; }
 
-  /* Сердечки отодвинуты от звёзд */
-
   .side-heart-button {
     width: 67px;
     height: 90px;
@@ -785,8 +893,6 @@ footer {
     right: 0;
     top: 47%;
   }
-
-  /* Звёзды раздвинуты и не пересекаются с сердечками */
 
   .s1 { left: 27%; top: 13%; }
   .s2 { left: 41%; top: 8%; }
@@ -815,9 +921,7 @@ footer {
 
   .letter p { font-size: 13px; }
 
-  .reveal-heart {
-    width: min(520px, 96vw);
-  }
+  .reveal-heart { width: min(520px, 96vw); }
 
   .reveal-content {
     width: 53%;
@@ -850,9 +954,7 @@ footer {
     padding-right: 6px;
   }
 
-  .countdown-label {
-    font-size: 7px;
-  }
+  .countdown-label { font-size: 7px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -884,17 +986,14 @@ footer {
         <span class="countdown-number" id="days">00</span>
         <span class="countdown-label">ДНЕЙ</span>
       </div>
-
       <div class="countdown-item">
         <span class="countdown-number" id="hours">00</span>
         <span class="countdown-label">ЧАСОВ</span>
       </div>
-
       <div class="countdown-item">
         <span class="countdown-number" id="minutes">00</span>
         <span class="countdown-label">МИНУТ</span>
       </div>
-
       <div class="countdown-item">
         <span class="countdown-number" id="seconds">00</span>
         <span class="countdown-label">СЕКУНД</span>
@@ -913,7 +1012,24 @@ footer {
   <h2>Целая вселенная для тебя</h2>
   <div class="section-description">
     Каждая звезда хранит что-то особенное.<br>
-    Нажимай на них и открывай маленькие секреты.
+    Но у этой маленькой вселенной есть свои правила.
+  </div>
+
+  <!-- Правила -->
+
+  <div class="rules-card">
+    <div class="rules-title">Правила нашей маленькой вселенной</div>
+
+    <ol class="rules-list">
+      <li>Здесь спрятаны девять маленьких звёзд. Каждая хранит отдельное признание или воспоминание.</li>
+      <li>В центре находится большая звезда. В ней спрятано моё письмо для тебя.</li>
+      <li>Два сердечка по бокам тоже хранят кое-что особенное. Не забудь заглянуть в них.</li>
+      <li>И самое главное: последняя звезда пока закрыта. Она откроется только тогда, когда ты соберёшь все девять маленьких звёзд.</li>
+    </ol>
+
+    <div class="rules-footnote">
+      Не торопись. Просто наслаждайся каждым маленьким сюрпризом. ❤️
+    </div>
   </div>
 
   <div class="heart-stage">
@@ -947,9 +1063,17 @@ footer {
       <span class="star-number">ДЛЯ ТЕБЯ</span>
     </button>
 
-    <button class="star-button special-star" onclick="specialStar(this)">
+    <!-- Последняя звезда изначально заблокирована -->
+
+    <button
+      class="star-button special-star locked"
+      id="specialStar"
+      onclick="specialStar(this)"
+      disabled
+      aria-label="Финальная звезда пока закрыта"
+    >
       <span class="star-icon">★</span>
-      <span class="star-number">СЮРПРИЗ</span>
+      <span class="star-number" id="specialStarLabel">ЗАКРЫТО</span>
     </button>
 
   </div>
@@ -960,6 +1084,10 @@ footer {
   </div>
 
   <div class="progress" id="progress">ОТКРЫТО: 0 / 9</div>
+
+  <div class="unlock-hint" id="unlockHint">
+    Открой все девять маленьких звёзд, чтобы получить доступ к последнему сюрпризу.
+  </div>
 
   <div class="final-message" id="finalMessage">
     <div class="eyebrow">One last thing</div>
@@ -1005,16 +1133,11 @@ footer {
 <footer>СОЗДАНО С ЛЮБОВЬЮ • СПЕЦИАЛЬНО ДЛЯ КСЮШИ</footer>
 
 <div class="modal" id="modal" onclick="closeModal(event)">
-  <div class="modal-box" onclick="event.stopPropagation()">
+  <div class="modal-box" id="modalBox" onclick="event.stopPropagation()">
     <div class="eyebrow" id="modalEyebrow">A little secret</div>
+    <div class="final-symbol" id="finalSymbol" style="display:none">✦</div>
     <h3 id="modalTitle">Для тебя ❤️</h3>
     <p id="modalText"></p>
-
-    <div id="drawingArea" style="display:none">
-      <img class="drawing" id="drawingImage" src="surprise.png" alt="Рисунок для Ксюши">
-      <div class="drawing-placeholder" id="drawingPlaceholder">Здесь скоро появится мой особенный рисунок ❤️</div>
-    </div>
-
     <button class="modal-close" onclick="hideModal()">ЗАКРЫТЬ</button>
   </div>
 </div>
@@ -1067,6 +1190,8 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 
+/* Девять маленьких признаний */
+
 const notes = [
 "Я ценю то, что даже когда тебе совсем не хочется готовить или ты устала, ты всё равно находишь силы приготовить что-нибудь для меня. И у тебя ведь всегда получается вкусно. Я замечаю это и очень ценю твою заботу.",
 
@@ -1090,13 +1215,21 @@ const notes = [
 let openedNotes = new Set();
 let specialStep = 0;
 
+
+/* Эффект нажатия */
+
 function clickStarEffect(element) {
   if (!element) return;
+
   element.classList.remove("burst");
   void element.offsetWidth;
   element.classList.add("burst");
+
   setTimeout(() => element.classList.remove("burst"), 750);
 }
+
+
+/* Большое письмо */
 
 function revealLetter(element) {
   clickStarEffect(element);
@@ -1115,85 +1248,148 @@ function revealLetter(element) {
   }
 }
 
+
+/* Обновление прогресса и открытие последней звезды */
+
+function updateProgress() {
+  const count = openedNotes.size;
+
+  document.getElementById("progress").textContent =
+    "ОТКРЫТО: " + count + " / 9";
+
+  const specialButton = document.getElementById("specialStar");
+  const specialLabel = document.getElementById("specialStarLabel");
+  const unlockHint = document.getElementById("unlockHint");
+
+  if (count === 9) {
+    specialButton.disabled = false;
+    specialButton.classList.remove("locked");
+    specialButton.classList.add("unlocked-final");
+
+    specialLabel.textContent = "ФИНАЛ";
+
+    unlockHint.textContent =
+      "Ты собрала все девять звёзд. Теперь последняя звезда открыта. ❤️";
+
+    document.getElementById("finalMessage").style.display = "block";
+  } else {
+    specialButton.disabled = true;
+    specialButton.classList.add("locked");
+    specialButton.classList.remove("unlocked-final");
+
+    specialLabel.textContent = "ЗАКРЫТО";
+
+    unlockHint.textContent =
+      "Открой ещё " + (9 - count) +
+      " маленьких звёзд, чтобы получить доступ к последнему сюрпризу.";
+  }
+}
+
+
+/* Открытие маленьких звёзд */
+
 function openNote(index, element) {
   clickStarEffect(element);
 
-  document.getElementById("modalEyebrow").textContent = "Маленькое признание";
-  document.getElementById("modalTitle").textContent = "Для тебя ❤️";
+  document.getElementById("modalBox").classList.remove("final-stage");
+  document.getElementById("finalSymbol").style.display = "none";
+
+  document.getElementById("modalEyebrow").textContent =
+    "Маленькое признание";
+
+  document.getElementById("modalTitle").textContent =
+    "Для тебя ❤️";
+
   document.getElementById("modalText").textContent = notes[index];
-  document.getElementById("drawingArea").style.display = "none";
+
   document.getElementById("modal").classList.add("show");
 
   openedNotes.add(index);
   element.classList.add("opened");
 
-  document.getElementById("progress").textContent =
-    "ОТКРЫТО: " + openedNotes.size + " / 9";
-
-  if (openedNotes.size === 9) {
-    document.getElementById("finalMessage").style.display = "block";
-  }
+  updateProgress();
 }
 
+
+/* Последняя звезда: три шуточных сообщения и финал */
+
 function specialStar(element) {
+  // Дополнительная проверка на случай попытки обойти блокировку
+  if (openedNotes.size !== 9) {
+    return;
+  }
+
+  if (element.disabled) return;
+
   clickStarEffect(element);
 
   const title = document.getElementById("modalTitle");
   const text = document.getElementById("modalText");
-  const area = document.getElementById("drawingArea");
-  const img = document.getElementById("drawingImage");
-  const placeholder = document.getElementById("drawingPlaceholder");
+  const eyebrow = document.getElementById("modalEyebrow");
+  const modalBox = document.getElementById("modalBox");
+  const finalSymbol = document.getElementById("finalSymbol");
 
-  area.style.display = "none";
-  document.getElementById("modalEyebrow").textContent = "Особенная звезда";
+  modalBox.classList.remove("final-stage");
+  finalSymbol.style.display = "none";
+
+  eyebrow.textContent = "Особенная звезда";
 
   if (specialStep === 0) {
     title.textContent = "Ой, Ксюша, это ты?";
-    text.textContent = "По адресу, похоже, попала! Так вот, я тебя люблю. Но надо нажать ещё раз.";
+    text.textContent =
+      "По адресу, похоже, попала! Так вот, я тебя люблю. Но надо нажать ещё раз.";
+
   } else if (specialStep === 1) {
     title.textContent = "О, нажала!";
-    text.textContent = "А я снова тебя люблю. И с днём рождения, кстати!";
+    text.textContent =
+      "А я снова тебя люблю. И с днём рождения, кстати!";
+
   } else if (specialStep === 2) {
     title.textContent = "И снова здравствуй!";
-    text.textContent = "Ещё раз нажмёшь — и, возможно, увидишь кое-что интересное)))";
+    text.textContent =
+      "Ещё раз нажмёшь — и, возможно, увидишь кое-что интересное)))";
+
   } else {
+    // Четвёртое нажатие — финальное послание без повторного рисунка
+
+    modalBox.classList.add("final-stage");
+    finalSymbol.style.display = "block";
+
+    eyebrow.textContent = "The final star";
+
     title.textContent = "А вот и сюрприз!";
-    text.textContent = "Я приготовил кое-что специально для тебя. ❤️";
 
-    area.style.display = "block";
-    img.style.display = "none";
-    placeholder.style.display = "block";
-
-    img.onload = () => {
-      img.style.display = "block";
-      placeholder.style.display = "none";
-    };
-
-    img.onerror = () => {
-      img.style.display = "none";
-      placeholder.style.display = "block";
-    };
-
-    img.src = "surprise.png";
-
-    if (img.complete && img.naturalWidth > 0) {
-      img.style.display = "block";
-      placeholder.style.display = "none";
-    }
+    text.innerHTML =
+      "Ты добралась до самой последней звезды. ❤️<br><br>" +
+      "Я хотел, чтобы в конце этого маленького путешествия ты ещё раз " +
+      "почувствовала, как сильно ты мне дорога.<br><br>" +
+      "Пусть это будет не последняя наша маленькая вселенная, " +
+      "а только начало множества историй, которые мы ещё создадим вместе.<br><br>" +
+      "<strong style='color:#f1dfb5'>Я люблю тебя, Ксюша. И очень жду нашей встречи. ❤️</strong>";
   }
 
-  if (specialStep < 3) specialStep++;
+  if (specialStep < 3) {
+    specialStep++;
+  }
 
   document.getElementById("modal").classList.add("show");
 }
+
+
+/* Закрытие обычного окна */
 
 function hideModal() {
   document.getElementById("modal").classList.remove("show");
 }
 
 function closeModal(event) {
-  if (event.target.id === "modal") hideModal();
+  if (event.target.id === "modal") {
+    hideModal();
+  }
 }
+
+
+/* Боковые сердечки */
 
 function openHeartGift(type) {
   const content = document.getElementById("heartRevealContent");
@@ -1207,11 +1403,14 @@ function openHeartGift(type) {
   } else {
     const message = document.createElement("div");
     message.className = "dedication";
-    message.innerHTML = 'Ксюше<br>от Рустама<span>Я вообще люблю тебя! ❤️</span>';
+    message.innerHTML =
+      'Ксюше<br>от Рустама<span>Я вообще люблю тебя! ❤️</span>';
+
     content.appendChild(message);
   }
 
   const overlay = document.getElementById("heartReveal");
+
   overlay.classList.remove("show");
   void overlay.offsetWidth;
   overlay.classList.add("show");
@@ -1219,12 +1418,18 @@ function openHeartGift(type) {
 
 function hideHeartGift(event) {
   if (event) event.stopPropagation();
+
   document.getElementById("heartReveal").classList.remove("show");
 }
 
 function closeHeartGift(event) {
-  if (event.target.id === "heartReveal") hideHeartGift();
+  if (event.target.id === "heartReveal") {
+    hideHeartGift();
+  }
 }
+
+
+/* Закрытие окон клавишей Escape */
 
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
@@ -1240,21 +1445,25 @@ const sky = document.getElementById("sky");
 
 for (let i = 0; i < 105; i++) {
   const particle = document.createElement("div");
+
   particle.className = "particle";
   particle.style.left = Math.random() * 100 + "%";
   particle.style.top = Math.random() * 100 + "%";
   particle.style.animationDelay = Math.random() * 5 + "s";
   particle.style.animationDuration = 2 + Math.random() * 4 + "s";
+
   sky.appendChild(particle);
 }
 
 for (let i = 0; i < 45; i++) {
   const sparkle = document.createElement("div");
+
   sparkle.className = "sparkle";
   sparkle.style.left = Math.random() * 100 + "%";
   sparkle.style.top = Math.random() * 100 + "%";
 
   const size = 5 + Math.random() * 9;
+
   sparkle.style.width = size + "px";
   sparkle.style.height = size + "px";
   sparkle.style.animationDelay = Math.random() * 8 + "s";
@@ -1262,7 +1471,11 @@ for (let i = 0; i < 45; i++) {
 
   sky.appendChild(sparkle);
 }
-</script>
 
+/* Начальное состояние */
+
+updateProgress();
+
+</script>
 </body>
 </html>
