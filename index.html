@@ -551,16 +551,31 @@ footer {
   overflow: visible;
 }
 
+/* ИЗМЕНЕНО: большое сердце плавно меняет цвет.
+   Светлая заливка помогает видеть чёрную подпись и дату. */
+
 .reveal-heart > svg path {
-  fill: #15213a;
+  fill: #f3e8ce;
   stroke: var(--gold);
   stroke-width: 3.5;
   stroke-linecap: round;
   stroke-linejoin: round;
+  animation: heartColorShift 8s ease-in-out infinite;
 }
 
-/* Рисунок уменьшен и расположен выше, чтобы подпись и дата
-   не пересекали золотую рамку большого сердца. */
+@keyframes heartColorShift {
+  0%, 100% {
+    fill: #f3e8ce;
+  }
+  33% {
+    fill: #e8e4f4;
+  }
+  66% {
+    fill: #f4dfe3;
+  }
+}
+
+/* Рисунок расположен внутри большого сердца */
 
 .reveal-content {
   position: absolute;
