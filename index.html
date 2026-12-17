@@ -7,7 +7,6 @@
 <title>Для Ксюши ❤️</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Lora:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
@@ -373,27 +372,6 @@ h2 {
   margin: 20px auto 0;
 }
 
-.letter-gate {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  margin: 30px auto;
-  padding: 15px 25px;
-  border: 0;
-  background: transparent;
-  color: var(--light);
-  letter-spacing: 2px;
-  font-size: 9px;
-}
-
-.gate-star {
-  font-size: 48px;
-  color: #fff0bd;
-  text-shadow: 0 0 15px #fff0bd, 0 0 35px var(--gold);
-  animation: mainGlow 2.5s ease-in-out infinite alternate;
-}
-
 .letter {
   display: none;
   padding: clamp(25px, 6vw, 55px);
@@ -526,7 +504,7 @@ footer {
   letter-spacing: 2px;
 }
 
-/* Открывающееся большое сердце */
+/* Большое сердце с рисунком */
 
 .heart-reveal {
   position: fixed;
@@ -558,7 +536,7 @@ footer {
   justify-content: center;
   transform: scale(.35);
   animation: heartExpand .75s cubic-bezier(.2,.85,.25,1.15) forwards;
-  filter: drop-shadow(0 0 30px #d9bd8260);
+  filter: drop-shadow(0 0 12px #d9bd8225);
 }
 
 @keyframes heartExpand {
@@ -581,15 +559,16 @@ footer {
   stroke-linejoin: round;
 }
 
-/* ВАЖНО: рисунок теперь ограничен внутренней областью сердца */
+/* Рисунок уменьшен и расположен выше, чтобы подпись и дата
+   не пересекали золотую рамку большого сердца. */
 
 .reveal-content {
   position: absolute;
   z-index: 1;
   left: 50%;
-  top: 48%;
-  width: 76%;
-  height: 73%;
+  top: 41%;
+  width: 38%;
+  height: 38%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -608,7 +587,7 @@ footer {
   border: 0;
   border-radius: 0;
   background: transparent;
-  filter: drop-shadow(0 0 8px #d9bd8220);
+  filter: drop-shadow(0 0 2px #d9bd8218);
 }
 
 .dedication {
@@ -664,14 +643,11 @@ footer {
   .special-star { left: 50%; top: 87%; }
   .letter p { font-size: 13px; }
 
-  .reveal-heart {
-    width: min(520px, 96vw);
-  }
-
+  .reveal-heart { width: min(520px, 96vw); }
   .reveal-content {
-    width: 76%;
-    height: 70%;
-    top: 47%;
+    width: 38%;
+    height: 38%;
+    top: 41%;
   }
 }
 
@@ -780,11 +756,6 @@ footer {
   <div class="section-description">Его можно открыть большой звездой в центре сердца.</div>
 
   <div class="letter-wrap">
-    <button class="letter-gate" id="letterGate" onclick="revealLetter(this)">
-      <span class="gate-star">★</span>
-      <span>НАЖМИ НА ЗВЕЗДУ, ЧТОБЫ ПРОЧИТАТЬ</span>
-    </button>
-
     <div class="letter" id="mainLetter">
       <div class="letter-title">Моей Ксюше ❤️</div>
       <p>Привет, Ксюша!</p>
@@ -868,11 +839,8 @@ function revealLetter(element) {
   clickStarEffect(element);
 
   const letter = document.getElementById("mainLetter");
-  const gate = document.getElementById("letterGate");
-
   if (!letter.classList.contains("unlocked")) {
     letter.classList.add("unlocked");
-    gate.style.display = "none";
     document.getElementById("mainStar").classList.add("opened");
 
     setTimeout(() => {
