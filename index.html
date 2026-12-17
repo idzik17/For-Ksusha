@@ -100,7 +100,7 @@ section {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 50px 20px;
+  padding: 65px 20px 45px;
 }
 
 .eyebrow {
@@ -137,8 +137,79 @@ h1 {
   background: var(--gold);
 }
 
+/* Отсчёт до встречи */
+
+.countdown {
+  width: min(525px, 94vw);
+  margin: 42px auto 0;
+  padding: 25px 18px 24px;
+  border: 1px solid #d9bd8250;
+  border-radius: 7px;
+  background: #111b324d;
+  box-shadow: 0 12px 45px #00000025;
+  text-align: center;
+}
+
+.countdown-title {
+  margin-bottom: 23px;
+  color: var(--light);
+  font-family: Cinzel, serif;
+  font-size: clamp(17px, 4vw, 22px);
+  letter-spacing: 2px;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  align-items: center;
+  justify-items: stretch;
+}
+
+.countdown-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 5px 2px;
+  border-right: 1px solid #d9bd8230;
+}
+
+.countdown-item:last-child {
+  border-right: 0;
+}
+
+.countdown-number {
+  display: block;
+  width: 100%;
+  color: var(--light);
+  font-family: Cinzel, serif;
+  font-size: clamp(25px, 6vw, 34px);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.countdown-label {
+  margin-top: 8px;
+  color: #aaaab5;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.countdown-date {
+  margin-top: 24px;
+  color: #c8c4c1;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
 .main-button {
-  margin-top: 28px;
+  margin-top: 38px;
   padding: 15px 32px;
   border: 1px solid var(--gold);
   border-radius: 3px;
@@ -156,76 +227,10 @@ h1 {
 }
 
 .scroll-hint {
-  position: absolute;
-  bottom: 28px;
+  margin-top: 35px;
   color: #8c91a1;
   font-size: 9px;
   letter-spacing: 3px;
-}
-
-/* Отсчёт до встречи */
-
-.countdown {
-  width: min(470px, 92vw);
-  margin: 28px auto 0;
-  padding: 22px 18px;
-  border: 1px solid #d9bd8250;
-  border-radius: 5px;
-  background: #111b326e;
-  box-shadow: 0 0 35px #d9bd8210;
-}
-
-.countdown-heading {
-  margin-bottom: 17px;
-  color: var(--light);
-  font-family: Cinzel, serif;
-  font-size: 15px;
-  letter-spacing: 2px;
-}
-
-.countdown-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-
-.countdown-unit {
-  padding: 10px 3px;
-  border-right: 1px solid #d9bd8230;
-}
-
-.countdown-unit:last-child { border-right: 0; }
-
-.countdown-number {
-  display: block;
-  color: #f1dfb5;
-  font-family: Cinzel, serif;
-  font-size: clamp(23px, 5vw, 34px);
-  text-shadow: 0 0 18px #d9bd8250;
-  font-variant-numeric: tabular-nums;
-}
-
-.countdown-label {
-  display: block;
-  margin-top: 5px;
-  color: #aaa9b4;
-  font-size: 9px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.countdown-date {
-  margin-top: 15px;
-  color: #b9a77f;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.countdown-finished {
-  color: var(--light);
-  font-family: Lora, serif;
-  font-size: 16px;
-  line-height: 1.8;
 }
 
 h2 {
@@ -601,7 +606,7 @@ footer {
   justify-content: center;
   transform: scale(.35);
   animation: heartExpand .75s cubic-bezier(.2,.85,.25,1.15) forwards;
-  filter: drop-shadow(0 0 12px #d9bd8225);
+  filter: drop-shadow(0 0 12px #d9bd8250);
 }
 
 @keyframes heartExpand {
@@ -616,21 +621,26 @@ footer {
   overflow: visible;
 }
 
+/* Светлая заливка вместо тёмно-синей.
+   Благодаря этому чёрная подпись на рисунке будет заметнее. */
+
 .reveal-heart > svg path {
-  fill: #15213a;
+  fill: #f1e7cf;
   stroke: var(--gold);
   stroke-width: 3.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
+/* Рисунок увеличен, но остаётся внутри большого сердца */
+
 .reveal-content {
   position: absolute;
   z-index: 1;
   left: 50%;
-  top: 41%;
-  width: 38%;
-  height: 38%;
+  top: 42%;
+  width: 53%;
+  height: 55%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -649,16 +659,15 @@ footer {
   border: 0;
   border-radius: 0;
   background: transparent;
-  filter: drop-shadow(0 0 2px #d9bd8218);
+  filter: none;
 }
 
 .dedication {
   font-family: Lora, serif;
-  color: var(--light);
+  color: #27324a;
   font-size: clamp(17px, 4vw, 25px);
   line-height: 1.8;
   text-align: center;
-  text-shadow: 0 0 18px #d9bd8260;
 }
 
 .dedication span {
@@ -681,40 +690,169 @@ footer {
   font-size: 19px;
 }
 
+/* Настройки для телефонов */
+
 @media (max-width: 650px) {
   section { padding: 65px 0; }
-  .heart-stage { height: 500px; width: 100%; margin-top: 25px; }
-  .star-button { width: 54px; height: 65px; }
+
+  .hero {
+    min-height: 100svh;
+    padding: 55px 15px 35px;
+  }
+
+  .eyebrow {
+    letter-spacing: 3px;
+    font-size: 9px;
+  }
+
+  h1 {
+    font-size: clamp(39px, 10vw, 58px);
+    line-height: 1.16;
+  }
+
+  .hero-subtitle {
+    font-size: 12px;
+  }
+
+  .countdown {
+    width: min(100%, 470px);
+    margin-top: 32px;
+    padding: 22px 10px;
+  }
+
+  .countdown-title {
+    margin-bottom: 18px;
+    font-size: 17px;
+    letter-spacing: 1px;
+  }
+
+  .countdown-number {
+    font-size: clamp(23px, 7vw, 31px);
+  }
+
+  .countdown-label {
+    font-size: 8px;
+    letter-spacing: .5px;
+  }
+
+  .countdown-date {
+    margin-top: 20px;
+    font-size: 9px;
+  }
+
+  .main-button {
+    margin-top: 28px;
+  }
+
+  .scroll-hint {
+    margin-top: 28px;
+  }
+
+  .heart-stage {
+    height: 540px;
+    width: 100%;
+    margin-top: 25px;
+  }
+
+  .star-button {
+    width: 54px;
+    height: 65px;
+  }
+
   .star-icon { font-size: 30px; }
-  .main-star { width: 90px; height: 105px; }
+
+  .main-star {
+    width: 90px;
+    height: 105px;
+  }
+
   .main-star .star-icon { font-size: 70px; }
   .special-star .star-icon { font-size: 48px; }
-  .side-heart-button { width: 75px; height: 100px; }
-  .side-heart-button.left { left: -3%; }
-  .side-heart-button.right { right: -3%; }
-  .s1 { left: 28%; }
-  .s2 { left: 41%; }
-  .s3 { left: 59%; }
-  .s4 { left: 72%; }
-  .s5 { left: 12%; }
-  .s6 { left: 32%; }
-  .s7 { left: 68%; }
-  .s8 { left: 88%; }
-  .s9 { left: 50%; top: 63%; }
-  .main-star { left: 50%; top: 35%; }
-  .special-star { left: 50%; top: 87%; }
+
+  /* Сердечки отодвинуты от звёзд */
+
+  .side-heart-button {
+    width: 67px;
+    height: 90px;
+  }
+
+  .side-heart-button.left {
+    left: 0;
+    top: 47%;
+  }
+
+  .side-heart-button.right {
+    right: 0;
+    top: 47%;
+  }
+
+  /* Звёзды раздвинуты и не пересекаются с сердечками */
+
+  .s1 { left: 27%; top: 13%; }
+  .s2 { left: 41%; top: 8%; }
+  .s3 { left: 59%; top: 8%; }
+  .s4 { left: 73%; top: 13%; }
+
+  .s5 { left: 22%; top: 39%; }
+  .s6 { left: 38%; top: 43%; }
+  .s7 { left: 62%; top: 43%; }
+  .s8 { left: 78%; top: 39%; }
+
+  .main-star {
+    left: 50%;
+    top: 34%;
+  }
+
+  .s9 {
+    left: 50%;
+    top: 65%;
+  }
+
+  .special-star {
+    left: 50%;
+    top: 88%;
+  }
+
   .letter p { font-size: 13px; }
-  .reveal-heart { width: min(520px, 96vw); }
-  .reveal-content { width: 38%; height: 38%; top: 41%; }
+
+  .reveal-heart {
+    width: min(520px, 96vw);
+  }
+
+  .reveal-content {
+    width: 53%;
+    height: 55%;
+    top: 42%;
+  }
+
+  .reveal-close {
+    top: 18px;
+    right: 18px;
+  }
 }
 
 @media (max-width: 390px) {
-  .heart-stage { height: 460px; }
-  .side-heart-button { width: 60px; height: 85px; }
-  .s5 { left: 10%; }
-  .s8 { left: 90%; }
-  .countdown { padding: 17px 10px; }
-  .countdown-grid { gap: 2px; }
+  .heart-stage { height: 510px; }
+
+  .side-heart-button {
+    width: 57px;
+    height: 78px;
+  }
+
+  .side-heart-button.left { left: -1%; }
+  .side-heart-button.right { right: -1%; }
+
+  .s5 { left: 21%; }
+  .s8 { left: 79%; }
+
+  .countdown {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .countdown-label {
+    font-size: 7px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -738,32 +876,32 @@ footer {
   <div class="gold-line"></div>
   <div class="hero-subtitle">23 года.<br>И целая вселенная впереди.</div>
 
-  <!-- Отсчёт до встречи -->
   <div class="countdown">
-    <div class="countdown-heading">До нашей встречи ❤️</div>
+    <div class="countdown-title">До нашей встречи ❤️</div>
 
-    <div class="countdown-grid" id="countdownGrid">
-      <div class="countdown-unit">
+    <div class="countdown-grid">
+      <div class="countdown-item">
         <span class="countdown-number" id="days">00</span>
-        <span class="countdown-label">Дней</span>
+        <span class="countdown-label">ДНЕЙ</span>
       </div>
-      <div class="countdown-unit">
+
+      <div class="countdown-item">
         <span class="countdown-number" id="hours">00</span>
-        <span class="countdown-label">Часов</span>
+        <span class="countdown-label">ЧАСОВ</span>
       </div>
-      <div class="countdown-unit">
+
+      <div class="countdown-item">
         <span class="countdown-number" id="minutes">00</span>
-        <span class="countdown-label">Минут</span>
+        <span class="countdown-label">МИНУТ</span>
       </div>
-      <div class="countdown-unit">
+
+      <div class="countdown-item">
         <span class="countdown-number" id="seconds">00</span>
-        <span class="countdown-label">Секунд</span>
+        <span class="countdown-label">СЕКУНД</span>
       </div>
     </div>
 
-    <div class="countdown-date" id="countdownDate">
-      11 ЯНВАРЯ 2027
-    </div>
+    <div class="countdown-date">11 ЯНВАРЯ 2027</div>
   </div>
 
   <button class="main-button" onclick="document.getElementById('stars-section').scrollIntoView({behavior:'smooth'})">ДЛЯ ТЕБЯ</button>
@@ -892,31 +1030,25 @@ footer {
 </div>
 
 <script>
+/* Отсчёт до встречи — 11 января 2027 года */
 
-/* =========================================
-   ДАТА ВАШЕЙ ВСТРЕЧИ — МЕНЯТЬ ЗДЕСЬ
-   Формат: год, месяц (0 = январь), день
-   ========================================= */
-
-const MEETING_DATE = new Date(2027, 0, 11, 0, 0, 0);
-
-/* Отсчёт до встречи */
+const meetingDate = new Date(2027, 0, 11, 0, 0, 0);
 
 function updateCountdown() {
   const now = new Date();
-  const difference = MEETING_DATE.getTime() - now.getTime();
+  const difference = meetingDate - now;
 
-  const grid = document.getElementById("countdownGrid");
-  const dateText = document.getElementById("countdownDate");
+  const daysElement = document.getElementById("days");
+  const hoursElement = document.getElementById("hours");
+  const minutesElement = document.getElementById("minutes");
+  const secondsElement = document.getElementById("seconds");
 
   if (difference <= 0) {
-    if (now.toDateString() === MEETING_DATE.toDateString()) {
-      grid.innerHTML = '<div class="countdown-finished" style="grid-column:1/-1">Сегодня мы наконец увидимся! ❤️</div>';
-      dateText.textContent = "НАША ВСТРЕЧА";
-    } else {
-      grid.innerHTML = '<div class="countdown-finished" style="grid-column:1/-1">Этот день уже наступил. ❤️</div>';
-      dateText.textContent = "МЫ УЖЕ ВСТРЕТИЛИСЬ";
-    }
+    daysElement.textContent = "00";
+    hoursElement.textContent = "00";
+    minutesElement.textContent = "00";
+    secondsElement.textContent = "00";
+    document.querySelector(".countdown-title").textContent = "Мы встретились! ❤️";
     return;
   }
 
@@ -925,16 +1057,15 @@ function updateCountdown() {
   const minutes = Math.floor((difference / (1000 * 60)) % 60);
   const seconds = Math.floor((difference / 1000) % 60);
 
-  document.getElementById("days").textContent = String(days).padStart(2, "0");
-  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+  daysElement.textContent = String(days).padStart(2, "0");
+  hoursElement.textContent = String(hours).padStart(2, "0");
+  minutesElement.textContent = String(minutes).padStart(2, "0");
+  secondsElement.textContent = String(seconds).padStart(2, "0");
 }
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* Записки */
 
 const notes = [
 "Я ценю то, что даже когда тебе совсем не хочется готовить или ты устала, ты всё равно находишь силы приготовить что-нибудь для меня. И у тебя ведь всегда получается вкусно. Я замечаю это и очень ценю твою заботу.",
@@ -971,6 +1102,7 @@ function revealLetter(element) {
   clickStarEffect(element);
 
   const letter = document.getElementById("mainLetter");
+
   if (!letter.classList.contains("unlocked")) {
     letter.classList.add("unlocked");
     document.getElementById("mainStar").classList.add("opened");
@@ -1101,6 +1233,7 @@ document.addEventListener("keydown", event => {
   }
 });
 
+
 /* Звёздное небо */
 
 const sky = document.getElementById("sky");
@@ -1129,7 +1262,6 @@ for (let i = 0; i < 45; i++) {
 
   sky.appendChild(sparkle);
 }
-
 </script>
 
 </body>
