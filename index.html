@@ -4,1979 +4,420 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Для Ксюши ❤️</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Lora:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
-
 <style>
-:root {
-  --gold: #d9bd82;
-  --light: #f1dfb5;
-  --text: #eee8df;
-  --muted: #b7b6c2;
-}
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  overflow-x: hidden;
-  color: var(--text);
-  background:
-    radial-gradient(ellipse at 50% 0%, #26334f, transparent 55%),
-    linear-gradient(180deg, #101a32, #080d1c 75%);
-  font-family: Manrope, sans-serif;
-  font-weight: 300;
-}
-
-button { font: inherit; cursor: pointer; }
-
-#sky {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.particle {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--light);
-  box-shadow: 0 0 12px 3px #f1dfb588, 0 0 25px 5px #d9bd8244;
-  animation: twinkle 3s ease-in-out infinite alternate;
-}
-
-@keyframes twinkle {
-  from { opacity: .12; transform: scale(.5); }
-  to { opacity: 1; transform: scale(1.7); }
-}
-
-.sparkle {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  opacity: 0;
-  filter: drop-shadow(0 0 8px var(--light));
-  animation: sparkle 4s ease-in-out infinite;
-}
-
-.sparkle::before, .sparkle::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  background: var(--light);
-  transform: translate(-50%, -50%);
-}
-
-.sparkle::before { width: 1px; height: 100%; }
-.sparkle::after { width: 100%; height: 1px; }
-
-@keyframes sparkle {
-  0%, 100% { opacity: 0; transform: scale(.2) rotate(0); }
-  40% { opacity: .9; transform: scale(1) rotate(45deg); }
-  60% { opacity: .3; transform: scale(.6) rotate(90deg); }
-}
-
-main { position: relative; z-index: 1; }
-
-section {
-  width: min(1000px, 92%);
-  margin: auto;
-  padding: 80px 0;
-  text-align: center;
-}
-
-.hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 65px 20px 45px;
-}
-
-.eyebrow {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-}
-
-h1, h2, h3 {
-  font-family: Cinzel, serif;
-  font-weight: 500;
-}
-
-h1 {
-  margin: 28px 0 15px;
-  color: var(--light);
-  font-size: clamp(43px, 9vw, 82px);
-  line-height: 1.12;
-  text-shadow: 0 0 35px #d9bd8230;
-}
-
-.hero-subtitle {
-  color: #c8c4c1;
-  font-size: 13px;
-  letter-spacing: 2px;
-  line-height: 2;
-}
-
-.gold-line {
-  width: 75px;
-  height: 1px;
-  margin: 28px auto;
-  background: var(--gold);
-}
-
-/* Отсчёт */
-
-.countdown {
-  width: min(525px, 94vw);
-  margin: 42px auto 0;
-  padding: 25px 18px 24px;
-  border: 1px solid #d9bd8250;
-  border-radius: 7px;
-  background: #111b324d;
-  box-shadow: 0 12px 45px #00000025;
-  text-align: center;
-}
-
-.countdown-title {
-  margin-bottom: 23px;
-  color: var(--light);
-  font-family: Cinzel, serif;
-  font-size: clamp(17px, 4vw, 22px);
-  letter-spacing: 2px;
-}
-
-.countdown-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: 100%;
-  align-items: center;
-  justify-items: stretch;
-}
-
-.countdown-item {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 5px 2px;
-  border-right: 1px solid #d9bd8230;
-}
-
-.countdown-item:last-child { border-right: 0; }
-
-.countdown-number {
-  display: block;
-  width: 100%;
-  color: var(--light);
-  font-family: Cinzel, serif;
-  font-size: clamp(25px, 6vw, 34px);
-  line-height: 1.3;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-}
-
-.countdown-label {
-  margin-top: 8px;
-  color: #aaaab5;
-  font-size: 9px;
-  letter-spacing: 1px;
-  text-align: center;
-}
-
-.countdown-date {
-  margin-top: 24px;
-  color: #c8c4c1;
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-align: center;
-}
-
-.main-button {
-  margin-top: 38px;
-  padding: 15px 32px;
-  border: 1px solid var(--gold);
-  border-radius: 3px;
-  background: #d9bd8210;
-  color: var(--light);
-  font-size: 10px;
-  letter-spacing: 2px;
-  transition: .3s;
-}
-
-.main-button:hover {
-  background: #d9bd8225;
-  box-shadow: 0 0 25px #d9bd8230;
-  transform: translateY(-3px);
-}
-
-.scroll-hint {
-  margin-top: 35px;
-  color: #8c91a1;
-  font-size: 9px;
-  letter-spacing: 3px;
-}
-
-h2 {
-  margin: 16px 0;
-  color: var(--light);
-  font-size: clamp(34px, 6vw, 52px);
-}
-
-.section-description {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.heart-section { padding-top: 55px; }
-
-.heart-stage {
-  position: relative;
-  width: min(760px, 100%);
-  height: 610px;
-  margin: 35px auto 0;
-}
-
-.star-button {
-  position: absolute;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  width: 66px;
-  height: 75px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--light);
-  transform: translate(-50%, -50%);
-  animation: starFloat 4s ease-in-out infinite;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.star-button:hover {
-  filter: brightness(1.5) drop-shadow(0 0 13px var(--light));
-}
-
-.star-icon {
-  display: block;
-  font-size: 36px;
-  line-height: 1;
-  color: var(--gold);
-  text-shadow: 0 0 12px #e8c98290, 0 0 25px #d9bd8260;
-  transition: transform .3s, color .3s;
-}
-
-.star-button:hover .star-icon {
-  transform: scale(1.22);
-  color: #fff0bd;
-}
-
-.star-number {
-  color: #c5b99f;
-  font-size: 8px;
-  letter-spacing: 2px;
-}
-
-@keyframes starFloat {
-  0%, 100% { margin-top: 0; }
-  50% { margin-top: -6px; }
-}
-
-.main-star {
-  width: 110px;
-  height: 125px;
-  z-index: 4;
-}
-
-.main-star .star-icon {
-  font-size: 85px;
-  color: #fff0bd;
-  text-shadow: 0 0 12px #fff0bd, 0 0 30px #e8c982, 0 0 55px var(--gold);
-  animation: mainGlow 2.5s ease-in-out infinite alternate;
-}
-
-@keyframes mainGlow {
-  from { filter: brightness(.85); transform: scale(.96); }
-  to { filter: brightness(1.35); transform: scale(1.06); }
-}
-
-.special-star {
-  width: 85px;
-  height: 95px;
-}
-
-.special-star .star-icon {
-  font-size: 56px;
-  color: #fff0bd;
-  text-shadow: 0 0 15px #fff0bd, 0 0 35px var(--gold);
-}
-
-.special-star.locked {
-  opacity: .48;
-  filter: grayscale(.55);
-}
-
-.special-star.unlocked {
-  opacity: 1;
-  filter: drop-shadow(0 0 15px #fff0bd);
-}
-
-.special-star.unlocked .star-icon {
-  animation: specialGlow 1.5s ease-in-out infinite alternate;
-}
-
-@keyframes specialGlow {
-  from { transform: scale(1); filter: brightness(1); }
-  to { transform: scale(1.22); filter: brightness(1.6); }
-}
-
-.s1 { left: 30%; top: 13%; }
-.s2 { left: 42%; top: 8%; }
-.s3 { left: 58%; top: 8%; }
-.s4 { left: 70%; top: 13%; }
-.s5 { left: 19%; top: 35%; }
-.s6 { left: 35%; top: 40%; }
-.s7 { left: 65%; top: 40%; }
-.s8 { left: 81%; top: 35%; }
-.s9 { left: 50%; top: 61%; }
-.main-star { left: 50%; top: 34%; }
-.special-star { left: 50%; top: 86%; }
-
-.side-heart-button {
-  position: absolute;
-  z-index: 5;
-  width: 112px;
-  height: 140px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  filter: drop-shadow(0 0 8px #d9bd8240);
-  animation: heartDrift 5s ease-in-out infinite;
-  transition: filter .3s;
-}
-
-.side-heart-button.left { left: -2%; top: 37%; }
-
-.side-heart-button.right {
-  right: -2%;
-  top: 37%;
-  animation-delay: 1.5s;
-}
-
-.side-heart-button svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.side-heart-button path {
-  fill: none;
-  stroke: var(--gold);
-  stroke-width: 8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.side-heart-button:hover {
-  filter: drop-shadow(0 0 15px var(--light));
-}
-
-@keyframes heartDrift {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -9px; }
-}
-
-.star-button.burst::after {
-  content: "";
-  position: absolute;
-  width: 55px;
-  height: 55px;
-  border: 1px solid var(--light);
-  border-radius: 50%;
-  animation: ripple .7s ease-out forwards;
-  pointer-events: none;
-}
-
-.main-star.burst::after {
-  width: 100px;
-  height: 100px;
-}
-
-@keyframes ripple {
-  from { opacity: 1; scale: .35; }
-  to { opacity: 0; scale: 1.8; }
-}
-
-.star-button.burst .star-icon {
-  animation: starFlash .65s ease-out;
-}
-
-@keyframes starFlash {
-  0% { transform: scale(1); }
-  35% { transform: scale(1.5) rotate(18deg); }
-  100% { transform: scale(1); }
-}
-
-.star-button.opened .star-icon {
-  color: #fff0bd;
-  text-shadow: 0 0 18px #fff0bd, 0 0 35px var(--gold);
-}
-
-.heart-hint {
-  margin-top: 0;
-  color: #9fa0ad;
-  font-size: 10px;
-  letter-spacing: 1px;
-  line-height: 1.8;
-}
-
-.progress {
-  margin-top: 20px;
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.letter-wrap {
-  width: min(760px, 92%);
-  margin: 20px auto 0;
-}
-
-.letter {
-  display: none;
-  padding: clamp(25px, 6vw, 55px);
-  border: 1px solid #d9bd8250;
-  border-radius: 4px;
-  background: #111b32;
-  box-shadow: 0 24px 80px #00000075, 0 0 35px #d9bd8210;
-  text-align: left;
-}
-
-.letter.unlocked {
-  display: block;
-  animation: letterOpen .8s ease both;
-}
-
-@keyframes letterOpen {
-  from { opacity: 0; transform: translateY(20px) scale(.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.letter-title {
-  margin-bottom: 25px;
-  color: var(--light);
-  font-family: Lora, serif;
-  font-size: 30px;
-}
-
-.letter p {
-  margin: 0 0 17px;
-  color: #dedbe0;
-  font-family: Lora, serif;
-  font-size: 14px;
-  line-height: 2;
-}
-
-/* Обычное окно с записками */
-
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  background: #050914ed;
-}
-
-.modal.show { display: flex; }
-
-.modal-box {
-  width: min(510px, 100%);
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 35px 28px;
-  border: 1px solid #d9bd8270;
-  border-radius: 5px;
-  background: #17233c;
-  text-align: center;
-  box-shadow: 0 20px 90px #0009;
-  animation: letterOpen .5s ease both;
-}
-
-.modal-box h3 {
-  margin: 10px 0 15px;
-  color: var(--light);
-  font-size: 30px;
-}
-
-.modal-box p {
-  color: #dedbe0;
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-.modal-close, .modal-action {
-  margin-top: 20px;
-  padding: 12px 25px;
-  border: 1px solid #d9bd8270;
-  background: transparent;
-  color: var(--light);
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.modal-action {
-  background: #d9bd8218;
-  border-color: var(--gold);
-}
-
-.drawing {
-  display: none;
-  width: 100%;
-  max-height: 420px;
-  margin-top: 20px;
-  object-fit: contain;
-}
-
-.drawing-placeholder {
-  margin-top: 20px;
-  padding: 30px 15px;
-  border: 1px dashed #d9bd8270;
-  color: #c9c0ad;
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-.final-message {
-  display: none;
-  width: min(600px, 92%);
-  margin: 45px auto 0;
-  padding: 35px;
-  border: 1px solid #d9bd8270;
-  background: #111b32;
-  animation: letterOpen .9s ease both;
-}
-
-.final-message h3 {
-  color: var(--light);
-  font-size: 30px;
-}
-
-.final-message p {
-  color: #dedbe0;
-  font-family: Lora, serif;
-  font-size: 14px;
-  line-height: 2;
-}
-
-/* Большое сердце */
-
-.heart-reveal {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 15px;
-  background: #050914ef;
-  opacity: 0;
-}
-
-.heart-reveal.show {
-  display: flex;
-  animation: veilIn .35s ease forwards;
-}
-
-@keyframes veilIn {
-  to { opacity: 1; }
-}
-
-.reveal-heart {
-  position: relative;
-  width: min(620px, 94vw);
-  aspect-ratio: 520 / 560;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform: scale(.35);
-  animation: heartExpand .75s cubic-bezier(.2,.85,.25,1.15) forwards;
-  filter: drop-shadow(0 0 12px #d9bd8250);
-}
-
-@keyframes heartExpand {
-  to { transform: scale(1); }
-}
-
-.reveal-heart > svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.reveal-heart > svg path {
-  fill: #f1e7cf;
-  stroke: var(--gold);
-  stroke-width: 3.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.reveal-content {
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  top: 42%;
-  width: 53%;
-  height: 55%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  transform: translate(-50%, -50%);
-}
-
-.reveal-content img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.dedication {
-  font-family: Lora, serif;
-  color: #27324a;
-  font-size: clamp(17px, 4vw, 25px);
-  line-height: 1.8;
-  text-align: center;
-}
-
-.dedication span {
-  display: block;
-  margin-top: 10px;
-  font-size: 1.2em;
-}
-
-.reveal-close {
-  position: absolute;
-  top: 4%;
-  right: 4%;
-  z-index: 3;
-  border: 1px solid #d9bd8270;
-  border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  background: #111b32;
-  color: var(--light);
-  font-size: 19px;
-}
-
-/* ФИНАЛ: КНИГА И ПИСЬМО */
-
-.finale {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  overflow-y: auto;
-  background:
-    radial-gradient(ellipse at 50% 35%, #293957, transparent 65%),
-    #050914f7;
-}
-
-.finale.show {
-  display: flex;
-  animation: veilIn .6s ease both;
-}
-
-.finale-inner {
-  width: min(650px, 100%);
-  text-align: center;
-  padding: 35px 10px;
-}
-
-.finale-kicker {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-}
-
-.finale-heading {
-  margin: 15px 0 12px;
-  color: var(--light);
-  font-family: Cinzel, serif;
-  font-size: clamp(27px, 6vw, 42px);
-  font-weight: 400;
-}
-
-.finale-description {
-  color: #c8c4c1;
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-/* Книга с пятью разворотами */
-
-.book-scene {
-  perspective: 1400px;
-  width: min(560px, 90vw);
-  height: 330px;
-  margin: 45px auto 20px;
-}
-
-.book {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-}
-
-.book-page {
-  position: absolute;
-  top: 0;
-  width: 50%;
-  height: 100%;
-  padding: 23px 18px;
-  background: #f0e5cc;
-  color: #354057;
-  box-shadow: 0 8px 25px #0005;
-  font-family: Lora, serif;
-  text-align: center;
-  overflow: hidden;
-}
-
-.book-left {
-  left: 0;
-  border-radius: 7px 0 0 7px;
-  border-right: 1px solid #c4b99f;
-}
-
-.book-right {
-  right: 0;
-  border-radius: 0 7px 7px 0;
-}
-
-.book-page h3 {
-  color: #8b7044;
-  font-size: 17px;
-  margin: 10px 0;
-}
-
-.book-page p {
-  font-size: 11px;
-  line-height: 1.8;
-  margin: 8px 0;
-}
-
-.book-page .page-number {
-  margin-top: 12px;
-  color: #9b8a6a;
-  font-size: 9px;
-}
-
-.book-page .page-symbol {
-  color: #a88950;
-  font-size: 25px;
-  margin: 5px 0;
-}
-
-.book-cover {
-  position: absolute;
-  z-index: 3;
-  top: 0;
-  left: 0;
-  width: 50%;
-  height: 100%;
-  transform-origin: left center;
-  transform-style: preserve-3d;
-  transition: transform 1.8s cubic-bezier(.2,.7,.2,1);
-}
-
-.book-cover-front, .book-cover-inside {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  backface-visibility: hidden;
-  border: 2px solid #b99a62;
-  border-radius: 7px 0 0 7px;
-  background: linear-gradient(135deg, #263752, #101a30);
-  color: var(--light);
-  box-shadow: inset 0 0 25px #d9bd8220;
-}
-
-.book-cover-front {
-  font-family: Cinzel, serif;
-  font-size: 19px;
-  letter-spacing: 2px;
-}
-
-.book-cover-front span {
-  display: block;
-  margin-top: 15px;
-  font-size: 35px;
-}
-
-.book-cover-inside {
-  transform: rotateY(180deg);
-  background: #e9dec4;
-  color: #7c6747;
-}
-
-.book.open .book-cover {
-  transform: rotateY(-155deg);
-}
-
-.book-caption {
-  margin-top: 18px;
-  color: #aeb2bf;
-  font-size: 11px;
-  letter-spacing: 1px;
-  min-height: 16px;
-}
-
-.book-controls {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.book-controls.visible { display: flex; }
-
-.book-page-indicator {
-  color: #c8c4c1;
-  font-size: 10px;
-  letter-spacing: 2px;
-  min-width: 90px;
-}
-
-.book-note {
-  display: none;
-  width: min(540px, 92%);
-  margin: 28px auto 0;
-  padding: 27px 24px;
-  border: 1px solid #d9bd8270;
-  border-radius: 4px;
-  background: #f0e5cc;
-  color: #354057;
-  font-family: Lora, serif;
-  box-shadow: 0 15px 45px #0004;
-  animation: letterOpen .8s ease both;
-}
-
-.book-note.visible { display: block; }
-
-.book-note h3 {
-  margin: 0 0 15px;
-  color: #8b7044;
-  font-family: Cinzel, serif;
-  font-size: 22px;
-}
-
-.book-note p {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.book-note .finale-button {
-  margin-top: 22px;
-}
-
-/* Конверт */
-
-.envelope-scene {
-  width: min(420px, 85vw);
-  height: 270px;
-  margin: 45px auto 25px;
-  position: relative;
-  perspective: 900px;
-}
-
-.envelope {
-  position: absolute;
-  isolation: isolate;
-  width: 100%;
-  height: 210px;
-  left: 0;
-  bottom: 0;
-  background: #d9c49c;
-  border-radius: 5px;
-  box-shadow: 0 15px 45px #0006;
-}
-
-.envelope-back {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: #c7ad7e;
-  border-radius: 5px;
-}
-
-.envelope-letter {
-  position: absolute;
-  z-index: 2;
-  left: 8%;
-  bottom: 8px;
-  width: 84%;
-  height: 175px;
-  padding: 20px 10px;
-  background: #f6edda;
-  color: #354057;
-  font-family: Lora, serif;
-  text-align: center;
-  transition: transform 1.2s ease, z-index 0s;
-}
-
-.envelope-letter h3 {
-  margin: 10px 0;
-  color: #826c48;
-  font-size: 18px;
-}
-
-.envelope-letter p {
-  font-size: 11px;
-  line-height: 1.7;
-}
-
-.envelope-flap {
-  position: absolute;
-  z-index: 5;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 110px;
-  background: #e5d2ae;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top center;
-  transition: transform .8s ease;
-  backface-visibility: hidden;
-}
-
-.envelope-front {
-  position: absolute;
-  z-index: 4;
-  inset: 0;
-  background: linear-gradient(145deg, transparent 49.5%, #d1b98d 50%),
-              linear-gradient(215deg, transparent 49.5%, #e0cba5 50%);
-  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
-  border-radius: 5px;
-  pointer-events: none;
-}
-
-.envelope-seal {
-  position: absolute;
-  z-index: 6;
-  left: 50%;
-  top: 52%;
-  transform: translate(-50%, -50%);
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #9e7650;
-  color: #f5e6c5;
-  font-size: 20px;
-  box-shadow: 0 3px 12px #0003;
-  transition: opacity .4s;
-}
-
-.envelope.open .envelope-flap {
-  transform: rotateX(180deg);
-  z-index: 1;
-}
-
-.envelope.open .envelope-letter {
-  z-index: 7;
-  transform: translateY(-145px);
-  transition: transform 1.2s ease, z-index 0s .4s;
-}
-
-.envelope.open .envelope-seal {
-  opacity: 0;
-}
-
-/* Письмо из будущего */
-
-.future-letter {
-  display: none;
-  width: min(600px, 100%);
-  margin: 25px auto;
-  padding: clamp(25px, 6vw, 45px);
-  border: 1px solid #d9bd8270;
-  background: #f0e5cc;
-  color: #354057;
-  font-family: Lora, serif;
-  text-align: left;
-  box-shadow: 0 20px 70px #0006;
-  animation: letterOpen .9s ease both;
-}
-
-.future-letter.visible { display: block; }
-
-.future-letter h2 {
-  color: #8b7044;
-  font-family: Cinzel, serif;
-  font-size: clamp(23px, 5vw, 32px);
-  text-align: center;
-  margin: 5px 0 25px;
-}
-
-.future-letter p {
-  font-size: 14px;
-  line-height: 2;
-  margin: 0 0 17px;
-}
-
-.future-letter .signature {
-  margin-top: 25px;
-  color: #8b7044;
-  font-size: 18px;
-  text-align: right;
-}
-
-/* Кнопки финала */
-
-.finale-button {
-  margin: 20px 6px 0;
-  padding: 14px 25px;
-  border: 1px solid var(--gold);
-  background: #d9bd8215;
-  color: var(--light);
-  font-size: 10px;
-  letter-spacing: 2px;
-  transition: .3s;
-}
-
-.finale-button:hover {
-  background: #d9bd8235;
-  box-shadow: 0 0 25px #d9bd8240;
-}
-
-.book-note .finale-button {
-  background: #263752;
-  color: #fff4d9;
-  border: 1px solid #a88950;
-  box-shadow: 0 5px 16px #0002;
-}
-
-.book-note .finale-button:hover {
-  background: #354b6b;
-  box-shadow: 0 7px 22px #0003;
-  transform: translateY(-2px);
-}
-
-.finale-close {
-  position: fixed;
-  top: 18px;
-  right: 18px;
-  z-index: 40;
-  width: 38px;
-  height: 38px;
-  border: 1px solid #d9bd8270;
-  border-radius: 50%;
-  background: #111b32;
-  color: var(--light);
-  font-size: 21px;
-}
-
-footer {
-  position: relative;
-  z-index: 1;
-  padding: 35px 15px 50px;
-  color: #777e91;
-  text-align: center;
-  font-size: 9px;
-  letter-spacing: 2px;
-}
-
-/* Телефоны */
-
-@media (max-width: 650px) {
-  section { padding: 65px 0; }
-
-  .hero {
-    min-height: 100svh;
-    padding: 55px 15px 35px;
-  }
-
-  .eyebrow {
-    letter-spacing: 3px;
-    font-size: 9px;
-  }
-
-  h1 {
-    font-size: clamp(39px, 10vw, 58px);
-    line-height: 1.16;
-  }
-
-  .hero-subtitle { font-size: 12px; }
-
-  .countdown {
-    width: min(100%, 470px);
-    margin-top: 32px;
-    padding: 22px 10px;
-  }
-
-  .countdown-title {
-    margin-bottom: 18px;
-    font-size: 17px;
-    letter-spacing: 1px;
-  }
-
-  .countdown-number { font-size: clamp(23px, 7vw, 31px); }
-  .countdown-label { font-size: 8px; letter-spacing: .5px; }
-  .countdown-date { margin-top: 20px; font-size: 9px; }
-  .main-button { margin-top: 28px; }
-  .scroll-hint { margin-top: 28px; }
-
-  .heart-stage {
-    height: 540px;
-    width: 100%;
-    margin-top: 25px;
-  }
-
-  .star-button { width: 54px; height: 65px; }
-  .star-icon { font-size: 30px; }
-
-  .main-star { width: 90px; height: 105px; }
-  .main-star .star-icon { font-size: 70px; }
-  .special-star .star-icon { font-size: 48px; }
-
-  .side-heart-button {
-    width: 67px;
-    height: 90px;
-  }
-
-  .side-heart-button.left { left: 0; top: 47%; }
-  .side-heart-button.right { right: 0; top: 47%; }
-
-  .s1 { left: 27%; top: 13%; }
-  .s2 { left: 41%; top: 8%; }
-  .s3 { left: 59%; top: 8%; }
-  .s4 { left: 73%; top: 13%; }
-  .s5 { left: 22%; top: 39%; }
-  .s6 { left: 38%; top: 43%; }
-  .s7 { left: 62%; top: 43%; }
-  .s8 { left: 78%; top: 39%; }
-  .main-star { left: 50%; top: 34%; }
-  .s9 { left: 50%; top: 65%; }
-  .special-star { left: 50%; top: 88%; }
-
-  .letter p { font-size: 13px; }
-
-  .reveal-heart { width: min(520px, 96vw); }
-  .reveal-content { width: 53%; height: 55%; top: 42%; }
-  .reveal-close { top: 18px; right: 18px; }
-
-  .book-scene {
-    height: 340px;
-    width: 94vw;
-  }
-
-  .book-page {
-    padding: 15px 9px;
-  }
-
-  .book-page h3 { font-size: 13px; }
-  .book-page p { font-size: 10px; line-height: 1.65; }
-  .book-page .page-symbol { font-size: 21px; }
-  .book-caption { font-size: 9px; }
-
-  .finale-inner { padding: 55px 5px 30px; }
-  .envelope-scene { height: 245px; }
-  .future-letter p { font-size: 13px; }
-}
-
-@media (max-width: 390px) {
-  .heart-stage { height: 510px; }
-
-  .side-heart-button { width: 57px; height: 78px; }
-  .side-heart-button.left { left: -1%; }
-  .side-heart-button.right { right: -1%; }
-
-  .s5 { left: 21%; }
-  .s8 { left: 79%; }
-
-  .countdown {
-    padding-left: 6px;
-    padding-right: 6px;
-  }
-
-  .countdown-label { font-size: 7px; }
-
-  .book-page {
-    padding: 12px 7px;
-  }
-
-  .book-page h3 { font-size: 12px; }
-  .book-page p { font-size: 9px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+:root{--gold:#d9bd82;--light:#f1dfb5;--text:#eee8df;--muted:#b7b6c2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--text);background:radial-gradient(ellipse at 50% 0%,#26334f,transparent 55%),linear-gradient(180deg,#101a32,#080d1c 75%);font-family:Manrope,sans-serif;font-weight:300}
+button{font:inherit;cursor:pointer}#sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.particle{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--light);box-shadow:0 0 12px 3px #f1dfb588,0 0 25px 5px #d9bd8244;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.12;transform:scale(.5)}to{opacity:1;transform:scale(1.7)}}
+.sparkle{position:absolute;width:12px;height:12px;opacity:0;filter:drop-shadow(0 0 8px var(--light));animation:sparkle 4s ease-in-out infinite}
+.sparkle:before,.sparkle:after{content:"";position:absolute;left:50%;top:50%;background:var(--light);transform:translate(-50%,-50%)}
+.sparkle:before{width:1px;height:100%}.sparkle:after{width:100%;height:1px}
+@keyframes sparkle{0%,100%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:.9;transform:scale(1) rotate(45deg)}60%{opacity:.3;transform:scale(.6) rotate(90deg)}}
+main{position:relative;z-index:1}section{width:min(1000px,92%);margin:auto;padding:80px 0;text-align:center}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:65px 20px 45px}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:5px;text-transform:uppercase}
+h1,h2,h3{font-family:Cinzel,serif;font-weight:500}h1{margin:28px 0 15px;color:var(--light);font-size:clamp(43px,9vw,82px);line-height:1.12;text-shadow:0 0 35px #d9bd8230}
+.hero-subtitle{color:#c8c4c1;font-size:13px;letter-spacing:2px;line-height:2}.gold-line{width:75px;height:1px;margin:28px auto;background:var(--gold)}
+.countdown{width:min(525px,94vw);margin:42px auto 0;padding:25px 18px 24px;border:1px solid #d9bd8250;border-radius:7px;background:#111b324d;box-shadow:0 12px 45px #00000025;text-align:center}
+.countdown-title{margin-bottom:23px;color:var(--light);font-family:Cinzel,serif;font-size:clamp(17px,4vw,22px);letter-spacing:2px}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;align-items:center;justify-items:stretch}
+.countdown-item{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5px 2px;border-right:1px solid #d9bd8230}.countdown-item:last-child{border:0}
+.countdown-number{display:block;width:100%;color:var(--light);font-family:Cinzel,serif;font-size:clamp(25px,6vw,34px);line-height:1.3;font-variant-numeric:tabular-nums;text-align:center}
+.countdown-label{margin-top:8px;color:#aaaab5;font-size:9px;letter-spacing:1px;text-align:center}.countdown-date{margin-top:24px;color:#c8c4c1;font-size:10px;letter-spacing:2px}
+.main-button{margin-top:38px;padding:15px 32px;border:1px solid var(--gold);border-radius:3px;background:#d9bd8210;color:var(--light);font-size:10px;letter-spacing:2px;transition:.3s}
+.main-button:hover{background:#d9bd8225;box-shadow:0 0 25px #d9bd8230;transform:translateY(-3px)}
+.scroll-hint{margin-top:35px;color:#8c91a1;font-size:9px;letter-spacing:3px}
+h2{margin:16px 0;color:var(--light);font-size:clamp(34px,6vw,52px)}.section-description{color:var(--muted);font-size:13px;line-height:1.9}.heart-section{padding-top:55px}
+.heart-stage{position:relative;width:min(760px,100%);height:610px;margin:35px auto 0}
+.star-button{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:66px;height:75px;padding:0;border:0;background:transparent;color:var(--light);transform:translate(-50%,-50%);animation:starFloat 4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.star-button:hover{filter:brightness(1.5) drop-shadow(0 0 13px var(--light))}.star-icon{display:block;font-size:36px;line-height:1;color:var(--gold);text-shadow:0 0 12px #e8c98290,0 0 25px #d9bd8260;transition:transform .3s,color .3s}
+.star-button:hover .star-icon{transform:scale(1.22);color:#fff0bd}.star-number{color:#c5b99f;font-size:8px;letter-spacing:2px}
+@keyframes starFloat{0%,100%{margin-top:0}50%{margin-top:-6px}}
+.main-star{width:110px;height:125px;z-index:4;left:50%;top:34%}.main-star .star-icon{font-size:85px;color:#fff0bd;text-shadow:0 0 12px #fff0bd,0 0 30px #e8c982,0 0 55px var(--gold);animation:mainGlow 2.5s ease-in-out infinite alternate}
+@keyframes mainGlow{from{filter:brightness(.85);transform:scale(.96)}to{filter:brightness(1.35);transform:scale(1.06)}}
+.special-star{width:85px;height:95px;left:50%;top:86%}.special-star .star-icon{font-size:56px;color:#fff0bd;text-shadow:0 0 15px #fff0bd,0 0 35px var(--gold)}
+.special-star.locked{opacity:.48;filter:grayscale(.55)}.special-star.unlocked{opacity:1;filter:drop-shadow(0 0 15px #fff0bd)}.special-star.unlocked .star-icon{animation:specialGlow 1.5s ease-in-out infinite alternate}
+@keyframes specialGlow{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.22);filter:brightness(1.6)}}
+.s1{left:30%;top:13%}.s2{left:42%;top:8%}.s3{left:58%;top:8%}.s4{left:70%;top:13%}.s5{left:19%;top:35%}.s6{left:35%;top:40%}.s7{left:65%;top:40%}.s8{left:81%;top:35%}.s9{left:50%;top:61%}
+.side-heart-button{position:absolute;z-index:5;width:112px;height:140px;padding:0;border:0;background:transparent;filter:drop-shadow(0 0 8px #d9bd8240);animation:heartDrift 5s ease-in-out infinite;transition:filter .3s}
+.side-heart-button.left{left:-2%;top:37%}.side-heart-button.right{right:-2%;top:37%;animation-delay:1.5s}.side-heart-button svg{width:100%;height:100%;overflow:visible}
+.side-heart-button path{fill:none;stroke:var(--gold);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.side-heart-button:hover{filter:drop-shadow(0 0 15px var(--light))}
+@keyframes heartDrift{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.star-button.burst:after{content:"";position:absolute;width:55px;height:55px;border:1px solid var(--light);border-radius:50%;animation:ripple .7s ease-out forwards;pointer-events:none}
+.main-star.burst:after{width:100px;height:100px}@keyframes ripple{from{opacity:1;scale:.35}to{opacity:0;scale:1.8}}
+.star-button.burst .star-icon{animation:starFlash .65s ease-out}@keyframes starFlash{0%{transform:scale(1)}35%{transform:scale(1.5) rotate(18deg)}100%{transform:scale(1)}}
+.star-button.opened .star-icon{color:#fff0bd;text-shadow:0 0 18px #fff0bd,0 0 35px var(--gold)}
+.heart-hint{margin-top:0;color:#9fa0ad;font-size:10px;letter-spacing:1px;line-height:1.8}.progress{margin-top:20px;color:var(--gold);font-size:10px;letter-spacing:2px}
+.letter-wrap{width:min(760px,92%);margin:20px auto 0}.letter{display:none;padding:clamp(25px,6vw,55px);border:1px solid #d9bd8250;border-radius:4px;background:#111b32;box-shadow:0 24px 80px #00000075,0 0 35px #d9bd8210;text-align:left}
+.letter.unlocked{display:block;animation:letterOpen .8s ease both}@keyframes letterOpen{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.letter-title{margin-bottom:25px;color:var(--light);font-family:Lora,serif;font-size:30px}.letter p{margin:0 0 17px;color:#dedbe0;font-family:Lora,serif;font-size:14px;line-height:2}
+.letter-next{display:block;margin:25px auto 0;padding:13px 20px;border:1px solid var(--gold);background:#d9bd8215;color:var(--light);font-size:10px;letter-spacing:1.5px;transition:.3s}.letter-next:hover{background:#d9bd8235;box-shadow:0 0 20px #d9bd8240}
+.modal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:18px;background:#050914ed}.modal.show{display:flex}
+.modal-box{width:min(510px,100%);max-height:90vh;overflow-y:auto;padding:35px 28px;border:1px solid #d9bd8270;border-radius:5px;background:#17233c;text-align:center;box-shadow:0 20px 90px #0009;animation:letterOpen .5s ease both}
+.modal-box h3{margin:10px 0 15px;color:var(--light);font-size:30px}.modal-box p{color:#dedbe0;font-size:14px;line-height:1.9}
+.modal-close,.modal-action{margin-top:20px;padding:12px 25px;border:1px solid #d9bd8270;background:transparent;color:var(--light);font-size:10px;letter-spacing:2px}.modal-action{background:#d9bd8218;border-color:var(--gold)}
+.drawing{display:none;width:100%;max-height:420px;margin-top:20px;object-fit:contain}.drawing-placeholder{margin-top:20px;padding:30px 15px;border:1px dashed #d9bd8270;color:#c9c0ad;font-size:12px;line-height:1.8}
+.final-message{display:none;width:min(600px,92%);margin:45px auto 0;padding:35px;border:1px solid #d9bd8270;background:#111b32;animation:letterOpen .9s ease both}
+.final-message h3{color:var(--light);font-size:30px}.final-message p{color:#dedbe0;font-family:Lora,serif;font-size:14px;line-height:2}
+.heart-reveal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:15px;background:#050914ef;opacity:0}
+.heart-reveal.show{display:flex;animation:veilIn .35s ease forwards}@keyframes veilIn{to{opacity:1}}
+.reveal-heart{position:relative;width:min(620px,94vw);aspect-ratio:520/560;display:flex;align-items:center;justify-content:center;transform:scale(.35);animation:heartExpand .75s cubic-bezier(.2,.85,.25,1.15) forwards;filter:drop-shadow(0 0 12px #d9bd8250)}
+@keyframes heartExpand{to{transform:scale(1)}}.reveal-heart>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.reveal-heart>svg path{fill:#f1e7cf;stroke:var(--gold);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.reveal-content{position:absolute;z-index:1;left:50%;top:42%;width:53%;height:55%;display:flex;align-items:center;justify-content:center;overflow:hidden;transform:translate(-50%,-50%)}
+.reveal-content img{display:block;width:100%;height:100%;object-fit:contain}.dedication{font-family:Lora,serif;color:#27324a;font-size:clamp(17px,4vw,25px);line-height:1.8;text-align:center}.dedication span{display:block;margin-top:10px;font-size:1.2em}
+.reveal-close{position:absolute;top:4%;right:4%;z-index:3;border:1px solid #d9bd8270;border-radius:50%;width:36px;height:36px;background:#111b32;color:var(--light);font-size:19px}
+.finale{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto;background:radial-gradient(ellipse at 50% 35%,#293957,transparent 65%),#050914f7}
+.finale.show{display:flex;animation:veilIn .6s ease both}.finale-inner{width:min(760px,100%);text-align:center;padding:35px 10px}
+.finale-kicker{color:var(--gold);font-size:10px;letter-spacing:4px;text-transform:uppercase}
+.finale-heading{margin:15px 0 12px;color:var(--light);font-family:Cinzel,serif;font-size:clamp(27px,6vw,42px);font-weight:400}
+.finale-description{color:#c8c4c1;font-size:13px;line-height:1.9}
+.book-scene{perspective:1400px;width:min(620px,92vw);height:340px;margin:35px auto 20px}
+.book{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.book-spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:7px;background:#f0e5cc;box-shadow:0 15px 45px #0007}
+.book-page{position:relative;min-width:0;padding:24px 25px;background:linear-gradient(135deg,#f5ecd9,#e8dcc0);color:#354057;font-family:Lora,serif;text-align:left}
+.book-page:first-child{border-right:1px solid #c8b995}
+.book-page:before{content:"";position:absolute;inset:10px;border:1px solid #bca77d55;pointer-events:none}
+.book-page h3{position:relative;margin:7px 0 12px;color:#8b7044;font-size:clamp(15px,2.8vw,19px);text-align:center}
+.book-page p{position:relative;margin:0;color:#49536a;font-size:clamp(10px,2vw,12px);line-height:1.75}
+.book-page .page-symbol{position:relative;margin:3px 0 8px;color:#a88950;font-size:24px;text-align:center}
+.book-page .page-number{position:absolute;bottom:18px;left:0;right:0;color:#9b8a6a;font-size:9px;text-align:center}
+.book-cover{position:absolute;z-index:3;top:0;left:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.5s cubic-bezier(.2,.7,.2,1)}
+.book-cover-front,.book-cover-inside{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;border:2px solid #b99a62;border-radius:7px 0 0 7px;background:linear-gradient(135deg,#263752,#101a30);color:var(--light);box-shadow:inset 0 0 25px #d9bd8220}
+.book-cover-front{font-family:Cinzel,serif;font-size:clamp(17px,3vw,23px);letter-spacing:2px}.book-cover-front span{display:block;margin-top:15px;font-size:38px}
+.book-cover-inside{transform:rotateY(180deg);background:#e9dec4;color:#7c6747}
+.book.open .book-cover{transform:rotateY(-155deg)}
+.book-caption{margin-top:12px;color:#aeb2bf;font-size:11px;letter-spacing:1px}
+.book-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.finale-button{margin:8px 4px 0;padding:13px 22px;border:1px solid var(--gold);background:#d9bd8215;color:var(--light);font-size:10px;letter-spacing:1.5px;transition:.3s}
+.finale-button:hover{background:#d9bd8235;box-shadow:0 0 25px #d9bd8240}
+.book-progress{margin-top:8px;color:#b9b1a0;font-size:10px;letter-spacing:1px}
+.book-end{display:none;width:min(620px,100%);margin:25px auto 0;padding:clamp(25px,5vw,45px);border:1px solid #d9bd8270;background:linear-gradient(145deg,#f3e8d0,#e4d5b5);color:#354057;font-family:Lora,serif;box-shadow:0 15px 50px #0005;animation:letterOpen .7s ease both}
+.book-end.visible{display:block}.book-end h3{margin:10px 0 18px;color:#8b7044;font-size:clamp(21px,4vw,29px)}
+.book-end p{font-size:14px;line-height:1.9}.book-end .end-heart{font-size:28px;color:#9b7650}
+.envelope-scene{width:min(420px,85vw);height:270px;margin:45px auto 25px;position:relative;perspective:900px}
+.envelope{position:absolute;width:100%;height:210px;left:0;bottom:0;background:#d9c49c;border-radius:5px;box-shadow:0 15px 45px #0006}
+.envelope-back{position:absolute;inset:0;background:#c7ad7e;border-radius:5px}
+.envelope-letter{position:absolute;z-index:2;left:8%;bottom:8px;width:84%;height:175px;padding:20px 10px;background:#f6edda;color:#354057;font-family:Lora,serif;text-align:center;transition:transform 1.2s ease}
+.envelope-letter h3{margin:10px 0;color:#826c48;font-size:18px}.envelope-letter p{font-size:11px;line-height:1.7}
+.envelope-flap{position:absolute;z-index:4;top:0;left:0;width:100%;height:110px;background:#e5d2ae;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .8s ease}
+.envelope-front{position:absolute;z-index:3;inset:0;background:linear-gradient(145deg,transparent 49.5%,#d1b98d 50%),linear-gradient(215deg,transparent 49.5%,#e0cba5 50%);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:5px}
+.envelope-seal{position:absolute;z-index:5;left:50%;top:52%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#9e7650;color:#f5e6c5;font-size:20px;box-shadow:0 3px 12px #0003;transition:opacity .4s}
+.envelope.open .envelope-flap{transform:rotateX(180deg)}.envelope.open .envelope-letter{transform:translateY(-125px)}.envelope.open .envelope-seal{opacity:0}
+.future-letter{display:none;width:min(600px,100%);margin:25px auto;padding:clamp(25px,6vw,45px);border:1px solid #d9bd8270;background:#f0e5cc;color:#354057;font-family:Lora,serif;text-align:left;box-shadow:0 20px 70px #0006;animation:letterOpen .9s ease both}
+.future-letter.visible{display:block}.future-letter h2{color:#8b7044;font-family:Cinzel,serif;font-size:clamp(23px,5vw,32px);text-align:center;margin:5px 0 25px}
+.future-letter p{font-size:14px;line-height:2;margin:0 0 17px}.future-letter .signature{margin-top:25px;color:#8b7044;font-size:18px;text-align:right}
+.finale-close{position:fixed;top:18px;right:18px;z-index:40;width:38px;height:38px;border:1px solid #d9bd8270;border-radius:50%;background:#111b32;color:var(--light);font-size:21px}
+footer{position:relative;z-index:1;padding:35px 15px 50px;color:#777e91;text-align:center;font-size:9px;letter-spacing:2px}
+/* Первый экран-инструкция */
+.start-guide{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow-y:auto;padding:22px;background:radial-gradient(ellipse at 50% 20%,#293957,#080d1cf7 72%);}
+.start-guide.hidden{display:none}
+.guide-card{width:min(560px,100%);padding:clamp(25px,5vw,42px);border:1px solid #d9bd8270;border-radius:8px;background:linear-gradient(145deg,#182640f5,#0e172bf5);box-shadow:0 25px 90px #0009;text-align:center;animation:letterOpen .7s ease both}
+.guide-star{margin:12px 0 0;color:#fff0bd;font-size:42px;text-shadow:0 0 20px var(--gold);animation:mainGlow 2.5s ease-in-out infinite alternate}
+.guide-card h2{margin:7px 0 12px;font-size:clamp(27px,6vw,38px)}
+.guide-intro,.guide-note{color:#d0cbd0;font-family:Lora,serif;font-size:13px;line-height:1.8}
+.guide-steps{display:grid;gap:13px;margin:24px 0;padding:0;list-style:none;text-align:left}
+.guide-steps li{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid #d9bd8230;border-radius:5px;background:#ffffff08}
+.guide-icon{flex:0 0 35px;color:var(--light);font-size:27px;text-align:center;text-shadow:0 0 12px #d9bd8270}
+.guide-steps strong{display:block;color:var(--light);font-family:Cinzel,serif;font-size:13px;font-weight:500;letter-spacing:.4px}
+.guide-steps small{display:block;margin-top:4px;color:#c4c3cc;font-size:11px;line-height:1.6}
+.guide-note{margin:18px 0 20px;color:#e1d2ae}
+.guide-start{padding:14px 24px;border:1px solid var(--gold);border-radius:3px;background:#d9bd8220;color:var(--light);font-size:10px;letter-spacing:1.7px;transition:.3s}
+.guide-start:hover{background:#d9bd8240;box-shadow:0 0 25px #d9bd8240;transform:translateY(-2px)}
+.stage-locked{opacity:.28!important;filter:grayscale(1);pointer-events:none!important;cursor:not-allowed!important}
+.star-button.stage-locked .star-icon{animation:none!important;text-shadow:none!important}
+.side-heart-button.opened{filter:drop-shadow(0 0 18px #fff0bd)}
+.side-heart-button.opened path{stroke:#fff0bd}
+.progress{min-height:16px}
+/* Письмо должно выходить поверх передней части конверта */
+.envelope.open .envelope-letter{z-index:6;transform:translateY(-125px)}
+.envelope.open .envelope-flap{z-index:4}
+.envelope.open .envelope-front{z-index:3}
+.envelope.open .envelope-seal{z-index:5}
+/* Контрастная кнопка на светлой финальной странице книги */
+.book-end .finale-button{background:#354057;color:#fff0d2;border-color:#9b8056;font-weight:600}
+.book-end .finale-button:hover{background:#26334f;color:#fff}
+
+@media(max-width:650px){
+section{padding:65px 0}.hero{min-height:100svh;padding:55px 15px 35px}.eyebrow{letter-spacing:3px;font-size:9px}
+h1{font-size:clamp(39px,10vw,58px);line-height:1.16}.hero-subtitle{font-size:12px}
+.countdown{width:min(100%,470px);margin-top:32px;padding:22px 10px}.countdown-title{margin-bottom:18px;font-size:17px;letter-spacing:1px}
+.countdown-number{font-size:clamp(23px,7vw,31px)}.countdown-label{font-size:8px;letter-spacing:.5px}.countdown-date{margin-top:20px;font-size:9px}
+.main-button{margin-top:28px}.scroll-hint{margin-top:28px}.heart-stage{height:540px;width:100%;margin-top:25px}
+.star-button{width:54px;height:65px}.star-icon{font-size:30px}.main-star{width:90px;height:105px}.main-star .star-icon{font-size:70px}.special-star .star-icon{font-size:48px}
+.side-heart-button{width:67px;height:90px}.side-heart-button.left{left:0;top:47%}.side-heart-button.right{right:0;top:47%}
+.s1{left:27%;top:13%}.s2{left:41%;top:8%}.s3{left:59%;top:8%}.s4{left:73%;top:13%}.s5{left:22%;top:39%}.s6{left:38%;top:43%}.s7{left:62%;top:43%}.s8{left:78%;top:39%}.main-star{left:50%;top:34%}.s9{left:50%;top:65%}.special-star{left:50%;top:88%}
+.letter p{font-size:13px}.reveal-heart{width:min(520px,96vw)}.reveal-content{width:53%;height:55%;top:42%}.reveal-close{top:18px;right:18px}
+.book-scene{height:310px;width:94vw}.book-page{padding:17px 13px}.book-page p{font-size:10px;line-height:1.6}.book-page h3{font-size:14px}
+.finale-inner{padding:55px 5px 30px}.envelope-scene{height:245px}.future-letter p{font-size:13px}.book-end p{font-size:13px}
+}
+@media(max-width:390px){.heart-stage{height:510px}.side-heart-button{width:57px;height:78px}.side-heart-button.left{left:-1%}.side-heart-button.right{right:-1%}.s5{left:21%}.s8{left:79%}.countdown{padding-left:6px;padding-right:6px}.countdown-label{font-size:7px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
+<div class="start-guide" id="startGuide" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="guide-card">
+    <div class="eyebrow">A little guide for you</div>
+    <div class="guide-star">✦</div>
+    <h2 id="guideTitle">Прежде чем начать…</h2>
+    <p class="guide-intro">Моя любимая Ксюша, я приготовил для тебя небольшое путешествие. Вот как пройти его целиком:</p>
+    <ol class="guide-steps">
+      <li><span class="guide-icon">★</span><span><strong>Большая звезда</strong><small>Нажми на неё, чтобы открыть моё большое письмо.</small></span></li>
+      <li><span class="guide-icon">♡</span><span><strong>Два сердечка</strong><small>В каждом спрятан отдельный сюрприз. Открой оба.</small></span></li>
+      <li><span class="guide-icon">✧</span><span><strong>Девять маленьких звёзд</strong><small>Открывай признания по очереди — каждое хранит что-то своё.</small></span></li>
+      <li><span class="guide-icon">✦</span><span><strong>Последняя звезда</strong><small>Когда всё будет открыто, появится путь к нашей маленькой книге и ещё одному письму.</small></span></li>
+    </ol>
+    <p class="guide-note">Не торопись. Я создавал всё это специально для тебя. ❤️</p>
+    <button class="guide-start" onclick="beginExperience()">НАЧАТЬ ПУТЕШЕСТВИЕ ❤️</button>
+  </div>
+</div>
 <div id="sky"></div>
-
 <main>
 <section class="hero">
-  <div class="eyebrow">A special day • 23 December</div>
-  <h1>С днём рождения,<br>Ксюша</h1>
-  <div class="gold-line"></div>
-  <div class="hero-subtitle">23 года.<br>И целая вселенная впереди.</div>
-
-  <div class="countdown">
-    <div class="countdown-title">До нашей встречи ❤️</div>
-    <div class="countdown-grid">
-      <div class="countdown-item">
-        <span class="countdown-number" id="days">00</span>
-        <span class="countdown-label">ДНЕЙ</span>
-      </div>
-      <div class="countdown-item">
-        <span class="countdown-number" id="hours">00</span>
-        <span class="countdown-label">ЧАСОВ</span>
-      </div>
-      <div class="countdown-item">
-        <span class="countdown-number" id="minutes">00</span>
-        <span class="countdown-label">МИНУТ</span>
-      </div>
-      <div class="countdown-item">
-        <span class="countdown-number" id="seconds">00</span>
-        <span class="countdown-label">СЕКУНД</span>
-      </div>
-    </div>
-    <div class="countdown-date">11 ЯНВАРЯ 2027</div>
-  </div>
-
-  <button class="main-button" onclick="document.getElementById('stars-section').scrollIntoView({behavior:'smooth'})">ДЛЯ ТЕБЯ</button>
-  <div class="scroll-hint">ЛИСТАЙ НИЖЕ ↓</div>
+<div class="eyebrow">A special day • 23 December</div>
+<h1>С днём рождения,<br>Ксюша</h1><div class="gold-line"></div>
+<div class="hero-subtitle">23 года.<br>И целая вселенная впереди.</div>
+<div class="countdown"><div class="countdown-title">До нашей встречи ❤️</div><div class="countdown-grid">
+<div class="countdown-item"><span class="countdown-number" id="days">00</span><span class="countdown-label">ДНЕЙ</span></div>
+<div class="countdown-item"><span class="countdown-number" id="hours">00</span><span class="countdown-label">ЧАСОВ</span></div>
+<div class="countdown-item"><span class="countdown-number" id="minutes">00</span><span class="countdown-label">МИНУТ</span></div>
+<div class="countdown-item"><span class="countdown-number" id="seconds">00</span><span class="countdown-label">СЕКУНД</span></div>
+</div><div class="countdown-date">11 ЯНВАРЯ 2027</div></div>
+<button class="main-button" onclick="document.getElementById('stars-section').scrollIntoView({behavior:'smooth'})">ДЛЯ ТЕБЯ</button>
+<div class="scroll-hint">ЛИСТАЙ НИЖЕ ↓</div>
 </section>
-
 <section class="heart-section" id="stars-section">
-  <div class="eyebrow">Our little universe</div>
-  <h2>Целая вселенная для тебя</h2>
-  <div class="section-description">
-    Каждая звезда хранит что-то особенное.<br>
-    Нажимай на них и открывай маленькие секреты.
-  </div>
-
-  <div class="heart-stage">
-    <button class="side-heart-button left" onclick="openHeartGift('drawing')" aria-label="Открыть рисунок">
-      <svg viewBox="0 0 120 150">
-        <path d="M60 137 C49 119 18 99 13 67 C7 31 37 13 58 47 C72 14 108 18 108 55 C109 89 77 119 60 137Z"/>
-        <path d="M58 48 C51 38 44 32 34 29"/>
-      </svg>
-    </button>
-
-    <button class="side-heart-button right" onclick="openHeartGift('message')" aria-label="Открыть послание">
-      <svg viewBox="0 0 120 150">
-        <path d="M60 137 C49 119 18 99 13 67 C7 31 37 13 58 47 C72 14 108 18 108 55 C109 89 77 119 60 137Z"/>
-        <path d="M58 48 C51 38 44 32 34 29"/>
-      </svg>
-    </button>
-
-    <button class="star-button s1" onclick="openNote(0,this)"><span class="star-icon">✦</span><span class="star-number">01</span></button>
-    <button class="star-button s2" onclick="openNote(1,this)"><span class="star-icon">✧</span><span class="star-number">02</span></button>
-    <button class="star-button s3" onclick="openNote(2,this)"><span class="star-icon">✦</span><span class="star-number">03</span></button>
-    <button class="star-button s4" onclick="openNote(3,this)"><span class="star-icon">✧</span><span class="star-number">04</span></button>
-    <button class="star-button s5" onclick="openNote(4,this)"><span class="star-icon">✦</span><span class="star-number">05</span></button>
-    <button class="star-button s6" onclick="openNote(5,this)"><span class="star-icon">✧</span><span class="star-number">06</span></button>
-    <button class="star-button s7" onclick="openNote(6,this)"><span class="star-icon">✦</span><span class="star-number">07</span></button>
-    <button class="star-button s8" onclick="openNote(7,this)"><span class="star-icon">✧</span><span class="star-number">08</span></button>
-    <button class="star-button s9" onclick="openNote(8,this)"><span class="star-icon">✦</span><span class="star-number">09</span></button>
-
-    <button class="star-button main-star" id="mainStar" onclick="revealLetter(this)">
-      <span class="star-icon">★</span>
-      <span class="star-number">ДЛЯ ТЕБЯ</span>
-    </button>
-
-    <button class="star-button special-star locked" id="specialStar" onclick="specialStar(this)">
-      <span class="star-icon">★</span>
-      <span class="star-number">СЮРПРИЗ</span>
-    </button>
-  </div>
-
-  <div class="heart-hint">
-    Большая звезда — письмо. Маленькие — признания.<br>
-    Сердечки по бокам хранят ещё два сюрприза.
-  </div>
-
-  <div class="progress" id="progress">ОТКРЫТО: 0 / 9</div>
-
-  <div class="final-message" id="finalMessage">
-    <div class="eyebrow">One last thing</div>
-    <h3>И напоследок...</h3>
-    <p>
-      Знаешь, я мог бы написать ещё сотню записок, но ни одна из них
-      не смогла бы вместить всё, что я чувствую и как сильно жду нашей встречи.
-      <br><br>
-      Пусть впереди у нас будет ещё много историй, которые однажды
-      мы будем вспоминать с улыбкой.
-      <br><br>
-      До скорой встречи. ❤️
-    </p>
-  </div>
+<div class="eyebrow">Our little universe</div><h2>Целая вселенная для тебя</h2>
+<div class="section-description">Каждая звезда хранит что-то особенное.<br>Нажимай на них и открывай маленькие секреты.</div>
+<div class="heart-stage">
+<button class="side-heart-button left stage-locked" id="leftHeart" onclick="openHeartGift('drawing')" aria-label="Открыть рисунок"><svg viewBox="0 0 120 150"><path d="M60 137 C49 119 18 99 13 67 C7 31 37 13 58 47 C72 14 108 18 108 55 C109 89 77 119 60 137Z"/><path d="M58 48 C51 38 44 32 34 29"/></svg></button>
+<button class="side-heart-button right stage-locked" id="rightHeart" onclick="openHeartGift('message')" aria-label="Открыть послание"><svg viewBox="0 0 120 150"><path d="M60 137 C49 119 18 99 13 67 C7 31 37 13 58 47 C72 14 108 18 108 55 C109 89 77 119 60 137Z"/><path d="M58 48 C51 38 44 32 34 29"/></svg></button>
+<button class="star-button s1 stage-locked" disabled onclick="openNote(0,this)"><span class="star-icon">✦</span><span class="star-number">01</span></button>
+<button class="star-button s2 stage-locked" disabled onclick="openNote(1,this)"><span class="star-icon">✧</span><span class="star-number">02</span></button>
+<button class="star-button s3 stage-locked" disabled onclick="openNote(2,this)"><span class="star-icon">✦</span><span class="star-number">03</span></button>
+<button class="star-button s4 stage-locked" disabled onclick="openNote(3,this)"><span class="star-icon">✧</span><span class="star-number">04</span></button>
+<button class="star-button s5 stage-locked" disabled onclick="openNote(4,this)"><span class="star-icon">✦</span><span class="star-number">05</span></button>
+<button class="star-button s6 stage-locked" disabled onclick="openNote(5,this)"><span class="star-icon">✧</span><span class="star-number">06</span></button>
+<button class="star-button s7 stage-locked" disabled onclick="openNote(6,this)"><span class="star-icon">✦</span><span class="star-number">07</span></button>
+<button class="star-button s8 stage-locked" disabled onclick="openNote(7,this)"><span class="star-icon">✧</span><span class="star-number">08</span></button>
+<button class="star-button s9 stage-locked" disabled onclick="openNote(8,this)"><span class="star-icon">✦</span><span class="star-number">09</span></button>
+<button class="star-button main-star" id="mainStar" onclick="revealLetter(this)"><span class="star-icon">★</span><span class="star-number">ДЛЯ ТЕБЯ</span></button>
+<button class="star-button special-star locked stage-locked" id="specialStar" onclick="specialStar(this)"><span class="star-icon">★</span><span class="star-number">СЮРПРИЗ</span></button>
+</div>
+<div class="heart-hint">Начни с большой звезды. Затем открой оба сердечка, а после — все девять маленьких звёзд.</div>
+<div class="progress" id="progress">СНАЧАЛА — БОЛЬШАЯ ЗВЕЗДА ★</div>
+<div class="final-message" id="finalMessage"><div class="eyebrow">One last thing</div><h3>И напоследок...</h3><p>Знаешь, я мог бы написать ещё сотню записок, но ни одна из них не смогла бы вместить всё, что я чувствую и как сильно жду нашей встречи.<br><br>Пусть впереди у нас будет ещё много историй, которые однажды мы будем вспоминать с улыбкой.<br><br>До скорой встречи. ❤️</p></div>
 </section>
-
-<section id="letter-section">
-  <div class="eyebrow">A letter from my heart</div>
-  <h2>Моё письмо тебе</h2>
-  <div class="section-description">Его можно открыть большой звездой в центре сердца.</div>
-
-  <div class="letter-wrap">
-    <div class="letter" id="mainLetter">
-      <div class="letter-title">Моей Ксюше ❤️</div>
-      <p>Привет, Ксюша!</p>
-      <p>Сегодня особенный день, ведь сегодня у тебя день рождения! Тебе исполнилось 23 годика. И ты, как всегда, хороша. Как вино, только лучше. Как небо, но только моё.</p>
-      <p>Я хочу поздравить тебя с днём рождения и пожелать всего самого наилучшего!</p>
-      <p>Я знаю, что порой тебе бывает трудно. Но знаешь, я верю в тебя. Ты сильная, даже если сама этого порой не замечаешь. И я хочу пожелать тебе побольше отдыхать, меньше переживать и находить время для себя. Ты заслуживаешь спокойствия, счастья и много поводов для улыбки.</p>
-      <p>За такое, казалось бы, короткое, но непростое время ты стала для меня незаменимым и родным человеком. Я тебя уважаю и люблю. Ты поддерживаешь меня, заботишься обо мне, и я это вижу и ценю. Возможно, не всегда говорю об этом так часто, как хотелось бы, но я действительно замечаю многое из того, что ты делаешь для нас.</p>
-      <p>Я бы хотел, чтобы ты оставалась такой же доброй, заботливой и замечательной девушкой. Чтобы не теряла себя, свои мечты и ту самую искорку, которая делает тебя тобой.</p>
-      <p>У нас не всегда всё гладко, я знаю. То я косячу и обижаю тебя, то возникают другие трудности. Но я стараюсь, и ты стараешься. И мне хочется с тобой всего на свете: будущего, общего дома, семьи и детей. Хочется однажды просыпаться рядом с тобой, проводить вместе обычные дни и понимать, что нам больше не нужно скучать друг по другу через экран.</p>
-      <p>Хотя, если честно, мы уже немного похожи на маленькую семью из двух людей, которым порой бывает непросто, но которые всё равно стараются быть вместе, учатся понимать друг друга и идти дальше.</p>
-      <p>Я не обещаю, что у нас никогда не будет трудностей. Но я хочу продолжать строить с тобой наше будущее, создавать воспоминания и проживать всё самое интересное вместе.</p>
-      <p>И пусть сегодня я не могу поздравить тебя лично, знай, что мысленно я рядом. А совсем скоро смогу сказать всё это, глядя тебе в глаза, а не через экран.</p>
-      <p>Я очень тебя люблю, Ксюша!</p>
-      <p>С днём рождения! ❤️</p>
-    </div>
-  </div>
-</section>
+<section id="letter-section"><div class="eyebrow">A letter from my heart</div><h2>Моё письмо тебе</h2><div class="section-description">Его можно открыть большой звездой в центре сердца.</div>
+<div class="letter-wrap"><div class="letter" id="mainLetter">
+<div class="letter-title">Моей Ксюше ❤️</div>
+<p>Привет, Ксюша!</p>
+<p>Сегодня особенный день, ведь сегодня у тебя день рождения! Тебе исполнилось 23 годика. И ты, как всегда, хороша. Как вино, только лучше. Как небо, но только моё.</p>
+<p>Я хочу поздравить тебя с днём рождения и пожелать всего самого наилучшего!</p>
+<p>Я знаю, что порой тебе бывает трудно. Но знаешь, я верю в тебя. Ты сильная, даже если сама этого порой не замечаешь. И я хочу пожелать тебе побольше отдыхать, меньше переживать и находить время для себя. Ты заслуживаешь спокойствия, счастья и много поводов для улыбки.</p>
+<p>За такое, казалось бы, короткое, но непростое время ты стала для меня незаменимым и родным человеком. Я тебя уважаю и люблю. Ты поддерживаешь меня, заботишься обо мне, и я это вижу и ценю. Возможно, не всегда говорю об этом так часто, как хотелось бы, но я действительно замечаю многое из того, что ты делаешь для нас.</p>
+<p>Я бы хотел, чтобы ты оставалась такой же доброй, заботливой и замечательной девушкой. Чтобы не теряла себя, свои мечты и ту самую искорку, которая делает тебя тобой.</p>
+<p>У нас не всегда всё гладко, я знаю. То я косячу и обижаю тебя, то возникают другие трудности. Но я стараюсь, и ты стараешься. И мне хочется с тобой всего на свете: будущего, общего дома, семьи и детей. Хочется однажды просыпаться рядом с тобой, проводить вместе обычные дни и понимать, что нам больше не нужно скучать друг по другу через экран.</p>
+<p>Хотя, если честно, мы уже немного похожи на маленькую семью из двух людей, которым порой бывает непросто, но которые всё равно стараются быть вместе, учатся понимать друг друга и идти дальше.</p>
+<p>Я не обещаю, что у нас никогда не будет трудностей. Но я хочу продолжать строить с тобой наше будущее, создавать воспоминания и проживать всё самое интересное вместе.</p>
+<p>И пусть сегодня я не могу поздравить тебя лично, знай, что мысленно я рядом. А совсем скоро смогу сказать всё это, глядя тебе в глаза, а не через экран.</p>
+<p>Я очень тебя люблю, Ксюша!</p><p>С днём рождения! ❤️</p>
+<button class="letter-next" onclick="document.getElementById('stars-section').scrollIntoView({behavior:'smooth',block:'center'})">ТЕПЕРЬ К СЕРДЕЧКАМ ❤️</button>
+</div></div></section>
 </main>
-
 <footer>СОЗДАНО С ЛЮБОВЬЮ • СПЕЦИАЛЬНО ДЛЯ КСЮШИ</footer>
 
-<!-- Окно записок -->
-<div class="modal" id="modal" onclick="closeModal(event)">
-  <div class="modal-box" onclick="event.stopPropagation()">
-    <div class="eyebrow" id="modalEyebrow">A little secret</div>
-    <h3 id="modalTitle">Для тебя ❤️</h3>
-    <p id="modalText"></p>
-    <div id="drawingArea" style="display:none">
-      <img class="drawing" id="drawingImage" src="surprise.png" alt="Рисунок для Ксюши">
-      <div class="drawing-placeholder" id="drawingPlaceholder">Здесь скоро появится мой особенный рисунок ❤️</div>
-    </div>
-    <button class="modal-action" id="modalAction" style="display:none" onclick="continueSpecial()">ПРОДОЛЖИТЬ</button>
-    <button class="modal-close" id="modalClose" onclick="hideModal()">ЗАКРЫТЬ</button>
-  </div>
+<div class="modal" id="modal" onclick="closeModal(event)"><div class="modal-box" onclick="event.stopPropagation()">
+<div class="eyebrow" id="modalEyebrow">A little secret</div><h3 id="modalTitle">Для тебя ❤️</h3><p id="modalText"></p>
+<div id="drawingArea" style="display:none"><img class="drawing" id="drawingImage" src="surprise.png" alt="Рисунок для Ксюши"><div class="drawing-placeholder" id="drawingPlaceholder">Здесь скоро появится мой особенный рисунок ❤️</div></div>
+<button class="modal-action" id="modalAction" style="display:none" onclick="continueSpecial()">ПРОДОЛЖИТЬ</button>
+<button class="modal-close" id="modalClose" onclick="hideModal()">ЗАКРЫТЬ</button>
+</div></div>
+<div class="heart-reveal" id="heartReveal" onclick="closeHeartGift(event)"><button class="reveal-close" onclick="hideHeartGift(event)">×</button><div class="reveal-heart" onclick="event.stopPropagation()"><svg viewBox="0 0 520 560"><path d="M260 520 C225 470 35 340 25 175 C12 15 190 -20 260 125 C330 -20 508 15 495 175 C485 340 295 470 260 520Z"/></svg><div class="reveal-content" id="heartRevealContent"></div></div></div>
+
+<div class="finale" id="finale"><button class="finale-close" onclick="closeFinale()" aria-label="Закрыть">×</button>
+<div class="finale-inner">
+<div id="bookScene">
+<div class="finale-kicker">A story written by two</div><h2 class="finale-heading">Наша история только начинается</h2>
+<p class="finale-description">Есть вещи, которые я особенно хочу однажды прожить вместе с тобой. И я собрал их на страницах этой маленькой книги.</p>
+<div class="book-scene"><div class="book" id="book">
+<div class="book-spread">
+<div class="book-page" id="leftPage"><div class="page-symbol">✧</div><h3>Наши маленькие планы</h3><p>Однажды мы будем не просто мечтать обо всём этом, а постепенно превращать идеи в общие воспоминания.</p><div class="page-number">01</div></div>
+<div class="book-page" id="rightPage"><div class="page-symbol">♡</div><h3>С чего начнём</h3><p>С простых вещей, уютных вечеров и времени, которое мы будем проводить рядом.</p><div class="page-number">02</div></div>
+</div>
+<div class="book-cover"><div class="book-cover-front">Наша история<span>✦</span></div><div class="book-cover-inside"><span style="font-family:Cinzel,serif;font-size:17px">Для нас двоих</span><span style="font-size:28px;margin-top:12px">♡</span></div></div>
+</div></div>
+<div class="book-caption" id="bookCaption">КНИГА НАШЕГО БУДУЩЕГО</div>
+<div class="book-progress" id="bookProgress">ОБЛОЖКА</div>
+<div class="book-controls">
+<button class="finale-button" id="openBookButton" onclick="openBook()">ОТКРЫТЬ КНИГУ</button>
+<button class="finale-button" id="prevPageButton" onclick="changeBookPage(-1)" style="display:none">← НАЗАД</button>
+<button class="finale-button" id="nextPageButton" onclick="changeBookPage(1)" style="display:none">ДАЛЬШЕ →</button>
+</div>
+<div class="book-end" id="bookEnd">
+<div class="end-heart">♡</div><h3>И самое главное — наше общее будущее</h3>
+<p>Больше всего я хочу однажды стать твоим мужем не только в мечтах, но и по-настоящему. Хочу, чтобы мы стали семьёй, создали свой дом, в котором нам будет спокойно и хорошо, и, если жизнь сложится так, как мы мечтаем, однажды стали родителями.</p>
+<p>Не как пункт в списке и не как гонка со временем. А как большое общее желание, к которому мы будем идти вместе, когда оба будем к этому готовы.</p>
+<p>А пока — давай просто собирать наши маленькие истории. Ведь именно из них и складывается целая жизнь.</p>
+<p><strong>Я хочу пройти этот путь с тобой. ❤️</strong></p>
+<button class="finale-button" onclick="showEnvelope()">А ТЕПЕРЬ — ЕЩЁ ОДНО</button>
+</div>
 </div>
 
-<!-- Сердечки -->
-<div class="heart-reveal" id="heartReveal" onclick="closeHeartGift(event)">
-  <button class="reveal-close" onclick="hideHeartGift(event)">×</button>
-  <div class="reveal-heart" onclick="event.stopPropagation()">
-    <svg viewBox="0 0 520 560">
-      <path d="M260 520 C225 470 35 340 25 175 C12 15 190 -20 260 125 C330 -20 508 15 495 175 C485 340 295 470 260 520Z"/>
-    </svg>
-    <div class="reveal-content" id="heartRevealContent"></div>
-  </div>
+<div id="envelopeScene" style="display:none">
+<div class="finale-kicker">Something from the future</div><h2 class="finale-heading">Для тебя есть письмо</h2>
+<p class="finale-description">Представь, что однажды мы уже прошли большой путь вместе. И я решил написать тебе несколько слов оттуда.</p>
+<div class="envelope-scene"><div class="envelope" id="envelope"><div class="envelope-back"></div><div class="envelope-letter"><div style="font-size:22px;color:#9b8056">✉</div><h3>Моей Ксюше</h3><p>Открой, когда будешь готова...</p></div><div class="envelope-flap"></div><div class="envelope-front"></div><div class="envelope-seal">♥</div></div></div>
+<button class="finale-button" id="openEnvelopeButton" onclick="openEnvelope()">ОТКРЫТЬ КОНВЕРТ</button>
+<button class="finale-button" id="readLetterButton" style="display:none" onclick="showFutureLetter()">ПРОЧИТАТЬ ПИСЬМО</button>
 </div>
-
-<!-- Финальная сцена -->
-<div class="finale" id="finale">
-  <button class="finale-close" onclick="closeFinale()" aria-label="Закрыть">×</button>
-
-  <div class="finale-inner">
-    <div id="bookScene">
-      <div class="finale-kicker">A story written by two</div>
-      <h2 class="finale-heading">Наша история только начинается</h2>
-      <p class="finale-description">
-        Есть вещи, которые я особенно хочу однажды прожить вместе с тобой.
-        И я собрал их на страницах этой маленькой книги.
-      </p>
-
-      <div class="book-scene">
-        <div class="book" id="book">
-          <div class="book-page book-left" id="bookLeftPage">
-            <div class="page-symbol">⌂</div>
-            <h3>Наш общий мир</h3>
-            <p>Своя квартира, уютные вечера и наши творческие работы в каждом уголке.</p>
-            <div class="page-number">01</div>
-          </div>
-
-          <div class="book-page book-right" id="bookRightPage">
-            <div class="page-symbol">♡</div>
-            <h3>Наши дни</h3>
-            <p>Просыпаться рядом, готовить вместе, гулять и просто быть друг у друга.</p>
-            <div class="page-number">02</div>
-          </div>
-
-          <div class="book-cover">
-            <div class="book-cover-front">
-              Наша история
-              <span>✦</span>
-            </div>
-            <div class="book-cover-inside">
-              <span style="font-family:Cinzel,serif;font-size:17px">Для нас двоих</span>
-              <span style="font-size:28px;margin-top:12px">♡</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="book-caption" id="bookCaption">КНИГА НАШЕГО БУДУЩЕГО</div>
-
-      <button class="finale-button" id="openBookButton" onclick="openBook()">ОТКРЫТЬ КНИГУ</button>
-
-      <div class="book-controls" id="bookControls">
-        <button class="finale-button" id="bookPrevButton" onclick="previousSpread()">← НАЗАД</button>
-        <span class="book-page-indicator" id="bookPageIndicator">1 / 5</span>
-        <button class="finale-button" id="bookNextSpreadButton" onclick="nextSpread()">ДАЛЬШЕ →</button>
-      </div>
-
-      <div class="book-note" id="bookNote">
-        <h3>И знаешь, что самое главное?</h3>
-        <p>
-          Все эти идеи — лишь маленькая часть того, что я хочу однажды
-          попробовать и пережить вместе с тобой.
-          <br><br>
-          Мне не так важно, сколько всего мы успеем сделать.
-          Главное — чтобы рядом была ты. Чтобы мы вместе придумывали,
-          смеялись, пробовали новое, иногда ленились и создавали
-          свои собственные воспоминания.
-          <br><br>
-          А самое большое моё желание — однажды построить с тобой
-          настоящий общий дом, стать семьёй и прожить вместе
-          ещё очень много счастливых лет. ❤️
-        </p>
-        <button class="finale-button" id="bookNextButton" onclick="showEnvelope()">А ТЕПЕРЬ — ЕЩЁ ОДНО</button>
-      </div>
-    </div>
-
-    <div id="envelopeScene" style="display:none">
-      <div class="finale-kicker">Something from the future</div>
-      <h2 class="finale-heading">Для тебя есть письмо</h2>
-      <p class="finale-description">
-        Представь, что однажды мы уже прошли большой путь вместе.
-        И я решил написать тебе несколько слов оттуда.
-      </p>
-
-      <div class="envelope-scene">
-        <div class="envelope" id="envelope">
-          <div class="envelope-back"></div>
-          <div class="envelope-letter">
-            <div style="font-size:22px;color:#9b8056">✉</div>
-            <h3>Моей Ксюше</h3>
-            <p>Открой, когда будешь готова...</p>
-          </div>
-          <div class="envelope-flap"></div>
-          <div class="envelope-front"></div>
-          <div class="envelope-seal">♥</div>
-        </div>
-      </div>
-
-      <button class="finale-button" id="openEnvelopeButton" onclick="openEnvelope()">ОТКРЫТЬ КОНВЕРТ</button>
-      <button class="finale-button" id="readLetterButton" style="display:none" onclick="showFutureLetter()">ПРОЧИТАТЬ ПИСЬМО</button>
-    </div>
-
-    <div class="future-letter" id="futureLetter">
-      <div class="finale-kicker" style="color:#9b8056;text-align:center">A letter from our future</div>
-      <h2>Наша история только начинается</h2>
-
-      <p>Привет, моя Ксюша!</p>
-
-      <p>Если ты читаешь это письмо, значит, мы уже прошли ещё один кусочек нашего общего пути. И мне хочется верить, что впереди у нас всё ещё много времени, историй и маленьких приключений.</p>
-
-      <p>Я представляю наш обычный день: мы просыпаемся рядом, немного ленимся вставать, потом занимаемся своими делами. Где-то на фоне играет музыка, ты вдруг начинаешь напевать очередной случайный отрывок, а я снова улыбаюсь.</p>
-
-      <p>Может быть, в нашей квартире уже появились новые вещи, которые мы сделали своими руками. Может быть, мы опять спорим, какой фильм посмотреть, выбираем, что приготовить, или собираемся куда-нибудь на выходных.</p>
-
-      <p>И знаешь, мне совсем не обязательно, чтобы каждый день был каким-то особенным. Я хочу именно такие обычные дни — наши. С прогулками, разговорами, играми, творчеством, смешными моментами и даже небольшими спорами, после которых мы всё равно учимся лучше понимать друг друга.</p>
-
-      <p>Я не знаю, каким именно будет наше будущее. Но я знаю, что хочу создавать его вместе с тобой. Не торопить события, а шаг за шагом наполнять нашу общую историю воспоминаниями.</p>
-
-      <p>Спасибо, что ты есть в моей жизни. И пусть это письмо останется маленьким напоминанием о том, как сильно я жду всего, что нам ещё предстоит.</p>
-
-      <p class="signature">Твой Рустам ❤️</p>
-    </div>
-
-    <div id="finalEnding" style="display:none;margin-top:25px">
-      <div class="finale-kicker">The end of this little surprise</div>
-      <h2 class="finale-heading">До нашей встречи, Ксюша ❤️</h2>
-      <p class="finale-description">
-        Это ещё не конец истории. Это только начало всего того,
-        что нам предстоит написать вместе.
-      </p>
-    </div>
-  </div>
+<div class="future-letter" id="futureLetter">
+<div class="finale-kicker" style="color:#9b8056;text-align:center">A letter from our future</div><h2>Наша история только начинается</h2>
+<p>Привет, моя Ксюша!</p>
+<p>Если ты читаешь это письмо, значит, мы уже прошли ещё один кусочек нашего общего пути. Сегодня, 23 декабря, твой день рождения, и мне хочется верить, что за это время мы преодолели ещё одну часть расстояния между нами — не только физического, но и того, которое иногда появлялось из-за переписок, недопониманий, ссор и конфликтов.</p>
+<p>Не всегда нам удавалось понять друг друга с первого раза. Иногда мы спорили из-за мелочей, которые на самом деле оказывались совсем не мелочами. Но, несмотря на всё это, мы продолжаем идти вместе. И я очень надеюсь, что впереди у нас ещё много времени, историй и маленьких приключений.</p>
+<p>Я представляю наш обычный день: мы просыпаемся рядом, немного ленимся вставать, а потом каждый занимается своими делами. Где-то на фоне играет музыка, ты вдруг начинаешь напевать очередной случайный отрывок из песни, а я снова улыбаюсь.</p>
+<p>Может быть, в нашей квартире уже появились новые вещи, которые мы сделали своими руками. Например, наши поделки из глины, парные футболки или даже худи. Может быть, мы опять спорим, какой фильм посмотреть, решаем, что приготовить, или думаем, куда отправиться на выходных.</p>
+<p>И знаешь, мне совсем не обязательно, чтобы каждый день был каким-то особенным. Я хочу именно такие обычные дни — наши. С прогулками, разговорами, играми, творчеством, смешными моментами и даже небольшими спорами, после которых мы всё равно стараемся лучше понимать друг друга.</p>
+<p>Я не знаю, каким именно будет наше будущее. Но я знаю, что хочу создавать его вместе с тобой. Не торопить события, а шаг за шагом наполнять нашу общую историю воспоминаниями.</p>
+<p>И ещё я хочу сказать тебе кое-что. Ты большая молодец, Ксюша. Я вижу, как ты старалась и продолжаешь стараться ради наших отношений. Я замечаю твои изменения, даже если тебе самой они даются непросто. И мне действительно приятно видеть, что ты не стоишь на месте и тоже хочешь, чтобы у нас всё получалось.</p>
+<p>Мне особенно греет душу, когда ты иногда говоришь «мы». Возможно, для тебя это просто слово, но для меня в такие моменты оно значит очень многое.</p>
+<p>Я очень рад, что однажды ты появилась в моей жизни. Даже если наше знакомство и начало отношений проходили не совсем гладко, я абсолютно ни о чём не жалею. Я рад, что всё сложилось именно так и что сейчас рядом со мной есть ты.</p>
+<p>И однажды я действительно хочу сделать тебе предложение — не просто написать об этом или сказать в переписке, а сделать всё по-настоящему. Хочу, чтобы когда-нибудь у нас появился свой дом, своя семья и наша общая жизнь, которую мы будем строить вместе.</p>
+<p>Спасибо тебе за то, что ты есть в моей жизни. За всё хорошее, что между нами уже было, и за то, что мы продолжаем создавать что-то общее.</p>
+<p>А сейчас, моя любимая Ксюша, я просто хочу ещё раз поздравить тебя с днём рождения. Желаю тебе счастья, спокойствия, сил для твоих мечтаний и как можно больше поводов улыбаться.</p>
+<p>Я безумно тебя люблю. И хочу расти вместе с тобой, учиться понимать друг друга, строить нашу семью и однажды называть всё это нашим домом.</p>
+<p>С днём рождения, моя любимая! ❤️</p>
+<p class="signature">Твой Рустам.</p>
 </div>
+<div id="finalEnding" style="display:none;margin-top:25px"><div class="finale-kicker">The end of this little surprise</div><h2 class="finale-heading">До нашей встречи, Ксюша ❤️</h2><p class="finale-description">Это ещё не конец истории. Это только начало всего того, что нам предстоит написать вместе.</p></div>
+</div></div>
 
 <script>
-/* Отсчёт до встречи — 11 января 2027 года */
-
-const meetingDate = new Date(2027, 0, 11, 0, 0, 0);
-
-function updateCountdown() {
-  const difference = meetingDate - new Date();
-
-  const daysElement = document.getElementById("days");
-  const hoursElement = document.getElementById("hours");
-  const minutesElement = document.getElementById("minutes");
-  const secondsElement = document.getElementById("seconds");
-
-  if (difference <= 0) {
-    daysElement.textContent = "00";
-    hoursElement.textContent = "00";
-    minutesElement.textContent = "00";
-    secondsElement.textContent = "00";
-    document.querySelector(".countdown-title").textContent = "Мы встретились! ❤️";
-    return;
-  }
-
-  const days = Math.floor(difference / 86400000);
-  const hours = Math.floor((difference / 3600000) % 24);
-  const minutes = Math.floor((difference / 60000) % 60);
-  const seconds = Math.floor((difference / 1000) % 60);
-
-  daysElement.textContent = String(days).padStart(2, "0");
-  hoursElement.textContent = String(hours).padStart(2, "0");
-  minutesElement.textContent = String(minutes).padStart(2, "0");
-  secondsElement.textContent = String(seconds).padStart(2, "0");
+const meetingDate=new Date(2027,0,11,0,0,0);
+function updateCountdown(){
+ const d=meetingDate-new Date(),els=["days","hours","minutes","seconds"].map(id=>document.getElementById(id));
+ if(d<=0){els.forEach(e=>e.textContent="00");document.querySelector(".countdown-title").textContent="Мы встретились! ❤️";return}
+ const vals=[Math.floor(d/86400000),Math.floor(d/3600000%24),Math.floor(d/60000%60),Math.floor(d/1000%60)];
+ els.forEach((e,i)=>e.textContent=String(vals[i]).padStart(2,"0"));
 }
+updateCountdown();setInterval(updateCountdown,1000);
 
-updateCountdown();
-setInterval(updateCountdown, 1000);
-
-
-/* Девять маленьких признаний */
-
-const notes = [
+const notes=[
 "Я ценю то, что даже когда тебе совсем не хочется готовить или ты устала, ты всё равно находишь силы приготовить что-нибудь для меня. И у тебя ведь всегда получается вкусно. Я замечаю это и очень ценю твою заботу.",
-
 "Мне очень нравится, когда ты совершенно неожиданно начинаешь напевать какие-нибудь случайные отрывки из песен. Особенно когда делаешь это так забавно и непринуждённо. Такие мелочи всегда вызывают у меня улыбку.",
-
 "Мне почему-то очень мило и забавно наблюдать, как ты пьёшь кофе с молоком и сахаром, а заодно можешь есть конфету, печенье или вафли. Не знаю почему, но мне нравится даже такая маленькая твоя привычка.",
-
 "Я скучаю по тем весенним дням, когда мы вместе играли в Minecraft. Я встречал тебя с работы, мы немного прогуливались, а потом возвращались домой и играли. Вроде бы самые обычные дни, но мне очень хочется снова их пережить.",
-
 "Помню, как мы ездили выбирать мне кроссовки. Ты уже начинала ворчать, потому что я никак не мог определиться, и мы ходили туда-сюда. А потом мы поехали домой, купили онигири, кажется, ещё пиво с чипсами, и смотрели фильм. Такая простая история, а я до сих пор её помню.",
-
 "Помню, как мы собрались гулять в парк. Ты тогда надела своё чёрное платье. Сначала мы зашли в ТЦ «Родник», выбирали то ли шампунь, то ли ещё что-то, а потом отправились в парк. А парк там был прямо как лес: одни деревья и тропинки. В какой-то момент мы умудрились потерять дорогу, и я уже думал, что мы заблудились. Забавно вспоминать такие моменты. ❤️",
-
 "Я хочу нашу общую квартиру, в которой повсюду будут наши совместные творческие работы. Чтобы в каждом уголке было что-нибудь, сделанное нами, и чтобы всё вокруг напоминало о том, что это наш маленький общий мир.",
-
 "Я хочу просыпаться по утрам рядом с тобой, лежать в одной кровати и видеть тебя сонной. Даже от одной мысли об этом мне становится тепло. Мне хочется, чтобы однажды это стало нашей обычной жизнью.",
-
 "Я хочу проводить с тобой вечера и выходные. Иногда заниматься чем-нибудь творческим, а иногда просто валяться вместе и смотреть фильмы, сериалы или аниме. Играть в компьютерные или карточные игры. Хочу сходить с тобой в кино, караоке и много других мест. Хочу сделать парные татуировки, делать друг другу грим и пробовать всякие интересные штуки. В общем, я хочу не просто особенных событий, а целую жизнь, наполненную такими моментами вместе с тобой."
 ];
-
-let openedNotes = new Set();
-let specialStep = 0;
-let specialUnlocked = false;
-
-function clickStarEffect(element) {
-  if (!element) return;
-  element.classList.remove("burst");
-  void element.offsetWidth;
-  element.classList.add("burst");
-  setTimeout(() => element.classList.remove("burst"), 750);
+let openedNotes=new Set(),openedHearts=new Set(),specialStep=0,specialUnlocked=false,mainLetterOpened=false,heartsUnlocked=false,starsUnlocked=false;
+function clickStarEffect(el){if(!el)return;el.classList.remove("burst");void el.offsetWidth;el.classList.add("burst");setTimeout(()=>el.classList.remove("burst"),750)}
+function beginExperience(){document.getElementById("startGuide").classList.add("hidden");document.querySelector(".hero").scrollIntoView({behavior:"smooth",block:"start"})}
+function revealLetter(el){
+ clickStarEffect(el);const letter=document.getElementById("mainLetter");
+ if(!letter.classList.contains("unlocked")){letter.classList.add("unlocked");document.getElementById("mainStar").classList.add("opened");mainLetterOpened=true;unlockHearts();document.getElementById("progress").textContent="ПИСЬМО ОТКРЫТО • ТЕПЕРЬ СЕРДЕЧКИ ❤️";setTimeout(()=>letter.scrollIntoView({behavior:"smooth",block:"center"}),250)}
+ else letter.scrollIntoView({behavior:"smooth",block:"center"})
 }
-
-function revealLetter(element) {
-  clickStarEffect(element);
-
-  const letter = document.getElementById("mainLetter");
-
-  if (!letter.classList.contains("unlocked")) {
-    letter.classList.add("unlocked");
-    document.getElementById("mainStar").classList.add("opened");
-
-    setTimeout(() => {
-      letter.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 250);
-  } else {
-    letter.scrollIntoView({ behavior: "smooth", block: "center" });
-  }
+function unlockHearts(){if(heartsUnlocked)return;heartsUnlocked=true;["leftHeart","rightHeart"].forEach(id=>document.getElementById(id).classList.remove("stage-locked"))}
+function unlockSmallStars(){if(starsUnlocked)return;starsUnlocked=true;document.querySelectorAll(".star-button.s1,.star-button.s2,.star-button.s3,.star-button.s4,.star-button.s5,.star-button.s6,.star-button.s7,.star-button.s8,.star-button.s9").forEach(el=>{el.classList.remove("stage-locked");el.disabled=false});document.getElementById("progress").textContent="СЕРДЕЧКИ ОТКРЫТЫ • ТЕПЕРЬ 9 МАЛЕНЬКИХ ЗВЁЗД ✨"}
+function openNote(index,el){
+ if(!starsUnlocked)return;
+ clickStarEffect(el);document.getElementById("modalEyebrow").textContent="Маленькое признание";document.getElementById("modalTitle").textContent="Для тебя ❤️";document.getElementById("modalText").textContent=notes[index];
+ document.getElementById("drawingArea").style.display="none";document.getElementById("modalAction").style.display="none";document.getElementById("modalClose").style.display="inline-block";document.getElementById("modal").classList.add("show");
+ openedNotes.add(index);el.classList.add("opened");document.getElementById("progress").textContent="ОТКРЫТО ПРИЗНАНИЙ: "+openedNotes.size+" / 9";
+ if(openedNotes.size===9){document.getElementById("finalMessage").style.display="block";unlockSpecialStar()}
 }
-
-function openNote(index, element) {
-  clickStarEffect(element);
-
-  document.getElementById("modalEyebrow").textContent = "Маленькое признание";
-  document.getElementById("modalTitle").textContent = "Для тебя ❤️";
-  document.getElementById("modalText").textContent = notes[index];
-  document.getElementById("drawingArea").style.display = "none";
-  document.getElementById("modalAction").style.display = "none";
-  document.getElementById("modalClose").style.display = "inline-block";
-  document.getElementById("modal").classList.add("show");
-
-  openedNotes.add(index);
-  element.classList.add("opened");
-
-  document.getElementById("progress").textContent =
-    "ОТКРЫТО: " + openedNotes.size + " / 9";
-
-  if (openedNotes.size === 9) {
-    document.getElementById("finalMessage").style.display = "block";
-    unlockSpecialStar();
-  }
+function unlockSpecialStar(){if(specialUnlocked)return;specialUnlocked=true;const s=document.getElementById("specialStar");s.classList.remove("locked","stage-locked");s.classList.add("unlocked");document.getElementById("progress").textContent="ОТКРЫТО: 9 / 9 • ПОСЛЕДНЯЯ ЗВЕЗДА ЖДЁТ ТЕБЯ ✨"}
+function specialStar(el){
+ clickStarEffect(el);if(!specialUnlocked){document.getElementById("modalEyebrow").textContent="Ещё немного...";document.getElementById("modalTitle").textContent="Погоди, Ксюша ❤️";document.getElementById("modalText").textContent="Кажется, ты ещё не всё нашла. Здесь спрятано девять маленьких признаний… Открой их все, и эта звезда станет доступна тебе.";document.getElementById("modalAction").style.display="none";document.getElementById("modalClose").style.display="inline-block";document.getElementById("modal").classList.add("show");return}
+ const title=document.getElementById("modalTitle"),txt=document.getElementById("modalText");document.getElementById("modalEyebrow").textContent="Особенная звезда";document.getElementById("modalAction").style.display="none";document.getElementById("modalClose").style.display="inline-block";
+ if(specialStep===0){title.textContent="Ой, Ксюша, это ты?";txt.textContent="По адресу, похоже, попала! Так вот, я тебя люблю. Но надо нажать ещё раз."}
+ else if(specialStep===1){title.textContent="О, нажала!";txt.textContent="А я снова тебя люблю. И с днём рождения, кстати!"}
+ else if(specialStep===2){title.textContent="И снова здравствуй!";txt.textContent="Ну всё, теперь точно пора открыть кое-что особенное. Наша история только начинается...";document.getElementById("modalAction").textContent="ОТКРЫТЬ НАШУ ИСТОРИЮ";document.getElementById("modalAction").style.display="inline-block";document.getElementById("modalClose").style.display="none"}
+ specialStep++;document.getElementById("modal").classList.add("show")
 }
-
-/* Последняя звезда открывается только после всех девяти */
-
-function unlockSpecialStar() {
-  if (specialUnlocked) return;
-
-  specialUnlocked = true;
-
-  const star = document.getElementById("specialStar");
-  star.classList.remove("locked");
-  star.classList.add("unlocked");
-
-  document.getElementById("progress").textContent =
-    "ОТКРЫТО: 9 / 9 • ПОСЛЕДНЯЯ ЗВЕЗДА ЖДЁТ ТЕБЯ ✨";
+function continueSpecial(){hideModal();startFinale()}
+function hideModal(){document.getElementById("modal").classList.remove("show")}
+function closeModal(e){if(e.target.id==="modal")hideModal()}
+function openHeartGift(type){
+ if(!mainLetterOpened)return;
+ const content=document.getElementById("heartRevealContent");content.innerHTML="";
+ if(type==="drawing"){const img=document.createElement("img");img.src="heart-drawing.png";img.alt="Рисунок для Ксюши";img.onerror=()=>{content.innerHTML="<div class=\"dedication\">Здесь скоро появится мой рисунок ❤️</div>"};content.appendChild(img)}
+ else{const msg=document.createElement("div");msg.className="dedication";msg.innerHTML='Ксюше<br>от Рустама<span>Я вообще люблю тебя! ❤️</span>';content.appendChild(msg)}
+ const heartId=type==="drawing"?"leftHeart":"rightHeart";document.getElementById(heartId).classList.add("opened");openedHearts.add(type);
+ if(openedHearts.size===2){unlockSmallStars();}else{document.getElementById("progress").textContent="ОДНО СЕРДЕЧКО ОТКРЫТО • ОСТАЛОСЬ ЕЩЁ ОДНО ❤️"}
+ const overlay=document.getElementById("heartReveal");overlay.classList.remove("show");void overlay.offsetWidth;overlay.classList.add("show")
 }
+function hideHeartGift(e){if(e)e.stopPropagation();document.getElementById("heartReveal").classList.remove("show")}
+function closeHeartGift(e){if(e.target.id==="heartReveal")hideHeartGift()}
 
-function specialStar(element) {
-  clickStarEffect(element);
-
-  if (!specialUnlocked) {
-    document.getElementById("modalEyebrow").textContent = "Ещё немного...";
-    document.getElementById("modalTitle").textContent = "Погоди, Ксюша ❤️";
-    document.getElementById("modalText").textContent =
-      "Кажется, ты ещё не всё нашла. Здесь спрятано девять маленьких признаний… Открой их все, и эта звезда станет доступна тебе.";
-    document.getElementById("modalAction").style.display = "none";
-    document.getElementById("modalClose").style.display = "inline-block";
-    document.getElementById("modal").classList.add("show");
-    return;
-  }
-
-  const title = document.getElementById("modalTitle");
-  const text = document.getElementById("modalText");
-
-  document.getElementById("modalEyebrow").textContent = "Особенная звезда";
-  document.getElementById("modalAction").style.display = "none";
-  document.getElementById("modalClose").style.display = "inline-block";
-
-  if (specialStep === 0) {
-    title.textContent = "Ой, Ксюша, это ты?";
-    text.textContent =
-      "По адресу, похоже, попала! Так вот, я тебя люблю. Но надо нажать ещё раз.";
-  } else if (specialStep === 1) {
-    title.textContent = "О, нажала!";
-    text.textContent =
-      "А я снова тебя люблю. И с днём рождения, кстати!";
-  } else if (specialStep === 2) {
-    title.textContent = "И снова здравствуй!";
-    text.textContent =
-      "Ну всё, теперь точно пора открыть кое-что особенное. Наша история только начинается...";
-    document.getElementById("modalAction").textContent = "ОТКРЫТЬ НАШУ ИСТОРИЮ";
-    document.getElementById("modalAction").style.display = "inline-block";
-    document.getElementById("modalClose").style.display = "none";
-  }
-
-  specialStep++;
-  document.getElementById("modal").classList.add("show");
-}
-
-function continueSpecial() {
-  hideModal();
-  startFinale();
-}
-
-function hideModal() {
-  document.getElementById("modal").classList.remove("show");
-}
-
-function closeModal(event) {
-  if (event.target.id === "modal") hideModal();
-}
-
-
-/* Боковые сердечки */
-
-function openHeartGift(type) {
-  const content = document.getElementById("heartRevealContent");
-  content.innerHTML = "";
-
-  if (type === "drawing") {
-    const image = document.createElement("img");
-    image.src = "heart-drawing.png";
-    image.alt = "Рисунок для Ксюши";
-    content.appendChild(image);
-  } else {
-    const message = document.createElement("div");
-    message.className = "dedication";
-    message.innerHTML = 'Ксюше<br>от Рустама<span>Я вообще люблю тебя! ❤️</span>';
-    content.appendChild(message);
-  }
-
-  const overlay = document.getElementById("heartReveal");
-  overlay.classList.remove("show");
-  void overlay.offsetWidth;
-  overlay.classList.add("show");
-}
-
-function hideHeartGift(event) {
-  if (event) event.stopPropagation();
-  document.getElementById("heartReveal").classList.remove("show");
-}
-
-function closeHeartGift(event) {
-  if (event.target.id === "heartReveal") hideHeartGift();
-}
-
-
-/* Финал: книга, конверт, письмо */
-
-/*
-  Пять разворотов книги.
-  Каждый разворот показывает две страницы.
-*/
-
-const bookSpreads = [
-  {
-    leftSymbol: "⌂",
-    leftTitle: "Наш дом",
-    leftText: "Наша общая квартира, уютные вечера и наши творческие работы в каждом уголке. Хочу, чтобы мы вместе обустраивали наше пространство и делали его по-настоящему своим.",
-    rightSymbol: "♡",
-    rightTitle: "Свои традиции",
-    rightText: "Просыпаться рядом, готовить вместе, составлять меню на неделю и по выходным пробовать новые рецепты. Например, приготовить манник или шарлотку."
-  },
-  {
-    leftSymbol: "✧",
-    leftTitle: "Творчество",
-    leftText: "Попробовать плести бисерные украшения, слепить что-нибудь из глины и сделать парные футболки. Пусть у нас будут вещи, которые мы создали вместе.",
-    rightSymbol: "✎",
-    rightTitle: "Наши образы",
-    rightText: "Устроить вечер грима и перевоплощений: побыть клоунами, героями «Атаки титанов» или «Токийского гуля». А потом обязательно сохранить фотографии на память."
-  },
-  {
-    leftSymbol: "☼",
-    leftTitle: "Вылазки и прогулки",
-    leftText: "Покататься вместе на велосипедах, устроить пикник на озере, сходить в кино или просто выбраться погулять без особого плана.",
-    rightSymbol: "♫",
-    rightTitle: "Впечатления",
-    rightText: "Сходить на концерт, попробовать караоке, научиться играть на гитаре и однажды устроить маленькое путешествие по ближайшим городам."
-  },
-  {
-    leftSymbol: "⌘",
-    leftTitle: "Пробовать новое",
-    leftText: "Придумать какое-нибудь общее дело, попробовать задания для пар, которые помогут нам лучше узнавать друг друга, и однажды съездить в уютный домик для двоих.",
-    rightSymbol: "⏳",
-    rightTitle: "Капсула времени",
-    rightText: "Собрать нашу собственную капсулу времени на год: положить туда фотографии, записки, маленькие памятные вещи и пожелания друг другу, а потом открыть её вместе."
-  },
-  {
-    leftSymbol: "♡",
-    leftTitle: "Маленькие мечты",
-    leftText: "Сделать парные татуировки, попробовать ещё много необычных занятий, придумать собственные традиции и наполнить нашу жизнь историями, которые будем вспоминать с улыбкой.",
-    rightSymbol: "∞",
-    rightTitle: "Самое главное",
-    rightText: "Я хочу однажды стать твоим мужем, создать с тобой семью и, если у нас всё сложится, завести ребёнка. Хочу не просто мечтать об этом, а постепенно строить наше общее будущее."
-  }
+/* Книга: пять разворотов, затем отдельная заключительная страница */
+const bookPages=[
+ {left:{symbol:"✧",title:"Творить вместе",text:"Плести бисером, лепить из глины и делать парные футболки. Придумывать рисунки и вещи, которых больше ни у кого нет. А ещё устраивать тематический грим: клоуны, «Атака титанов» или «Токийский гуль»."},right:{symbol:"♡",title:"Наши первые проекты",text:"Хочу, чтобы у нас появлялись маленькие творческие традиции. Неважно, получится ли идеально. Главное — делать это вдвоём, смеяться над результатом и потом хранить наши работы."}},
+ {left:{symbol:"☼",title:"Выбираться из дома",text:"Сходить в кино и на концерт, покататься на велосипедах, устроить пикник у озера. Иногда просто выбрать ближайший город и отправиться туда на маленькое путешествие."},right:{symbol:"⌂",title:"Маленький отдых",text:"Съездить в уютный домик для двоих, сменить обстановку и провести время вместе. Без спешки, с вкусной едой, разговорами и ощущением, что весь день принадлежит только нам."}},
+ {left:{symbol:"♡",title:"Наш общий быт",text:"Когда я приеду, первым делом хочу вместе составить меню на неделю. Чтобы не ломать каждый день голову, что приготовить, а потом вместе закупаться и готовить."},right:{symbol:"✦",title:"Домашние вечера",text:"Приготовить манник и шарлотку, попробовать какое-нибудь общее дело и постепенно научиться играть на гитаре. Даже обычный вечер может стать любимым воспоминанием."}},
+ {left:{symbol:"⌛",title:"Сохранять моменты",text:"Придумать задания для пар, которые помогут узнавать друг друга глубже. Сделать общую капсулу времени на год: положить туда письма, фотографии, планы и маленькие памятные вещи."},right:{symbol:"✧",title:"Узнавать новое",text:"Когда-нибудь можно сдать генетический тест просто из любопытства и ради интересного опыта. А ещё — пробовать новые занятия и не бояться быть новичками."}},
+ {left:{symbol:"☻",title:"Немного безумия",text:"Стать людьми-пауками — ну а вдруг? Придумывать смешные идеи, устраивать неожиданные вечера и не терять способность дурачиться даже среди взрослых дел."},right:{symbol:"♡",title:"Наше маленькое дело",text:"Попробовать совместный проект или дело, где каждый сможет внести что-то своё. Не обязательно сразу большое: начать с идеи, поддерживать друг друга и посмотреть, куда это приведёт."}}
 ];
-
-let currentSpread = 0;
-let bookIsOpen = false;
-
-function renderBookSpread() {
-  const spread = bookSpreads[currentSpread];
-
-  document.getElementById("bookLeftPage").innerHTML = `
-    <div class="page-symbol">${spread.leftSymbol}</div>
-    <h3>${spread.leftTitle}</h3>
-    <p>${spread.leftText}</p>
-    <div class="page-number">${currentSpread * 2 + 1}</div>
-  `;
-
-  document.getElementById("bookRightPage").innerHTML = `
-    <div class="page-symbol">${spread.rightSymbol}</div>
-    <h3>${spread.rightTitle}</h3>
-    <p>${spread.rightText}</p>
-    <div class="page-number">${currentSpread * 2 + 2}</div>
-  `;
-
-  document.getElementById("bookPageIndicator").textContent =
-    (currentSpread + 1) + " / " + bookSpreads.length;
-
-  document.getElementById("bookPrevButton").style.visibility =
-    currentSpread === 0 ? "hidden" : "visible";
-
-  document.getElementById("bookNextSpreadButton").textContent =
-    currentSpread === bookSpreads.length - 1 ? "ЗАКОНЧИТЬ →" : "ДАЛЬШЕ →";
-
-  document.getElementById("bookCaption").textContent =
-    "РАЗВОРОТ " + (currentSpread + 1) + " • " + bookSpreads.length;
+let currentBookPage=0,bookIsOpen=false;
+function renderBookPage(){
+ const p=bookPages[currentBookPage],left=document.getElementById("leftPage"),right=document.getElementById("rightPage");
+ left.innerHTML='<div class="page-symbol">'+p.left.symbol+'</div><h3>'+p.left.title+'</h3><p>'+p.left.text+'</p><div class="page-number">'+String(currentBookPage*2+1).padStart(2,"0")+'</div>';
+ right.innerHTML='<div class="page-symbol">'+p.right.symbol+'</div><h3>'+p.right.title+'</h3><p>'+p.right.text+'</p><div class="page-number">'+String(currentBookPage*2+2).padStart(2,"0")+'</div>';
+ document.getElementById("bookProgress").textContent="РАЗВОРОТ "+(currentBookPage+1)+" ИЗ "+bookPages.length;
+ document.getElementById("prevPageButton").style.display=currentBookPage===0?"none":"inline-block";
+ document.getElementById("nextPageButton").textContent=currentBookPage===bookPages.length-1?"ЗАВЕРШИТЬ КНИГУ":"ДАЛЬШЕ →";
+ document.getElementById("bookCaption").textContent=currentBookPage===0?"НАШИ ИДЕИ И МЕЧТЫ":"ЕЩЁ ОДНА СТРАНИЦА НАШЕЙ ИСТОРИИ";
 }
-
-function startFinale() {
-  document.getElementById("finale").classList.add("show");
-
-  document.getElementById("bookScene").style.display = "block";
-  document.getElementById("envelopeScene").style.display = "none";
-  document.getElementById("futureLetter").classList.remove("visible");
-  document.getElementById("finalEnding").style.display = "none";
-
-  document.getElementById("book").classList.remove("open");
-  document.getElementById("openBookButton").style.display = "inline-block";
-  document.getElementById("bookControls").classList.remove("visible");
-  document.getElementById("bookNote").classList.remove("visible");
-
-  currentSpread = 0;
-  bookIsOpen = false;
-  renderBookSpread();
+function openBook(){
+ if(bookIsOpen)return;bookIsOpen=true;document.getElementById("book").classList.add("open");document.getElementById("openBookButton").style.display="none";
+ setTimeout(()=>{renderBookPage();document.getElementById("nextPageButton").style.display="inline-block"},1450)
 }
-
-function openBook() {
-  const book = document.getElementById("book");
-  book.classList.add("open");
-
-  document.getElementById("openBookButton").style.display = "none";
-
-  setTimeout(() => {
-    bookIsOpen = true;
-    document.getElementById("bookControls").classList.add("visible");
-    renderBookSpread();
-  }, 1900);
+function changeBookPage(direction){
+ if(!bookIsOpen)return;
+ if(direction<0){currentBookPage=Math.max(0,currentBookPage-1);renderBookPage();return}
+ if(currentBookPage<bookPages.length-1){currentBookPage++;renderBookPage();return}
+ document.getElementById("bookScene").querySelector(".book-scene").style.display="none";
+ document.getElementById("bookCaption").style.display="none";document.getElementById("bookProgress").style.display="none";
+ document.getElementById("prevPageButton").style.display="none";document.getElementById("nextPageButton").style.display="none";
+ document.getElementById("bookEnd").classList.add("visible");
 }
-
-function previousSpread() {
-  if (!bookIsOpen || currentSpread <= 0) return;
-
-  currentSpread--;
-  renderBookSpread();
+function startFinale(){
+ const finale=document.getElementById("finale");finale.classList.add("show");
+ document.getElementById("bookScene").style.display="block";document.getElementById("envelopeScene").style.display="none";
+ document.getElementById("futureLetter").classList.remove("visible");document.getElementById("finalEnding").style.display="none";
+ document.getElementById("bookEnd").classList.remove("visible");document.getElementById("bookScene").querySelector(".book-scene").style.display="block";
+ document.getElementById("bookCaption").style.display="block";document.getElementById("bookProgress").style.display="block";
+ document.getElementById("book").classList.remove("open");document.getElementById("openBookButton").style.display="inline-block";
+ document.getElementById("prevPageButton").style.display="none";document.getElementById("nextPageButton").style.display="none";
+ document.getElementById("bookProgress").textContent="ОБЛОЖКА";document.getElementById("bookCaption").textContent="КНИГА НАШЕГО БУДУЩЕГО";
+ currentBookPage=0;bookIsOpen=false;
+ document.getElementById("envelope").classList.remove("open");document.getElementById("openEnvelopeButton").style.display="inline-block";document.getElementById("readLetterButton").style.display="none";
 }
-
-function nextSpread() {
-  if (!bookIsOpen) return;
-
-  if (currentSpread < bookSpreads.length - 1) {
-    currentSpread++;
-    renderBookSpread();
-  } else {
-    document.getElementById("bookControls").classList.remove("visible");
-    document.getElementById("bookNote").classList.add("visible");
-
-    setTimeout(() => {
-      document.getElementById("bookNote").scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-      });
-    }, 200);
-  }
+function showEnvelope(){
+ document.getElementById("bookScene").style.display="none";document.getElementById("envelopeScene").style.display="block";
+ document.getElementById("envelope").classList.remove("open");document.getElementById("openEnvelopeButton").style.display="inline-block";document.getElementById("readLetterButton").style.display="none";
+ document.getElementById("envelopeScene").scrollIntoView({behavior:"smooth",block:"center"})
 }
-
-function showEnvelope() {
-  document.getElementById("bookScene").style.display = "none";
-  document.getElementById("envelopeScene").style.display = "block";
-
-  document.getElementById("envelope").classList.remove("open");
-  document.getElementById("openEnvelopeButton").style.display = "inline-block";
-  document.getElementById("readLetterButton").style.display = "none";
+function openEnvelope(){document.getElementById("envelope").classList.add("open");document.getElementById("openEnvelopeButton").style.display="none";setTimeout(()=>document.getElementById("readLetterButton").style.display="inline-block",1100)}
+function showFutureLetter(){
+ document.getElementById("futureLetter").classList.add("visible");document.getElementById("readLetterButton").style.display="none";
+ setTimeout(()=>{document.getElementById("futureLetter").scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>document.getElementById("finalEnding").style.display="block",900)},250)
 }
+function closeFinale(){document.getElementById("finale").classList.remove("show")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){hideModal();hideHeartGift();closeFinale()}});
 
-function openEnvelope() {
-  document.getElementById("envelope").classList.add("open");
-  document.getElementById("openEnvelopeButton").style.display = "none";
-
-  setTimeout(() => {
-    document.getElementById("readLetterButton").style.display = "inline-block";
-  }, 1100);
-}
-
-function showFutureLetter() {
-  document.getElementById("futureLetter").classList.add("visible");
-  document.getElementById("readLetterButton").style.display = "none";
-
-  setTimeout(() => {
-    document.getElementById("futureLetter").scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
-
-    setTimeout(() => {
-      document.getElementById("finalEnding").style.display = "block";
-    }, 900);
-  }, 250);
-}
-
-function closeFinale() {
-  document.getElementById("finale").classList.remove("show");
-}
-
-
-/* Закрытие окон клавишей Escape */
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    hideModal();
-    hideHeartGift();
-    closeFinale();
-  }
-});
-
-
-/* Звёздное небо */
-
-const sky = document.getElementById("sky");
-
-for (let i = 0; i < 105; i++) {
-  const particle = document.createElement("div");
-  particle.className = "particle";
-  particle.style.left = Math.random() * 100 + "%";
-  particle.style.top = Math.random() * 100 + "%";
-  particle.style.animationDelay = Math.random() * 5 + "s";
-  particle.style.animationDuration = 2 + Math.random() * 4 + "s";
-  sky.appendChild(particle);
-}
-
-for (let i = 0; i < 45; i++) {
-  const sparkle = document.createElement("div");
-  sparkle.className = "sparkle";
-  sparkle.style.left = Math.random() * 100 + "%";
-  sparkle.style.top = Math.random() * 100 + "%";
-
-  const size = 5 + Math.random() * 9;
-  sparkle.style.width = size + "px";
-  sparkle.style.height = size + "px";
-  sparkle.style.animationDelay = Math.random() * 8 + "s";
-  sparkle.style.animationDuration = 3 + Math.random() * 5 + "s";
-
-  sky.appendChild(sparkle);
-}
-
-/* Первоначально отображаем первый разворот */
-
-renderBookSpread();
+const sky=document.getElementById("sky");
+for(let i=0;i<105;i++){const p=document.createElement("div");p.className="particle";p.style.left=Math.random()*100+"%";p.style.top=Math.random()*100+"%";p.style.animationDelay=Math.random()*5+"s";p.style.animationDuration=2+Math.random()*4+"s";sky.appendChild(p)}
+for(let i=0;i<45;i++){const s=document.createElement("div");s.className="sparkle";s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";const size=5+Math.random()*9;s.style.width=size+"px";s.style.height=size+"px";s.style.animationDelay=Math.random()*8+"s";s.style.animationDuration=3+Math.random()*5+"s";sky.appendChild(s)}
 </script>
 </body>
 </html>
