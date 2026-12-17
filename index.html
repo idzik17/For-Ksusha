@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Для Ксюши — 23 года ❤️</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap');
 
 :root {
   --gold: #d9bd82;
@@ -23,7 +23,7 @@ body {
   background:
     radial-gradient(ellipse at 50% 0%, #202b48 0%, transparent 55%),
     linear-gradient(180deg, #101a32, #080d1c 75%);
-  font-family: 'Montserrat', sans-serif;
+ font-family: 'Manrope', sans-serif;
   font-weight: 300;
   overflow-x: hidden;
   min-height: 100vh;
@@ -91,7 +91,7 @@ section {
 }
 
 h1, h2, h3, .serif {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', serif;
   font-weight: 500;
 }
 
@@ -352,6 +352,119 @@ footer {
   .star-card small { font-size: 8px; }
   .special-star { grid-column: 2; }
 }
+
+/* Плавное появление элементов при прокрутке */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Появление заголовков */
+.hero h1 {
+  animation: titleAppear 1.5s ease both;
+}
+
+.hero .eyebrow {
+  animation: titleAppear 1s ease both;
+}
+
+.hero-subtitle {
+  animation: titleAppear 2s ease both;
+}
+
+@keyframes titleAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Плавное свечение звёзд */
+.star-card {
+  animation: starFloat 4s ease-in-out infinite;
+}
+
+.star-card:nth-child(even) {
+  animation-delay: 1s;
+}
+
+@keyframes starFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Вспышка при открытии звезды */
+.star-card.burst {
+  animation: starBurst .65s ease;
+}
+
+@keyframes starBurst {
+  0% { transform: scale(1); box-shadow: 0 0 0 transparent; }
+  45% {
+    transform: scale(1.15);
+    box-shadow: 0 0 35px #e8c982aa;
+  }
+  100% { transform: scale(1); }
+}
+
+/* Более выразительное появление окна */
+.modal-box {
+  animation: modalReveal .55s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: scale(.88) translateY(25px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Медленное движение золотых частиц */
+.particle {
+  animation:
+    twinkle 3s infinite alternate,
+    drift 15s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from { margin-top: 0; margin-left: 0; }
+  to { margin-top: -35px; margin-left: 18px; }
+}
+
+/* Плавное появление финального послания */
+.final-message {
+  animation: titleAppear 1.2s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -493,6 +606,9 @@ let opened = new Set();
 let specialStep = 0;
 
 function openNote(index, element) {
+  element.classList.remove('burst');
+void element.offsetWidth;
+element.classList.add('burst');
   document.getElementById('modalEyebrow').textContent = 'Маленькое признание';
   document.getElementById('modalTitle').textContent = 'Для тебя ❤️';
   document.getElementById('modalText').textContent = notes[index];
@@ -578,6 +694,31 @@ for (let i = 0; i < 75; i++) {
   particle.style.animationDuration = (2 + Math.random() * 4) + 's';
   particles.appendChild(particle);
 }
+
+// Появление элементов при прокрутке
+const revealElements = document.querySelectorAll(
+  'section:not(.hero), .letter, .star-card'
+);
+
+revealElements.forEach(element => {
+  element.classList.add('reveal');
+});
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+revealElements.forEach(element => {
+  revealObserver.observe(element);
+});
+
 </script>
 
 </body>
