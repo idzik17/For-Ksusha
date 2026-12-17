@@ -163,6 +163,71 @@ h1 {
   letter-spacing: 3px;
 }
 
+/* Отсчёт до встречи */
+
+.countdown {
+  width: min(470px, 92vw);
+  margin: 28px auto 0;
+  padding: 22px 18px;
+  border: 1px solid #d9bd8250;
+  border-radius: 5px;
+  background: #111b326e;
+  box-shadow: 0 0 35px #d9bd8210;
+}
+
+.countdown-heading {
+  margin-bottom: 17px;
+  color: var(--light);
+  font-family: Cinzel, serif;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.countdown-unit {
+  padding: 10px 3px;
+  border-right: 1px solid #d9bd8230;
+}
+
+.countdown-unit:last-child { border-right: 0; }
+
+.countdown-number {
+  display: block;
+  color: #f1dfb5;
+  font-family: Cinzel, serif;
+  font-size: clamp(23px, 5vw, 34px);
+  text-shadow: 0 0 18px #d9bd8250;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+  display: block;
+  margin-top: 5px;
+  color: #aaa9b4;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.countdown-date {
+  margin-top: 15px;
+  color: #b9a77f;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.countdown-finished {
+  color: var(--light);
+  font-family: Lora, serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
 h2 {
   margin: 16px 0;
   color: var(--light);
@@ -551,31 +616,13 @@ footer {
   overflow: visible;
 }
 
-/* ИЗМЕНЕНО: большое сердце плавно меняет цвет.
-   Светлая заливка помогает видеть чёрную подпись и дату. */
-
 .reveal-heart > svg path {
-  fill: #f3e8ce;
+  fill: #15213a;
   stroke: var(--gold);
   stroke-width: 3.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-  animation: heartColorShift 8s ease-in-out infinite;
 }
-
-@keyframes heartColorShift {
-  0%, 100% {
-    fill: #f3e8ce;
-  }
-  33% {
-    fill: #e8e4f4;
-  }
-  66% {
-    fill: #f4dfe3;
-  }
-}
-
-/* Рисунок расположен внутри большого сердца */
 
 .reveal-content {
   position: absolute;
@@ -657,13 +704,8 @@ footer {
   .main-star { left: 50%; top: 35%; }
   .special-star { left: 50%; top: 87%; }
   .letter p { font-size: 13px; }
-
   .reveal-heart { width: min(520px, 96vw); }
-  .reveal-content {
-    width: 38%;
-    height: 38%;
-    top: 41%;
-  }
+  .reveal-content { width: 38%; height: 38%; top: 41%; }
 }
 
 @media (max-width: 390px) {
@@ -671,6 +713,8 @@ footer {
   .side-heart-button { width: 60px; height: 85px; }
   .s5 { left: 10%; }
   .s8 { left: 90%; }
+  .countdown { padding: 17px 10px; }
+  .countdown-grid { gap: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -693,6 +737,35 @@ footer {
   <h1>С днём рождения,<br>Ксюша</h1>
   <div class="gold-line"></div>
   <div class="hero-subtitle">23 года.<br>И целая вселенная впереди.</div>
+
+  <!-- Отсчёт до встречи -->
+  <div class="countdown">
+    <div class="countdown-heading">До нашей встречи ❤️</div>
+
+    <div class="countdown-grid" id="countdownGrid">
+      <div class="countdown-unit">
+        <span class="countdown-number" id="days">00</span>
+        <span class="countdown-label">Дней</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="countdown-number" id="hours">00</span>
+        <span class="countdown-label">Часов</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="countdown-number" id="minutes">00</span>
+        <span class="countdown-label">Минут</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="countdown-number" id="seconds">00</span>
+        <span class="countdown-label">Секунд</span>
+      </div>
+    </div>
+
+    <div class="countdown-date" id="countdownDate">
+      11 ЯНВАРЯ 2027
+    </div>
+  </div>
+
   <button class="main-button" onclick="document.getElementById('stars-section').scrollIntoView({behavior:'smooth'})">ДЛЯ ТЕБЯ</button>
   <div class="scroll-hint">ЛИСТАЙ НИЖЕ ↓</div>
 </section>
@@ -819,6 +892,50 @@ footer {
 </div>
 
 <script>
+
+/* =========================================
+   ДАТА ВАШЕЙ ВСТРЕЧИ — МЕНЯТЬ ЗДЕСЬ
+   Формат: год, месяц (0 = январь), день
+   ========================================= */
+
+const MEETING_DATE = new Date(2027, 0, 11, 0, 0, 0);
+
+/* Отсчёт до встречи */
+
+function updateCountdown() {
+  const now = new Date();
+  const difference = MEETING_DATE.getTime() - now.getTime();
+
+  const grid = document.getElementById("countdownGrid");
+  const dateText = document.getElementById("countdownDate");
+
+  if (difference <= 0) {
+    if (now.toDateString() === MEETING_DATE.toDateString()) {
+      grid.innerHTML = '<div class="countdown-finished" style="grid-column:1/-1">Сегодня мы наконец увидимся! ❤️</div>';
+      dateText.textContent = "НАША ВСТРЕЧА";
+    } else {
+      grid.innerHTML = '<div class="countdown-finished" style="grid-column:1/-1">Этот день уже наступил. ❤️</div>';
+      dateText.textContent = "МЫ УЖЕ ВСТРЕТИЛИСЬ";
+    }
+    return;
+  }
+
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((difference / (1000 * 60)) % 60);
+  const seconds = Math.floor((difference / 1000) % 60);
+
+  document.getElementById("days").textContent = String(days).padStart(2, "0");
+  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* Записки */
+
 const notes = [
 "Я ценю то, что даже когда тебе совсем не хочется готовить или ты устала, ты всё равно находишь силы приготовить что-нибудь для меня. И у тебя ведь всегда получается вкусно. Я замечаю это и очень ценю твою заботу.",
 
@@ -1012,6 +1129,7 @@ for (let i = 0; i < 45; i++) {
 
   sky.appendChild(sparkle);
 }
+
 </script>
 
 </body>
