@@ -19,7 +19,6 @@
 }
 
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 body {
@@ -34,7 +33,7 @@ body {
   font-weight: 300;
 }
 
-button { font: inherit; }
+button { font: inherit; cursor: pointer; }
 
 #sky {
   position: fixed;
@@ -146,7 +145,6 @@ h1 {
   border-radius: 3px;
   background: #d9bd8210;
   color: var(--light);
-  cursor: pointer;
   font-size: 10px;
   letter-spacing: 2px;
   transition: .3s;
@@ -178,9 +176,7 @@ h2 {
   line-height: 1.9;
 }
 
-.heart-section {
-  padding-top: 55px;
-}
+.heart-section { padding-top: 55px; }
 
 .heart-stage {
   position: relative;
@@ -203,7 +199,6 @@ h2 {
   border: 0;
   background: transparent;
   color: var(--light);
-  cursor: pointer;
   transform: translate(-50%, -50%);
   animation: starFloat 4s ease-in-out infinite;
   -webkit-tap-highlight-color: transparent;
@@ -287,7 +282,6 @@ h2 {
   padding: 0;
   border: 0;
   background: transparent;
-  cursor: pointer;
   filter: drop-shadow(0 0 8px #d9bd8240);
   animation: heartDrift 5s ease-in-out infinite;
   transition: filter .3s;
@@ -389,7 +383,6 @@ h2 {
   border: 0;
   background: transparent;
   color: var(--light);
-  cursor: pointer;
   letter-spacing: 2px;
   font-size: 9px;
 }
@@ -480,7 +473,6 @@ h2 {
   border: 1px solid #d9bd8270;
   background: transparent;
   color: var(--light);
-  cursor: pointer;
   font-size: 10px;
   letter-spacing: 2px;
 }
@@ -534,7 +526,7 @@ footer {
   letter-spacing: 2px;
 }
 
-/* Большие сердечки-сюрпризы */
+/* Открывающееся большое сердце */
 
 .heart-reveal {
   position: fixed;
@@ -543,7 +535,7 @@ footer {
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 15px;
   background: #050914ef;
   opacity: 0;
 }
@@ -559,8 +551,8 @@ footer {
 
 .reveal-heart {
   position: relative;
-  width: min(520px, 88vw);
-  aspect-ratio: 1 / 1.08;
+  width: min(620px, 94vw);
+  aspect-ratio: 520 / 560;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -573,7 +565,7 @@ footer {
   to { transform: scale(1); }
 }
 
-.reveal-heart svg {
+.reveal-heart > svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -581,7 +573,7 @@ footer {
   overflow: visible;
 }
 
-.reveal-heart svg path {
+.reveal-heart > svg path {
   fill: #15213a;
   stroke: var(--gold);
   stroke-width: 3.5;
@@ -589,27 +581,34 @@ footer {
   stroke-linejoin: round;
 }
 
+/* ВАЖНО: рисунок теперь ограничен внутренней областью сердца */
+
 .reveal-content {
-  position: relative;
+  position: absolute;
   z-index: 1;
-  width: 56%;
-  height: 58%;
-  min-width: 0;
+  left: 50%;
+  top: 48%;
+  width: 76%;
+  height: 73%;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  transform: translateY(-3%);
+  transform: translate(-50%, -50%);
 }
 
 .reveal-content img {
   display: block;
   width: 100%;
   height: 100%;
-  min-width: 0;
-  max-height: none;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
-  border-radius: 8px;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  filter: drop-shadow(0 0 8px #d9bd8220);
 }
 
 .dedication {
@@ -617,6 +616,7 @@ footer {
   color: var(--light);
   font-size: clamp(17px, 4vw, 25px);
   line-height: 1.8;
+  text-align: center;
   text-shadow: 0 0 18px #d9bd8260;
 }
 
@@ -638,7 +638,6 @@ footer {
   background: #111b32;
   color: var(--light);
   font-size: 19px;
-  cursor: pointer;
 }
 
 @media (max-width: 650px) {
@@ -664,9 +663,16 @@ footer {
   .main-star { left: 50%; top: 35%; }
   .special-star { left: 50%; top: 87%; }
   .letter p { font-size: 13px; }
-  .reveal-heart { width: min(440px, 94vw); }
-  .reveal-content { width: 67%; }
-  .reveal-content img { max-height: 260px; }
+
+  .reveal-heart {
+    width: min(520px, 96vw);
+  }
+
+  .reveal-content {
+    width: 76%;
+    height: 70%;
+    top: 47%;
+  }
 }
 
 @media (max-width: 390px) {
@@ -964,7 +970,7 @@ function openHeartGift(type) {
   if (type === "drawing") {
     const image = document.createElement("img");
     image.src = "heart-drawing.png";
-    image.alt = "Рисунок, который я нарисовал для Ксюши";
+    image.alt = "Рисунок для Ксюши";
     content.appendChild(image);
   } else {
     const message = document.createElement("div");
@@ -995,7 +1001,7 @@ document.addEventListener("keydown", event => {
   }
 });
 
-/* Звёздное небо и мерцание */
+/* Звёздное небо */
 
 const sky = document.getElementById("sky");
 
