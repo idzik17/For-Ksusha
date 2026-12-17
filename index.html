@@ -156,6 +156,53 @@ h1{font-size:clamp(39px,10vw,58px);line-height:1.16}.hero-subtitle{font-size:12p
 }
 @media(max-width:390px){.heart-stage{height:510px}.side-heart-button{width:57px;height:78px}.side-heart-button.left{left:-1%}.side-heart-button.right{right:-1%}.s5{left:21%}.s8{left:79%}.countdown{padding-left:6px;padding-right:6px}.countdown-label{font-size:7px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Финальная адаптация: книга и письмо полностью удобны на телефонах */
+.finale{align-items:flex-start;overflow-y:auto;overscroll-behavior:contain}
+.finale-inner{width:min(760px,100%);margin:auto;padding:64px 12px 38px}
+.book-scene{height:clamp(390px,58svh,500px);min-height:390px;width:min(620px,94vw);margin:24px auto 16px}
+.book,.book-spread{height:100%}
+.book-page{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:clamp(15px,3vw,25px) clamp(12px,2.5vw,24px) 34px;scrollbar-width:thin;scrollbar-color:#b99a62 transparent}
+.book-page p{font-size:clamp(10px,1.8vw,12px);line-height:1.6;overflow-wrap:anywhere}
+.book-page h3{font-size:clamp(13px,2.4vw,18px);line-height:1.35}
+.book-controls .finale-button,.future-letter .finale-button{background:#354057;color:#fff0d2;border:1px solid #b99a62;font-weight:600;border-radius:3px}
+.book-controls .finale-button:hover,.future-letter .finale-button:hover{background:#26334f;color:#fff;box-shadow:0 0 18px #d9bd8240}
+.future-letter{width:min(600px,100%);padding:clamp(16px,4vw,30px);margin:18px auto 22px}
+.future-letter-page{max-height:calc(100svh - 245px);overflow-y:auto;overscroll-behavior:contain;padding:2px 5px 8px;scrollbar-width:thin;scrollbar-color:#b99a62 transparent}
+.future-letter h2{font-size:clamp(20px,5vw,27px);line-height:1.25;margin:5px 0 15px}
+.future-letter p{font-size:12.5px;line-height:1.58;margin:0 0 10px}
+.future-letter .signature{margin-top:15px;font-size:16px}
+.future-letter-controls{position:relative;z-index:2;background:#f0e5cc;padding-top:12px;margin-top:12px}
+@media(max-width:650px){
+ .finale{padding:0 8px}
+ .finale-inner{padding:60px 4px 28px}
+ .finale-heading{font-size:clamp(24px,7vw,34px);margin:10px 0}
+ .finale-description{font-size:12px;line-height:1.65;max-width:95%;margin:0 auto}
+ .book-scene{width:96vw;height:clamp(390px,58svh,470px);min-height:390px;margin:20px auto 12px}
+ .book-page{padding:15px 10px 32px}
+ .book-page p{font-size:10px;line-height:1.48}
+ .book-page h3{font-size:13px;margin:5px 0 9px}
+ .book-page .page-symbol{font-size:20px;margin:2px 0 6px}
+ .book-page .page-number{bottom:10px}
+ .book-caption{font-size:9px}
+ .book-controls{gap:6px;margin-top:10px}
+ .book-controls .finale-button,.future-letter .finale-button{padding:11px 15px;font-size:10px;letter-spacing:1px}
+ .future-letter{width:calc(100% - 8px);padding:15px 12px;margin:14px auto 18px}
+ .future-letter-page{max-height:calc(100svh - 220px)}
+ .future-letter h2{font-size:21px;margin:4px 0 12px}
+ .future-letter p{font-size:12px;line-height:1.52;margin-bottom:9px}
+ .future-letter-controls{gap:6px;margin-top:10px;padding-top:10px}
+ .future-letter-controls span{font-size:9px}
+ .envelope-scene{margin:25px auto 18px}
+}
+@media(max-width:390px){
+ .book-scene{height:390px;min-height:390px;width:96vw}
+ .book-page{padding:13px 8px 30px}
+ .book-page p{font-size:9.5px;line-height:1.45}
+ .future-letter-page{max-height:calc(100svh - 205px)}
+ .future-letter p{font-size:11.5px;line-height:1.48}
+}
+
 </style>
 </head>
 <body>
@@ -445,3 +492,4 @@ for(let i=0;i<45;i++){const s=document.createElement("div");s.className="sparkle
 </script>
 </body>
 </html>
+
