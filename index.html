@@ -5,604 +5,272 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Для Ксюши — 23 года ❤️</title>
-
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lora:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap');
 
 :root {
-  --gold: #d9bd82;
-  --light-gold: #f1dfb5;
-  --navy: #080e20;
-  --muted: #b7b6c2;
+  --gold:#d9bd82;
+  --light-gold:#f1dfb5;
+  --navy:#080e20;
+  --muted:#b7b6c2;
 }
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  color: #f5f0e7;
-  background:
-    radial-gradient(ellipse at 50% 0%, #202b48 0%, transparent 55%),
-    linear-gradient(180deg, #101a32, #080d1c 75%);
-  font-family: 'Manrope', sans-serif;
-  font-weight: 300;
-  overflow-x: hidden;
-  min-height: 100vh;
+*{box-sizing:border-box}
+body{
+  margin:0;color:#f5f0e7;
+  background:radial-gradient(ellipse at 50% 0%,#202b48 0%,transparent 55%),linear-gradient(180deg,#101a32,#080d1c 75%);
+  font-family:'Lora',serif;font-weight:400;overflow-x:hidden;min-height:100vh;
 }
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: .22;
-  background-image: radial-gradient(#e8d5a5 0.7px, transparent 0.7px);
-  background-size: 53px 53px;
-  z-index: 0;
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.34;
+  background-image:radial-gradient(#e8d5a5 .7px,transparent .7px);
+  background-size:53px 53px;z-index:0;
 }
-
-/* Слой с мерцающими частицами */
-#particles {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{
+  position:absolute;width:3px;height:3px;border-radius:50%;
+  background:var(--light-gold);
+  box-shadow:0 0 12px 3px #f1dfb588,0 0 24px 5px #d9bd8244;
+  animation:twinkle 3s infinite alternate,drift 15s ease-in-out infinite alternate;
 }
-
-.particle {
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  border-radius: 50%;
-  background: var(--light-gold);
-  box-shadow: 0 0 9px 2px #d9bd8255;
-  animation: twinkle 3s infinite alternate, drift 15s ease-in-out infinite alternate;
+@keyframes twinkle{from{opacity:.08;scale:.5}to{opacity:.95;scale:1.7}}
+@keyframes drift{from{translate:0 0}to{translate:18px -35px}}
+.sparkle{
+  position:absolute;width:12px;height:12px;opacity:0;
+  animation:sparkleShine ease-in-out infinite;
+  filter:drop-shadow(0 0 8px #f1dfb5) drop-shadow(0 0 15px #d9bd82);
 }
-
-@keyframes twinkle {
-  from {
-    opacity: .08;
-    transform: scale(.5);
-  }
-  to {
-    opacity: .95;
-    transform: scale(1.7);
-  }
+.sparkle::before,.sparkle::after{
+  content:"";position:absolute;left:50%;top:50%;
+  background:#f5e6c5;border-radius:10px;transform:translate(-50%,-50%);
 }
-
-@keyframes drift {
-  from { margin-top: 0; margin-left: 0; }
-  to { margin-top: -35px; margin-left: 18px; }
+.sparkle::before{width:1px;height:100%}
+.sparkle::after{width:100%;height:1px}
+@keyframes sparkleShine{
+  0%,100%{opacity:0;transform:scale(.2) rotate(0)}
+  35%{opacity:.9;transform:scale(1) rotate(45deg)}
+  55%{opacity:.35;transform:scale(.65) rotate(90deg)}
 }
-
-/* Новые маленькие искорки */
-.sparkle {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  opacity: 0;
-  animation: sparkleShine ease-in-out infinite;
-  filter: drop-shadow(0 0 5px #f1dfb5);
+main{position:relative;z-index:1}
+section{width:min(900px,90%);margin:auto;padding:90px 0;text-align:center}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:5px;text-transform:uppercase}
+h1,h2,h3,.serif{font-family:'Cinzel',serif;font-weight:500}
+h1{
+  font-size:clamp(48px,9vw,88px);line-height:.98;margin:28px 0 15px;
+  color:var(--light-gold);text-shadow:0 0 35px #d9bd8225;
 }
-
-.sparkle::before,
-.sparkle::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  background: #f5e6c5;
-  border-radius: 10px;
-  transform: translate(-50%, -50%);
+.hero-subtitle{color:#c8c4c1;font-size:13px;letter-spacing:2px;line-height:2}
+.gold-line{width:75px;height:1px;background:var(--gold);margin:30px auto}
+button{font-family:'Manrope',sans-serif;cursor:pointer}
+.main-button{
+  border:1px solid var(--gold);color:var(--light-gold);background:#d9bd8210;
+  padding:15px 32px;border-radius:3px;letter-spacing:2px;font-size:11px;
+  transition:.3s;margin-top:28px;
 }
-
-.sparkle::before {
-  width: 1px;
-  height: 100%;
+.main-button:hover{background:#d9bd8225;box-shadow:0 0 25px #d9bd8230;transform:translateY(-2px)}
+.scroll-hint{position:absolute;bottom:30px;color:#8c91a1;font-size:10px;letter-spacing:3px}
+h2{color:var(--light-gold);font-size:clamp(38px,6vw,55px);margin:15px 0}
+.section-description{color:var(--muted);font-size:13px;line-height:1.9}
+.letter{
+  max-width:700px;margin:35px auto 0;padding:clamp(25px,6vw,55px);
+  text-align:left;border:1px solid #d9bd8240;
+  background:linear-gradient(145deg,#ffffff09,#ffffff03);
+  box-shadow:0 20px 70px #00000030;border-radius:4px;
 }
-
-.sparkle::after {
-  width: 100%;
-  height: 1px;
+.letter p{font-size:14px;line-height:2;color:#dedbe0;margin:0 0 17px}
+.letter .letter-title{font-family:'Cinzel',serif;color:var(--light-gold);font-size:28px;margin-bottom:25px}
+.letter-gate{
+  display:flex;flex-direction:column;align-items:center;gap:13px;
+  margin:38px auto 28px;border:0;background:transparent;color:var(--light-gold);
+  cursor:pointer;padding:12px 24px;letter-spacing:2px;font-size:10px;
+  transition:transform .3s ease,filter .3s ease;
 }
-
-@keyframes sparkleShine {
-  0%, 100% {
-    opacity: 0;
-    transform: scale(.2) rotate(0deg);
-  }
-  35% {
-    opacity: .9;
-    transform: scale(1) rotate(45deg);
-  }
-  55% {
-    opacity: .35;
-    transform: scale(.65) rotate(90deg);
-  }
+.letter-gate:hover{transform:translateY(-5px) scale(1.04);filter:drop-shadow(0 0 18px #f1dfb5aa)}
+.letter-gate-star{
+  display:grid;place-items:center;width:104px;height:104px;color:#fff0bd;
+  font-size:82px;line-height:1;text-shadow:0 0 12px #f1dfb5,0 0 30px #e8c982,0 0 55px #d9bd82;
+  animation:bigStarFloat 3.2s ease-in-out infinite,bigStarGlow 2.4s ease-in-out infinite alternate;
 }
-
-main {
-  position: relative;
-  z-index: 1;
+@keyframes bigStarFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+@keyframes bigStarGlow{
+  from{filter:brightness(.85);text-shadow:0 0 10px #f1dfb5,0 0 25px #e8c982}
+  to{filter:brightness(1.35);text-shadow:0 0 18px #fff0bd,0 0 42px #e8c982,0 0 65px #d9bd82}
 }
-
-section {
-  width: min(900px, 90%);
-  margin: auto;
-  padding: 90px 0;
-  text-align: center;
+.letter-gate.opened{display:none}
+.letter.locked{display:none}
+.letter.unlocked{display:block;animation:letterUnfold .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes letterUnfold{
+  from{opacity:0;transform:translateY(28px) scale(.97);filter:blur(7px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
 }
-
-.hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+.stars-area{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+  max-width:560px;margin:45px auto 0;
 }
-
-.eyebrow {
-  color: var(--gold);
-  font-size: 11px;
-  letter-spacing: 5px;
-  text-transform: uppercase;
+.star-card{
+  min-height:125px;border:1px solid #d9bd8233;background:#ffffff06;color:var(--light-gold);
+  border-radius:5px;transition:background .3s,border-color .3s,box-shadow .3s;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  animation:starFloat 4s ease-in-out infinite;position:relative;overflow:visible;
+  -webkit-tap-highlight-color:transparent;
 }
-
-h1, h2, h3, .serif {
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
+.star-card:nth-child(even){animation-delay:1s}
+.star-card:hover{transform:translateY(-5px);background:#d9bd8212;border-color:var(--gold);box-shadow:0 0 25px #d9bd821c}
+@keyframes starFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.star-icon{font-size:30px;color:var(--gold);text-shadow:0 0 18px #e8c98280}
+.star-card small{font-size:9px;letter-spacing:2px;color:#c3bdaf}
+.star-card.opened .star-icon{color:#fff0bd;text-shadow:0 0 20px #f2d58e}
+.special-star{grid-column:2;border-color:#d9bd8290;background:#d9bd8210}
+.star-card.burst::after{
+  content:"";position:absolute;inset:-9px;border:1px solid #f1dfb5aa;
+  border-radius:50%;animation:starRipple .65s ease-out forwards;pointer-events:none;
 }
-
-h1 {
-  font-size: clamp(48px, 9vw, 88px);
-  line-height: .98;
-  margin: 28px 0 15px;
-  color: var(--light-gold);
-  text-shadow: 0 0 35px #d9bd8225;
+@keyframes starRipple{from{opacity:.95;transform:scale(.55)}to{opacity:0;transform:scale(1.55)}}
+.star-card.burst .star-icon{animation:iconFlash .65s ease-out}
+@keyframes iconFlash{
+  0%{transform:scale(1);filter:brightness(1)}
+  35%{transform:scale(1.55) rotate(18deg);filter:brightness(1.8)}
+  100%{transform:scale(1);filter:brightness(1.1)}
 }
-
-.hero-subtitle {
-  color: #c8c4c1;
-  font-size: 13px;
-  letter-spacing: 2px;
-  line-height: 2;
+.click-spark-burst{
+  position:fixed;z-index:20;width:8px;height:8px;pointer-events:none;border-radius:50%;
+  background:#fff0bd;box-shadow:0 0 12px 4px #f1dfb5,0 0 28px 8px #d9bd82aa;
+  animation:clickSpark .75s ease-out forwards;
 }
-
-.gold-line {
-  width: 75px;
-  height: 1px;
-  background: var(--gold);
-  margin: 30px auto;
+@keyframes clickSpark{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}
+  45%{opacity:1;transform:translate(-50%,-50%) scale(2.4)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(.2)}
 }
-
-button {
-  font-family: 'Manrope', sans-serif;
-  cursor: pointer;
+.progress{color:var(--gold);font-size:11px;letter-spacing:2px;margin-top:30px}
+.final-message{
+  display:none;max-width:600px;margin:45px auto 0;padding:35px;
+  border:1px solid #d9bd8270;background:#d9bd820b;animation:titleAppear 1.2s ease both;
 }
-
-.main-button {
-  border: 1px solid var(--gold);
-  color: var(--light-gold);
-  background: #d9bd8210;
-  padding: 15px 32px;
-  border-radius: 3px;
-  letter-spacing: 2px;
-  font-size: 11px;
-  transition: .3s;
-  margin-top: 28px;
+.final-message h3{color:var(--light-gold);font-size:35px}
+.final-message p{color:#d7d2d0;line-height:2;font-size:14px}
+footer{position:relative;z-index:1;padding:35px 15px 50px;text-align:center;color:#777e91;font-size:10px;letter-spacing:2px}
+.modal{
+  display:none;position:fixed;inset:0;z-index:10;background:#050914ef;
+  align-items:center;justify-content:center;padding:20px;
 }
-
-.main-button:hover {
-  background: #d9bd8225;
-  box-shadow: 0 0 25px #d9bd8230;
-  transform: translateY(-2px);
+.modal.show{display:flex}
+.modal-box{
+  width:min(500px,100%);max-height:90vh;overflow-y:auto;padding:35px 28px;
+  background:linear-gradient(145deg,#202b43,#111a2e);border:1px solid #d9bd8270;
+  border-radius:5px;text-align:center;box-shadow:0 20px 90px #0008;
+  animation:modalReveal .55s cubic-bezier(.2,.8,.2,1);
 }
-
-.scroll-hint {
-  position: absolute;
-  bottom: 30px;
-  color: #8c91a1;
-  font-size: 10px;
-  letter-spacing: 3px;
+@keyframes modalReveal{
+  from{opacity:0;transform:scale(.88) translateY(25px);filter:blur(5px)}
+  to{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}
 }
-
-h2 {
-  color: var(--light-gold);
-  font-size: clamp(38px, 6vw, 55px);
-  margin: 15px 0;
+.modal-box h3{color:var(--light-gold);font-size:30px;margin:5px 0 15px}
+.modal-box p{color:#dedbe0;line-height:1.9;font-size:14px}
+.modal-close{
+  border:1px solid #d9bd8270;background:transparent;color:var(--light-gold);
+  padding:12px 24px;margin-top:18px;letter-spacing:1px;font-size:10px;
 }
-
-.section-description {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.9;
+.drawing-placeholder{
+  border:1px dashed #d9bd8270;padding:30px 15px;margin-top:20px;
+  color:#c9c0ad;line-height:1.8;font-size:12px;
 }
-
-.letter {
-  max-width: 700px;
-  margin: 35px auto 0;
-  padding: clamp(25px, 6vw, 55px);
-  text-align: left;
-  border: 1px solid #d9bd8240;
-  background: linear-gradient(145deg, #ffffff09, #ffffff03);
-  box-shadow: 0 20px 70px #00000030;
-  border-radius: 4px;
+.drawing{display:none;width:100%;max-height:420px;object-fit:contain;margin-top:20px;border-radius:4px}
+@keyframes titleAppear{
+  from{opacity:0;transform:translateY(20px);filter:blur(5px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
 }
-
-.letter p {
-  font-size: 14px;
-  line-height: 2;
-  color: #dedbe0;
-  margin: 0 0 17px;
+.hero h1{animation:titleAppear 1.5s ease both}
+.hero .eyebrow{animation:titleAppear 1s ease both}
+.hero-subtitle{animation:titleAppear 2s ease both}
+@media(max-width:520px){
+  section{padding:70px 0}
+  .stars-area{gap:10px}
+  .star-card{min-height:105px}
+  .star-icon{font-size:25px}
+  .star-card small{font-size:8px}
+  .special-star{grid-column:2}
+  .letter-gate-star{width:88px;height:88px;font-size:70px}
 }
-
-.letter .letter-title {
-  font-family: 'Playfair Display', serif;
-  color: var(--light-gold);
-  font-size: 32px;
-  margin-bottom: 25px;
-}
-
-.stars-area {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  max-width: 560px;
-  margin: 45px auto 0;
-}
-
-.star-card {
-  min-height: 125px;
-  border: 1px solid #d9bd8233;
-  background: #ffffff06;
-  color: var(--light-gold);
-  border-radius: 5px;
-  transition: background .3s, border-color .3s, box-shadow .3s;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  animation: starFloat 4s ease-in-out infinite;
-}
-
-.star-card:nth-child(even) {
-  animation-delay: 1s;
-}
-
-.star-card:hover {
-  transform: translateY(-5px);
-  background: #d9bd8212;
-  border-color: var(--gold);
-  box-shadow: 0 0 25px #d9bd821c;
-}
-
-@keyframes starFloat {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -5px; }
-}
-
-.star-icon {
-  font-size: 30px;
-  color: var(--gold);
-  text-shadow: 0 0 18px #e8c98280;
-}
-
-.star-card small {
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #c3bdaf;
-}
-
-.star-card.opened .star-icon {
-  color: #fff0bd;
-  text-shadow: 0 0 20px #f2d58e;
-}
-
-.special-star {
-  grid-column: 2;
-  border-color: #d9bd8290;
-  background: #d9bd8210;
-}
-
-.star-card.burst {
-  animation: starBurst .65s ease;
-}
-
-@keyframes starBurst {
-  0% { scale: 1; box-shadow: 0 0 0 transparent; }
-  45% {
-    scale: 1.15;
-    box-shadow: 0 0 35px #e8c982aa;
-  }
-  100% { scale: 1; }
-}
-
-.progress {
-  color: var(--gold);
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-top: 30px;
-}
-
-.final-message {
-  display: none;
-  max-width: 600px;
-  margin: 45px auto 0;
-  padding: 35px;
-  border: 1px solid #d9bd8270;
-  background: #d9bd820b;
-  animation: titleAppear 1.2s ease both;
-}
-
-.final-message h3 {
-  color: var(--light-gold);
-  font-size: 35px;
-}
-
-.final-message p {
-  color: #d7d2d0;
-  line-height: 2;
-  font-size: 14px;
-}
-
-footer {
-  position: relative;
-  z-index: 1;
-  padding: 35px 15px 50px;
-  text-align: center;
-  color: #777e91;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  background: #050914ef;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.modal.show { display: flex; }
-
-.modal-box {
-  width: min(500px, 100%);
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 35px 28px;
-  background: linear-gradient(145deg, #202b43, #111a2e);
-  border: 1px solid #d9bd8270;
-  border-radius: 5px;
-  text-align: center;
-  box-shadow: 0 20px 90px #0008;
-  animation: modalReveal .55s cubic-bezier(.2,.8,.2,1);
-}
-
-@keyframes modalReveal {
-  from {
-    opacity: 0;
-    transform: scale(.88) translateY(25px);
-    filter: blur(5px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-    filter: blur(0);
-  }
-}
-
-.modal-box h3 {
-  color: var(--light-gold);
-  font-size: 34px;
-  margin: 5px 0 15px;
-}
-
-.modal-box p {
-  color: #dedbe0;
-  line-height: 1.9;
-  font-size: 14px;
-}
-
-.modal-close {
-  border: 1px solid #d9bd8270;
-  background: transparent;
-  color: var(--light-gold);
-  padding: 12px 24px;
-  margin-top: 18px;
-  letter-spacing: 1px;
-  font-size: 10px;
-}
-
-.drawing-placeholder {
-  border: 1px dashed #d9bd8270;
-  padding: 30px 15px;
-  margin-top: 20px;
-  color: #c9c0ad;
-  line-height: 1.8;
-  font-size: 12px;
-}
-
-.drawing {
-  display: none;
-  width: 100%;
-  max-height: 420px;
-  object-fit: contain;
-  margin-top: 20px;
-  border-radius: 4px;
-}
-
-/* Плавное появление элементов */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 1s ease, transform 1s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.hero h1 {
-  animation: titleAppear 1.5s ease both;
-}
-
-.hero .eyebrow {
-  animation: titleAppear 1s ease both;
-}
-
-.hero-subtitle {
-  animation: titleAppear 2s ease both;
-}
-
-@keyframes titleAppear {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-    filter: blur(5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-@media(max-width: 520px) {
-  section { padding: 70px 0; }
-  .stars-area { gap: 10px; }
-  .star-card { min-height: 105px; }
-  .star-icon { font-size: 25px; }
-  .star-card small { font-size: 8px; }
-  .special-star { grid-column: 2; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
-
 <body>
-
 <div id="particles"></div>
-
 <main>
-  <section class="hero">
-    <div class="eyebrow">A special day • 23 December</div>
-    <h1>С днём рождения,<br>Ксюша</h1>
-    <div class="gold-line"></div>
-    <div class="hero-subtitle">
-      23 года.<br>
-      И целая вселенная впереди.
-    </div>
-    <button class="main-button" onclick="document.getElementById('letter-section').scrollIntoView({behavior:'smooth'})">
-      ДЛЯ ТЕБЯ
-    </button>
-    <div class="scroll-hint">ЛИСТАЙ НИЖЕ ↓</div>
-  </section>
+<section class="hero">
+  <div class="eyebrow">A special day • 23 December</div>
+  <h1>С днём рождения,<br>Ксюша</h1>
+  <div class="gold-line"></div>
+  <div class="hero-subtitle">23 года.<br>И целая вселенная впереди.</div>
+  <button class="main-button" onclick="document.getElementById('letter-section').scrollIntoView({behavior:'smooth'})">ДЛЯ ТЕБЯ</button>
+  <div class="scroll-hint">ЛИСТАЙ НИЖЕ ↓</div>
+</section>
 
-  <section id="letter-section">
-    <div class="eyebrow">A letter for you</div>
-    <h2>Несколько важных слов</h2>
-    <div class="section-description">То, что я хочу сказать тебе в этот день.</div>
+<section id="letter-section">
+  <div class="eyebrow">A letter for you</div>
+  <h2>Несколько важных слов</h2>
+  <div class="section-description">То, что я хочу сказать тебе в этот день.</div>
+  <button class="letter-gate" id="letterGate" onclick="revealLetter(this)" aria-label="Нажми на большую звезду, чтобы открыть письмо">
+    <span class="letter-gate-star">★</span>
+    <span>НАЖМИ НА ЗВЕЗДУ, ЧТОБЫ ОТКРЫТЬ ПИСЬМО</span>
+  </button>
+  <div class="letter locked" id="mainLetter">
+    <div class="letter-title">Моей Ксюше ❤️</div>
+    <p>Привет, Ксюша!</p>
+    <p>Сегодня особенный день, ведь сегодня у тебя день рождения! Тебе исполнилось 23 годика. И ты, как всегда, хороша. Как вино, только лучше. Как небо, но только моё.</p>
+    <p>Я хочу поздравить тебя с днём рождения и пожелать всего самого наилучшего!</p>
+    <p>Я знаю, что порой тебе бывает трудно. Но знаешь, я верю в тебя. Ты сильная, даже если сама этого порой не замечаешь. И я хочу пожелать тебе побольше отдыхать, меньше переживать и находить время для себя. Ты заслуживаешь спокойствия, счастья и много поводов для улыбки.</p>
+    <p>За такое, казалось бы, короткое, но непростое время ты стала для меня незаменимым и родным человеком. Я тебя уважаю и люблю. Ты поддерживаешь меня, заботишься обо мне, и я это вижу и ценю. Возможно, не всегда говорю об этом так часто, как хотелось бы, но я действительно замечаю многое из того, что ты делаешь для нас.</p>
+    <p>Я бы хотел, чтобы ты оставалась такой же доброй, заботливой и замечательной девушкой. Чтобы не теряла себя, свои мечты и ту самую искорку, которая делает тебя тобой.</p>
+    <p>У нас не всегда всё гладко, я знаю. То я косячу и обижаю тебя, то возникают другие трудности. Но я стараюсь, и ты стараешься. И мне хочется с тобой всего на свете: будущего, общего дома, семьи и детей. Хочется однажды просыпаться рядом с тобой, проводить вместе обычные дни и понимать, что нам больше не нужно скучать друг по другу через экран.</p>
+    <p>Хотя, если честно, мы уже немного похожи на маленькую семью из двух людей, которым порой бывает непросто, но которые всё равно стараются быть вместе, учатся понимать друг друга и идти дальше.</p>
+    <p>Я не обещаю, что у нас никогда не будет трудностей. Но я хочу продолжать строить с тобой наше будущее, создавать воспоминания и проживать всё самое интересное вместе.</p>
+    <p>И пусть сегодня я не могу поздравить тебя лично, знай, что мысленно я рядом. А совсем скоро смогу сказать всё это, глядя тебе в глаза, а не через экран.</p>
+    <p>Я очень тебя люблю, Ксюша!</p>
+    <p>С днём рождения! ❤️</p>
+  </div>
+</section>
 
-    <div class="letter">
-      <div class="letter-title">Моей Ксюше ❤️</div>
-
-      <p>Привет, Ксюша!</p>
-
-      <p>Сегодня особенный день, ведь сегодня у тебя день рождения! Тебе исполнилось 23 годика. И ты, как всегда, хороша. Как вино, только лучше. Как небо, но только моё.</p>
-
-      <p>Я хочу поздравить тебя с днём рождения и пожелать всего самого наилучшего!</p>
-
-      <p>Я знаю, что порой тебе бывает трудно. Но знаешь, я верю в тебя. Ты сильная, даже если сама этого порой не замечаешь. И я хочу пожелать тебе побольше отдыхать, меньше переживать и находить время для себя. Ты заслуживаешь спокойствия, счастья и много поводов для улыбки.</p>
-
-      <p>За такое, казалось бы, короткое, но непростое время ты стала для меня незаменимым и родным человеком. Я тебя уважаю и люблю. Ты поддерживаешь меня, заботишься обо мне, и я это вижу и ценю. Возможно, не всегда говорю об этом так часто, как хотелось бы, но я действительно замечаю многое из того, что ты делаешь для нас.</p>
-
-      <p>Я бы хотел, чтобы ты оставалась такой же доброй, заботливой и замечательной девушкой. Чтобы не теряла себя, свои мечты и ту самую искорку, которая делает тебя тобой.</p>
-
-      <p>У нас не всегда всё гладко, я знаю. То я косячу и обижаю тебя, то возникают другие трудности. Но я стараюсь, и ты стараешься. И мне хочется с тобой всего на свете: будущего, общего дома, семьи и детей. Хочется однажды просыпаться рядом с тобой, проводить вместе обычные дни и понимать, что нам больше не нужно скучать друг по другу через экран.</p>
-
-      <p>Хотя, если честно, мы уже немного похожи на маленькую семью из двух людей, которым порой бывает непросто, но которые всё равно стараются быть вместе, учатся понимать друг друга и идти дальше.</p>
-
-      <p>Я не обещаю, что у нас никогда не будет трудностей. Но я хочу продолжать строить с тобой наше будущее, создавать воспоминания и проживать всё самое интересное вместе.</p>
-
-      <p>И пусть сегодня я не могу поздравить тебя лично, знай, что мысленно я рядом. А совсем скоро смогу сказать всё это, глядя тебе в глаза, а не через экран.</p>
-
-      <p>Я очень тебя люблю, Ксюша!</p>
-      <p>С днём рождения! ❤️</p>
-    </div>
-  </section>
-
-  <section id="stars-section">
-    <div class="eyebrow">Our little universe</div>
-    <h2>Звёзды для тебя</h2>
-    <div class="section-description">
-      В каждой звезде спрятано что-то от меня.<br>
-      Открывай их по одной.
-    </div>
-
-    <div class="stars-area" id="starsArea">
-      <button class="star-card" onclick="openNote(0,this)"><span class="star-icon">✦</span><small>01</small></button>
-      <button class="star-card" onclick="openNote(1,this)"><span class="star-icon">✧</span><small>02</small></button>
-      <button class="star-card" onclick="openNote(2,this)"><span class="star-icon">✦</span><small>03</small></button>
-      <button class="star-card" onclick="openNote(3,this)"><span class="star-icon">✧</span><small>04</small></button>
-      <button class="star-card" onclick="openNote(4,this)"><span class="star-icon">✦</span><small>05</small></button>
-      <button class="star-card" onclick="openNote(5,this)"><span class="star-icon">✧</span><small>06</small></button>
-      <button class="star-card" onclick="openNote(6,this)"><span class="star-icon">✦</span><small>07</small></button>
-      <button class="star-card" onclick="openNote(7,this)"><span class="star-icon">✧</span><small>08</small></button>
-      <button class="star-card" onclick="openNote(8,this)"><span class="star-icon">✦</span><small>09</small></button>
-      <button class="star-card special-star" onclick="specialStar()">
-        <span class="star-icon">★</span><small>ДЛЯ ТЕБЯ</small>
-      </button>
-    </div>
-
-    <div class="progress" id="progress">ОТКРЫТО: 0 / 9</div>
-
-    <div class="final-message" id="finalMessage">
-      <div class="eyebrow">One last thing</div>
-      <h3>И напоследок...</h3>
-      <p>
-        Знаешь, я мог бы написать ещё сотню записок,
-        но ни одна из них не смогла бы вместить всё,
-        что я чувствую и как сильно жду нашей встречи.
-        <br><br>
-        Пусть впереди у нас будет ещё много историй,
-        которые однажды мы будем вспоминать с улыбкой.
-        <br><br>
-        До скорой встречи. ❤️
-      </p>
-    </div>
-  </section>
+<section id="stars-section">
+  <div class="eyebrow">Our little universe</div>
+  <h2>Звёзды для тебя</h2>
+  <div class="section-description">В каждой звезде спрятано что-то от меня.<br>Открывай их по одной.</div>
+  <div class="stars-area" id="starsArea">
+    <button class="star-card" onclick="openNote(0,this)"><span class="star-icon">✦</span><small>01</small></button>
+    <button class="star-card" onclick="openNote(1,this)"><span class="star-icon">✧</span><small>02</small></button>
+    <button class="star-card" onclick="openNote(2,this)"><span class="star-icon">✦</span><small>03</small></button>
+    <button class="star-card" onclick="openNote(3,this)"><span class="star-icon">✧</span><small>04</small></button>
+    <button class="star-card" onclick="openNote(4,this)"><span class="star-icon">✦</span><small>05</small></button>
+    <button class="star-card" onclick="openNote(5,this)"><span class="star-icon">✧</span><small>06</small></button>
+    <button class="star-card" onclick="openNote(6,this)"><span class="star-icon">✦</span><small>07</small></button>
+    <button class="star-card" onclick="openNote(7,this)"><span class="star-icon">✧</span><small>08</small></button>
+    <button class="star-card" onclick="openNote(8,this)"><span class="star-icon">✦</span><small>09</small></button>
+    <button class="star-card special-star" onclick="specialStar(this)"><span class="star-icon">★</span><small>ДЛЯ ТЕБЯ</small></button>
+  </div>
+  <div class="progress" id="progress">ОТКРЫТО: 0 / 9</div>
+  <div class="final-message" id="finalMessage">
+    <div class="eyebrow">One last thing</div>
+    <h3>И напоследок...</h3>
+    <p>Знаешь, я мог бы написать ещё сотню записок, но ни одна из них не смогла бы вместить всё, что я чувствую и как сильно жду нашей встречи.<br><br>Пусть впереди у нас будет ещё много историй, которые однажды мы будем вспоминать с улыбкой.<br><br>До скорой встречи. ❤️</p>
+  </div>
+</section>
 </main>
 
-<footer>
-  СОЗДАНО С ЛЮБОВЬЮ • СПЕЦИАЛЬНО ДЛЯ КСЮШИ
-</footer>
+<footer>СОЗДАНО С ЛЮБОВЬЮ • СПЕЦИАЛЬНО ДЛЯ КСЮШИ</footer>
 
 <div class="modal" id="modal" onclick="closeModal(event)">
   <div class="modal-box" onclick="event.stopPropagation()">
     <div class="eyebrow" id="modalEyebrow">A little secret</div>
     <h3 id="modalTitle">Для тебя</h3>
     <p id="modalText"></p>
-
     <div id="drawingArea" style="display:none">
       <img class="drawing" id="drawingImage" src="surprise.png" alt="Сюрприз для Ксюши">
-      <div class="drawing-placeholder" id="drawingPlaceholder">
-        Здесь скоро появится мой особенный рисунок ❤️
-      </div>
+      <div class="drawing-placeholder" id="drawingPlaceholder">Здесь скоро появится мой особенный рисунок ❤️</div>
       <p>Я приготовил это специально для тебя. ❤️</p>
     </div>
-
     <button class="modal-close" onclick="hideModal()">ЗАКРЫТЬ</button>
   </div>
 </div>
@@ -610,162 +278,114 @@ footer {
 <script>
 const notes = [
 "Я ценю то, что даже когда тебе совсем не хочется готовить или ты устала, ты всё равно находишь силы приготовить что-нибудь для меня. И у тебя ведь всегда получается вкусно. Я замечаю это и очень ценю твою заботу.",
-
 "Мне очень нравится, когда ты совершенно неожиданно начинаешь напевать какие-нибудь случайные отрывки из песен. Особенно когда делаешь это так забавно и непринуждённо. Такие мелочи всегда вызывают у меня улыбку.",
-
 "Мне почему-то очень мило и забавно наблюдать, как ты пьёшь кофе с молоком и сахаром, а заодно можешь есть конфету, печенье или вафли. Не знаю почему, но мне нравится даже такая маленькая твоя привычка.",
-
 "Я скучаю по тем весенним дням, когда мы вместе играли в Minecraft. Я встречал тебя с работы, мы немного прогуливались, а потом возвращались домой и играли. Вроде бы самые обычные дни, но мне очень хочется снова их пережить.",
-
 "Помню, как мы ездили выбирать мне кроссовки. Ты уже начинала ворчать, потому что я никак не мог определиться, и мы ходили туда-сюда. А потом мы поехали домой, купили онигири, кажется, ещё пиво с чипсами, и смотрели фильм. Такая простая история, а я до сих пор её помню.",
-
 "Помню, как мы собрались гулять в парк. Ты тогда надела своё чёрное платье. Сначала мы зашли в ТЦ «Родник», выбирали то ли шампунь, то ли ещё что-то, а потом отправились в парк. А парк там был прямо как лес: одни деревья и тропинки. В какой-то момент мы умудрились потерять дорогу, и я уже думал, что мы заблудились. Забавно вспоминать такие моменты. ❤️",
-
 "Я хочу нашу общую квартиру, в которой повсюду будут наши совместные творческие работы. Чтобы в каждом уголке было что-нибудь, сделанное нами, и чтобы всё вокруг напоминало о том, что это наш маленький общий мир.",
-
 "Я хочу просыпаться по утрам рядом с тобой, лежать в одной кровати и видеть тебя сонной. Даже от одной мысли об этом мне становится тепло. Мне хочется, чтобы однажды это стало нашей обычной жизнью.",
-
 "Я хочу проводить с тобой вечера и выходные. Иногда заниматься чем-нибудь творческим, а иногда просто валяться вместе и смотреть фильмы, сериалы или аниме. Играть в компьютерные или карточные игры. Хочу сходить с тобой в кино, караоке и много других мест. Хочу сделать парные татуировки, делать друг другу грим и пробовать всякие интересные штуки. В общем, я хочу не просто особенных событий, а целую жизнь, наполненную такими моментами вместе с тобой."
 ];
 
 let opened = new Set();
 let specialStep = 0;
 
-function openNote(index, element) {
+function clickStarEffect(element){
+  if(!element)return;
   element.classList.remove('burst');
   void element.offsetWidth;
   element.classList.add('burst');
-
-  document.getElementById('modalEyebrow').textContent = 'Маленькое признание';
-  document.getElementById('modalTitle').textContent = 'Для тебя ❤️';
-  document.getElementById('modalText').textContent = notes[index];
-  document.getElementById('drawingArea').style.display = 'none';
-  document.getElementById('modal').classList.add('show');
-
-  opened.add(index);
-  element.classList.add('opened');
-
-  document.getElementById('progress').textContent =
-    'ОТКРЫТО: ' + opened.size + ' / 9';
-
-  if (opened.size === 9) {
-    document.getElementById('finalMessage').style.display = 'block';
-  }
+  const rect=element.getBoundingClientRect();
+  const burst=document.createElement('span');
+  burst.className='click-spark-burst';
+  burst.style.left=(rect.left+rect.width/2)+'px';
+  burst.style.top=(rect.top+rect.height/2)+'px';
+  document.body.appendChild(burst);
+  setTimeout(()=>burst.remove(),850);
 }
 
-function specialStar() {
-  const modal = document.getElementById('modal');
-  const title = document.getElementById('modalTitle');
-  const text = document.getElementById('modalText');
-  const area = document.getElementById('drawingArea');
+function revealLetter(button){
+  clickStarEffect(button);
+  const letter=document.getElementById('mainLetter');
+  letter.classList.remove('locked');
+  letter.classList.add('unlocked');
+  button.classList.add('opened');
+  button.setAttribute('aria-expanded','true');
+  setTimeout(()=>letter.scrollIntoView({behavior:'smooth',block:'center'}),180);
+}
 
-  area.style.display = 'none';
-  document.getElementById('modalEyebrow').textContent = 'Особенная звезда';
+function openNote(index,element){
+  clickStarEffect(element);
+  document.getElementById('modalEyebrow').textContent='Маленькое признание';
+  document.getElementById('modalTitle').textContent='Для тебя ❤️';
+  document.getElementById('modalText').textContent=notes[index];
+  document.getElementById('drawingArea').style.display='none';
+  document.getElementById('modal').classList.add('show');
+  opened.add(index);
+  element.classList.add('opened');
+  document.getElementById('progress').textContent='ОТКРЫТО: '+opened.size+' / 9';
+  if(opened.size===9)document.getElementById('finalMessage').style.display='block';
+}
 
-  if (specialStep === 0) {
-    title.textContent = 'Ой, Ксюша, это ты?';
-    text.textContent = 'По адресу, похоже, попала! Так вот, я тебя люблю. Но надо нажать ещё раз.';
-  } else if (specialStep === 1) {
-    title.textContent = 'О, нажала!';
-    text.textContent = 'А я снова тебя люблю. И с днём рождения, кстати!';
-  } else if (specialStep === 2) {
-    title.textContent = 'И снова здравствуй!';
-    text.textContent = 'Ещё раз нажмёшь — и, возможно, увидишь кое-что интересное)))';
-  } else {
-    title.textContent = 'А вот и сюрприз!';
-    text.textContent = 'Я приготовил кое-что специально для тебя.';
-    area.style.display = 'block';
+function specialStar(element){
+  clickStarEffect(element);
+  const modal=document.getElementById('modal');
+  const title=document.getElementById('modalTitle');
+  const text=document.getElementById('modalText');
+  const area=document.getElementById('drawingArea');
+  area.style.display='none';
+  document.getElementById('modalEyebrow').textContent='Особенная звезда';
 
-    const img = document.getElementById('drawingImage');
-    const placeholder = document.getElementById('drawingPlaceholder');
-
-    img.onload = () => {
-      img.style.display = 'block';
-      placeholder.style.display = 'none';
-    };
-
-    img.onerror = () => {
-      img.style.display = 'none';
-      placeholder.style.display = 'block';
-    };
-
-    if (img.complete && img.naturalWidth > 0) {
-      img.style.display = 'block';
-      placeholder.style.display = 'none';
-    }
+  if(specialStep===0){
+    title.textContent='Ой, Ксюша, это ты?';
+    text.textContent='По адресу, похоже, попала! Так вот, я тебя люблю. Но надо нажать ещё раз.';
+  }else if(specialStep===1){
+    title.textContent='О, нажала!';
+    text.textContent='А я снова тебя люблю. И с днём рождения, кстати!';
+  }else if(specialStep===2){
+    title.textContent='И снова здравствуй!';
+    text.textContent='Ещё раз нажмёшь — и, возможно, увидишь кое-что интересное)))';
+  }else{
+    title.textContent='А вот и сюрприз!';
+    text.textContent='Я приготовил кое-что специально для тебя.';
+    area.style.display='block';
+    const img=document.getElementById('drawingImage');
+    const placeholder=document.getElementById('drawingPlaceholder');
+    img.onload=()=>{img.style.display='block';placeholder.style.display='none'};
+    img.onerror=()=>{img.style.display='none';placeholder.style.display='block'};
+    if(img.complete&&img.naturalWidth>0){img.style.display='block';placeholder.style.display='none'}
   }
-
-  if (specialStep < 3) specialStep++;
+  if(specialStep<3)specialStep++;
   modal.classList.add('show');
 }
 
-function hideModal() {
-  document.getElementById('modal').classList.remove('show');
+function hideModal(){document.getElementById('modal').classList.remove('show')}
+function closeModal(event){if(event.target.id==='modal')hideModal()}
+document.addEventListener('keydown',event=>{if(event.key==='Escape')hideModal()});
+
+const particles=document.getElementById('particles');
+for(let i=0;i<105;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  p.style.left=Math.random()*100+'%';
+  p.style.top=Math.random()*100+'%';
+  p.style.animationDelay=Math.random()*4+'s';
+  p.style.animationDuration=(2+Math.random()*4)+'s';
+  particles.appendChild(p);
 }
-
-function closeModal(event) {
-  if (event.target.id === 'modal') hideModal();
+for(let i=0;i<48;i++){
+  const s=document.createElement('div');
+  s.className='sparkle';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  const size=5+Math.random()*9;
+  s.style.width=size+'px';
+  s.style.height=size+'px';
+  s.style.animationDelay=Math.random()*8+'s';
+  s.style.animationDuration=(3+Math.random()*5)+'s';
+  particles.appendChild(s);
 }
-
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') hideModal();
-});
-
-/* Создаём золотые частицы */
-const particles = document.getElementById('particles');
-
-for (let i = 0; i < 75; i++) {
-  const particle = document.createElement('div');
-  particle.className = 'particle';
-  particle.style.left = Math.random() * 100 + '%';
-  particle.style.top = Math.random() * 100 + '%';
-  particle.style.animationDelay = Math.random() * 4 + 's';
-  particle.style.animationDuration = (2 + Math.random() * 4) + 's';
-  particles.appendChild(particle);
-}
-
-/* Создаём мерцающие искорки */
-for (let i = 0; i < 32; i++) {
-  const sparkle = document.createElement('div');
-  sparkle.className = 'sparkle';
-
-  sparkle.style.left = Math.random() * 100 + '%';
-  sparkle.style.top = Math.random() * 100 + '%';
-
-  const size = 5 + Math.random() * 9;
-  sparkle.style.width = size + 'px';
-  sparkle.style.height = size + 'px';
-
-  sparkle.style.animationDelay = Math.random() * 8 + 's';
-  sparkle.style.animationDuration = (3 + Math.random() * 5) + 's';
-
-  particles.appendChild(sparkle);
-}
-
-/* Появление элементов при прокрутке */
-const revealElements = document.querySelectorAll(
-  'section:not(.hero), .letter, .star-card'
-);
-
-revealElements.forEach(element => {
-  element.classList.add('reveal');
-});
-
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, {
-  threshold: 0.12
-});
-
-revealElements.forEach(element => {
-  revealObserver.observe(element);
-});
 </script>
-
 </body>
 </html>
