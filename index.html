@@ -203,6 +203,16 @@ h1{font-size:clamp(39px,10vw,58px);line-height:1.16}.hero-subtitle{font-size:12p
  .future-letter p{font-size:11.5px;line-height:1.48}
 }
 
+
+/* Последний сюрприз — голосовое поздравление */
+.voice-gift{display:none;width:min(560px,100%);margin:22px auto 10px;padding:28px 22px;border:1px solid #d9bd8270;border-radius:6px;background:linear-gradient(145deg,#182640,#101a30);box-shadow:0 15px 45px #0005;animation:letterOpen .8s ease both}
+.voice-gift.visible{display:block}
+.voice-gift .voice-icon{font-size:34px;color:var(--light);text-shadow:0 0 18px #d9bd82;margin-bottom:10px}
+.voice-gift h3{margin:8px 0 10px;color:var(--light);font-family:Cinzel,serif;font-size:clamp(21px,5vw,28px);font-weight:400}
+.voice-gift p{margin:0 0 18px;color:#c8c4c1;font-size:12px;line-height:1.8}
+.voice-gift audio{display:block;width:100%;height:42px;accent-color:#d9bd82}
+@media(max-width:650px){.voice-gift{padding:23px 15px;margin-top:18px}.voice-gift p{font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -349,6 +359,16 @@ h1{font-size:clamp(39px,10vw,58px);line-height:1.16}.hero-subtitle{font-size:12p
 </div>
 </div>
 <div id="finalEnding" style="display:none;margin-top:25px"><div class="finale-kicker">The end of this little surprise</div><h2 class="finale-heading">До нашей встречи, Ксюша ❤️</h2><p class="finale-description">Это ещё не конец истории. Это только начало всего того, что нам предстоит написать вместе.</p></div>
+<div class="voice-gift" id="voiceGift">
+  <div class="voice-icon">♫</div>
+  <div class="finale-kicker">A little surprise from me</div>
+  <h3>Ещё кое-что для тебя...</h3>
+  <p>Я хотел, чтобы ты не только прочитала мои слова, но и услышала их. ❤️</p>
+  <audio id="voiceAudio" controls preload="none">
+    <source src="voice-message.mp3" type="audio/mpeg">
+    Твой браузер не поддерживает воспроизведение аудио.
+  </audio>
+</div>
 </div></div>
 
 <script>
@@ -475,12 +495,12 @@ function showFutureLetter(){
 function changeFutureLetterPage(direction){
  const first=document.getElementById("futureLetterPage1"),second=document.getElementById("futureLetterPage2");
  const prev=document.getElementById("letterPrevButton"),next=document.getElementById("letterNextButton");
- const count=document.getElementById("futureLetterPageCount"),ending=document.getElementById("finalEnding");
- if(direction>0){first.style.display="none";second.style.display="block";prev.style.display="inline-block";next.style.display="none";count.textContent="СТРАНИЦА 2 ИЗ 2";ending.style.display="block";}
- else{first.style.display="block";second.style.display="none";prev.style.display="none";next.style.display="inline-block";count.textContent="СТРАНИЦА 1 ИЗ 2";ending.style.display="none";}
+ const count=document.getElementById("futureLetterPageCount"),ending=document.getElementById("finalEnding"),voiceGift=document.getElementById("voiceGift");
+ if(direction>0){first.style.display="none";second.style.display="block";prev.style.display="inline-block";next.style.display="none";count.textContent="СТРАНИЦА 2 ИЗ 2";ending.style.display="block";voiceGift.classList.add("visible");}
+ else{first.style.display="block";second.style.display="none";prev.style.display="none";next.style.display="inline-block";count.textContent="СТРАНИЦА 1 ИЗ 2";ending.style.display="none";voiceGift.classList.remove("visible");const audio=document.getElementById("voiceAudio");audio.pause();audio.currentTime=0;}
  document.getElementById("futureLetter").scrollIntoView({behavior:"smooth",block:"start"});
 }
-function closeFinale(){document.getElementById("finale").classList.remove("show")}
+function closeFinale(){document.getElementById("finale").classList.remove("show");const audio=document.getElementById("voiceAudio");audio.pause();audio.currentTime=0;}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){hideModal();hideHeartGift();closeFinale()}});
 
 const sky=document.getElementById("sky");
